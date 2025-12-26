@@ -1,0 +1,18 @@
+{
+  "name": "forms-svc",
+  "version": "1.0.0",
+  "description": "Serverless aws-nodejs-typescript template",
+  "scripts": {
+    "package": "serverless package --verbose",
+    "deploy:develop": "serverless deploy --verbose --stage dev",
+    "deploy:main": "serverless deploy --verbose --stage prod",
+    "start": "serverless offline start --verbose",
+    "eslint:check": "eslint . --ext .ts",
+    "prettier:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Finpace",
+  "license": "MIT"
+}

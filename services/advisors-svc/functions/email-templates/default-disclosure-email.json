@@ -1,0 +1,748 @@
+{
+  "subject": "Disclosure Documents",
+  "isSystemTemplate": true,
+  "isActive": true,
+  "emailType": "disclosure-email",
+  "emailTemplateId": "1727362893423",
+  "name": "Disclosure Documents",
+  "json": {
+    "subject": "Disclosure Documents",
+    "content": {
+      "type": "page",
+      "data": {
+        "breakpoint": "480px",
+        "globalAttributes": {
+          "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans','Helvetica Neue', sans-serif"
+        },
+        "headStyles": [],
+        "fonts": [
+          {
+            "name": "Montserrat",
+            "href": "https://fonts.googleapis.com/css?family=Montserrat"
+          },
+          {
+            "name": "Raleway",
+            "href": "https://fonts.googleapis.com/css?family=Raleway"
+          },
+          {
+            "name": "Open Sans",
+            "href": "https://fonts.googleapis.com/css?family=Open Sans"
+          }
+        ],
+        "categoryAttributes": {
+          "text": {
+            "font-weight": "400"
+          }
+        }
+      },
+      "attributes": {
+        "margin-top": "0px",
+        "margin-bottom": "0px",
+        "background-color": "#f8f8f8",
+        "width": "600px",
+        "color": "#797e82",
+        "font-family": "Open Sans, Helvetica, Arial, sans-serif"
+      },
+      "children": [
+        {
+          "type": "standard-section",
+          "data": {},
+          "attributes": {
+            "border": "none",
+            "direction": "ltr",
+            "text-align": "center",
+            "background-repeat": "repeat",
+            "background-size": "auto",
+            "background-position": "top center",
+            "background-color": "#ffffff",
+            "vertical-align": "top",
+            "background-image-enabled": true,
+            "padding-top": "0px",
+            "padding-bottom": "0px",
+            "padding-left": "0px",
+            "padding-right": "0px"
+          },
+          "children": [
+            {
+              "type": "standard-column",
+              "data": {},
+              "attributes": {
+                "border": "none",
+                "vertical-align": "top",
+                "padding-top": "0px",
+                "padding-bottom": "0px",
+                "padding-left": "0px",
+                "padding-right": "0px"
+              },
+              "children": [
+                {
+                  "type": "standard-divider",
+                  "data": {},
+                  "attributes": {
+                    "align": "center",
+                    "border-width": "7px",
+                    "border-style": "solid",
+                    "border-color": "#0CBEA9",
+                    "width": "100%",
+                    "padding-top": "0px",
+                    "padding-bottom": "40px",
+                    "padding-left": "0px",
+                    "padding-right": "0px"
+                  },
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "standard-image",
+                  "data": {},
+                  "attributes": {
+                    "align": "center",
+                    "height": "100px",
+                    "src": "https://dev-cdn.finpace.com/public/advisors/88310263-234a-4266-a6c1-bd7e49ba9b92/email-templates/1727347413214/images/1727347937951",
+                    "type": "Unit",
+                    "border": "none",
+                    "target": "_blank",
+                    "width": "100px",
+                    "padding-top": "0px",
+                    "padding-bottom": "0px",
+                    "padding-left": "25px",
+                    "padding-right": "25px"
+                  },
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "standard-section",
+          "data": {},
+          "attributes": {
+            "background-repeat": "repeat",
+            "background-size": "auto",
+            "background-position": "top center",
+            "border": "none",
+            "direction": "ltr",
+            "text-align": "center",
+            "background-color": "#ffffff",
+            "vertical-align": "top",
+            "background-image-enabled": true,
+            "padding-top": "0px",
+            "padding-bottom": "0px",
+            "padding-left": "0px",
+            "padding-right": "0px"
+          },
+          "children": [
+            {
+              "type": "standard-column",
+              "data": {},
+              "attributes": {
+                "border": "none",
+                "vertical-align": "top",
+                "padding-top": "0px",
+                "padding-bottom": "0px",
+                "padding-left": "0px",
+                "padding-right": "0px"
+              },
+              "children": [
+                {
+                  "type": "standard-image",
+                  "data": {},
+                  "attributes": {
+                    "align": "center",
+                    "height": "auto",
+                    "src": "https://dev-cdn.finpace.com/public/advisors/88310263-234a-4266-a6c1-bd7e49ba9b92/email-templates/1725807744256/images/1726459217650",
+                    "type": "Unit",
+                    "border": "none",
+                    "target": "_blank",
+                    "width": "300px",
+                    "padding-top": "40px",
+                    "padding-bottom": "0px",
+                    "padding-left": "50px",
+                    "padding-right": "50px"
+                  },
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "standard-section",
+          "data": {},
+          "attributes": {
+            "background-repeat": "repeat",
+            "background-size": "auto",
+            "background-position": "top center",
+            "border": "none",
+            "direction": "ltr",
+            "text-align": "center",
+            "background-color": "#ffffff",
+            "vertical-align": "top",
+            "background-image-enabled": true,
+            "padding-top": "30px",
+            "padding-bottom": "30px",
+            "padding-left": "0px",
+            "padding-right": "0px"
+          },
+          "children": [
+            {
+              "type": "standard-column",
+              "data": {},
+              "attributes": {
+                "border": "none",
+                "vertical-align": "top",
+                "padding-top": "0px",
+                "padding-bottom": "0px",
+                "padding-left": "0px",
+                "padding-right": "0px"
+              },
+              "children": [
+                {
+                  "type": "standard-text",
+                  "data": {},
+                  "attributes": {
+                    "align": "left",
+                    "color": "#797e82",
+                    "font-family": "Open Sans, Helvetica, Arial, sans-serif",
+                    "font-size": "13px",
+                    "line-height": "22px",
+                    "padding-top": "0px",
+                    "padding-bottom": "0px",
+                    "padding-left": "50px",
+                    "padding-right": "50px"
+                  },
+                  "children": [
+                    {
+                      "type": "html-block-node",
+                      "children": [
+                        {
+                          "type": "html-block-node",
+                          "children": [
+                            {
+                              "text": "",
+                              "fontSize": "14px"
+                            }
+                          ],
+                          "attributes": {
+                            "style": "text-align:left;"
+                          },
+                          "data": {
+                            "tagName": "div"
+                          }
+                        },
+                        {
+                          "type": "html-block-node",
+                          "attributes": {
+                            "style": "text-align:left;"
+                          },
+                          "data": {
+                            "tagName": "div"
+                          },
+                          "children": [
+                            {
+                              "text": "I hope this email finds you well. As your financial advisor, I am committed to ensuring that you have access to all relevant information that pertains to your investments. With that in mind, I am attaching a set of disclosure documents for your review.",
+                              "fontSize": "14px"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "html-block-node",
+                          "data": {
+                            "tagName": "p"
+                          },
+                          "attributes": {
+                            "style": "margin-top: 10px; margin-bottom: 10px; text-align: center;"
+                          },
+                          "children": [
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            },
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "These documents contain important information about the risks, costs, and benefits associated with your investments. It is crucial that you review them carefully so that you can make informed decisions about your portfolio. If you have any questions or concerns, please do not hesitate to reach out to me.",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            },
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            },
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "Please note that these documents are required by law and are meant to protect investors like yourself. They are designed to provide you with transparency and help you make informed decisions about your investments. If you have any questions or concerns about the contents of these documents, I am here to help.",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            },
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            },
+                            {
+                              "type": "html-block-node",
+                              "children": [
+                                {
+                                  "text": "Thank you for entrusting me with your financial affairs. I look forward to working with you and helping you achieve your financial goals.",
+                                  "fontSize": "14px"
+                                }
+                              ],
+                              "attributes": {
+                                "style": "text-align:left;"
+                              },
+                              "data": {
+                                "tagName": "div"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "html-block-node",
+                          "data": {
+                            "tagName": "p"
+                          },
+                          "attributes": {
+                            "style": "text-align:left;"
+                          },
+                          "children": [
+                            {
+                              "text": "",
+                              "fontSize": "14px"
+                            },
+                            {
+                              "type": "html-node",
+                              "data": {
+                                "tagName": "span"
+                              },
+                              "attributes": {
+                                "style": "word-spacing: normal;"
+                              },
+                              "children": [
+                                {
+                                  "text": "If you’re having trouble, please contact our support team at team@finpace.com",
+                                  "fontSize": "14px"
+                                }
+                              ]
+                            },
+                            {
+                              "text": "",
+                              "fontSize": "14px"
+                            }
+                          ]
+                        }
+                      ],
+                      "data": {
+                        "tagName": "div"
+                      },
+                      "attributes": {
+                        "style": "text-align:left;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "standard-section",
+          "data": {},
+          "attributes": {
+            "background-repeat": "repeat",
+            "background-size": "auto",
+            "background-position": "top center",
+            "border": "none",
+            "direction": "ltr",
+            "text-align": "center",
+            "vertical-align": "top",
+            "background-image-enabled": true,
+            "padding-top": "20px",
+            "padding-bottom": "0px",
+            "padding-left": "0px",
+            "padding-right": "0px"
+          },
+          "children": [
+            {
+              "type": "standard-column",
+              "data": {},
+              "attributes": {
+                "border": "none",
+                "vertical-align": "top",
+                "padding-top": "0px",
+                "padding-bottom": "0px",
+                "padding-left": "0px",
+                "padding-right": "0px"
+              },
+              "children": [
+                {
+                  "type": "standard-social",
+                  "data": {},
+                  "attributes": {
+                    "align": "center",
+                    "color": "#333333",
+                    "mode": "horizontal",
+                    "font-size": "13px",
+                    "font-weight": "normal",
+                    "border-radius": "6px",
+                    "line-height": "22px",
+                    "text-padding": "4px 4px 4px 0px",
+                    "icon-padding": "0px",
+                    "icon-size": "20",
+                    "font-family": "Ubuntu, Helvetica, Arial, sans-serif",
+                    "text-decoration": "none",
+                    "padding-top": "5px",
+                    "padding-bottom": "0px",
+                    "padding-left": "25px",
+                    "padding-right": "25px"
+                  },
+                  "children": [
+                    {
+                      "type": "standard-social-element",
+                      "data": {},
+                      "attributes": {
+                        "background-color": "#0CBEA9",
+                        "name": "facebook-noshare",
+                        "src": "http://saas-templates-creator.mailjet.com/saas-templates-creator/static/img/facebook_white.png",
+                        "href": "https://www.facebook.com/finpace"
+                      },
+                      "children": [
+                        {
+                          "text": "Facebook"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "standard-social-element",
+                      "data": {},
+                      "attributes": {
+                        "background-color": "#0CBEA9",
+                        "name": "twitter-noshare",
+                        "src": "http://saas-templates-creator.mailjet.com/saas-templates-creator/static/img/twitter_white.png",
+                        "href": "https://x.com/finpaceapp"
+                      },
+                      "children": [
+                        {
+                          "text": "Twitter"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "standard-social-element",
+                      "data": {},
+                      "attributes": {
+                        "background-color": "#0CBEA9",
+                        "href": "https://www.linkedin.com/company/finpaceapp",
+                        "name": "linkedin-noshare",
+                        "src": "http://saas-templates-creator.mailjet.com/saas-templates-creator/static/img/linkedin_white.png"
+                      },
+                      "children": [
+                        {
+                          "text": "LinkedIn"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "standard-text",
+                  "data": {},
+                  "attributes": {
+                    "align": "center",
+                    "color": "#797e82",
+                    "font-family": "Open Sans, Helvetica, Arial, sans-serif",
+                    "font-size": "11px",
+                    "line-height": "22px",
+                    "padding-top": "0px",
+                    "padding-bottom": "0px",
+                    "padding-left": "20px",
+                    "padding-right": "20px"
+                  },
+                  "children": [
+                    {
+                      "type": "html-block-node",
+                      "data": {
+                        "tagName": "p"
+                      },
+                      "attributes": {
+                        "style": "margin: 10px 0;"
+                      },
+                      "children": [
+                        {
+                          "text": ""
+                        },
+                        {
+                          "type": "html-node",
+                          "data": {
+                            "tagName": "a"
+                          },
+                          "attributes": {
+                            "target": "_blank",
+                            "rel": "noopener noreferrer",
+                            "style": "color: inherit;",
+                            "href": "https://www.finpace.com/university",
+                            "tabindex": "-1"
+                          },
+                          "children": [
+                            {
+                              "text": ""
+                            },
+                            {
+                              "type": "html-node",
+                              "data": {
+                                "tagName": "span"
+                              },
+                              "attributes": {
+                                "style": "color: rgb(12, 190, 169);"
+                              },
+                              "children": [
+                                {
+                                  "text": "University"
+                                }
+                              ]
+                            },
+                            {
+                              "text": ""
+                            }
+                          ]
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "type": "html-node",
+                          "data": {
+                            "tagName": "span"
+                          },
+                          "attributes": {
+                            "style": "color:#797e82"
+                          },
+                          "children": [
+                            {
+                              "text": " | "
+                            }
+                          ]
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "type": "html-node",
+                          "data": {
+                            "tagName": "a"
+                          },
+                          "attributes": {
+                            "target": "_blank",
+                            "rel": "noopener noreferrer",
+                            "style": "color: inherit; text-decoration: underline;",
+                            "href": "https://www.finpace.com/resources/guides",
+                            "tabindex": "-1"
+                          },
+                          "children": [
+                            {
+                              "text": ""
+                            },
+                            {
+                              "type": "html-node",
+                              "data": {
+                                "tagName": "span"
+                              },
+                              "attributes": {
+                                "style": "color:#0CBEA9"
+                              },
+                              "children": [
+                                {
+                                  "text": "Guides"
+                                }
+                              ]
+                            },
+                            {
+                              "text": ""
+                            }
+                          ]
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "type": "html-node",
+                          "data": {
+                            "tagName": "span"
+                          },
+                          "attributes": {
+                            "style": "color:#797e82"
+                          },
+                          "children": [
+                            {
+                              "text": " | "
+                            }
+                          ]
+                        },
+                        {
+                          "text": ""
+                        },
+                        {
+                          "type": "html-node",
+                          "data": {
+                            "tagName": "a"
+                          },
+                          "attributes": {
+                            "target": "_blank",
+                            "rel": "noopener noreferrer",
+                            "style": "color: inherit; text-decoration: underline;",
+                            "href": "https://www.finpace.com/legal",
+                            "tabindex": "-1"
+                          },
+                          "children": [
+                            {
+                              "text": ""
+                            },
+                            {
+                              "type": "html-node",
+                              "data": {
+                                "tagName": "span"
+                              },
+                              "attributes": {
+                                "style": "color:#0CBEA9"
+                              },
+                              "children": [
+                                {
+                                  "text": "Legal"
+                                }
+                              ]
+                            },
+                            {
+                              "text": ""
+                            }
+                          ]
+                        },
+                        {
+                          "text": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "standard-spacer",
+                  "data": {},
+                  "attributes": {},
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "type": "standard-paragraph",
+                  "data": {},
+                  "attributes": {},
+                  "children": [
+                    {
+                      "text": "Click ",
+                      "fontSize": "12px"
+                    },
+                    {
+                      "fontSize": "12px",
+                      "text": "here",
+                      "link": {
+                        "href": "{{ unsubscribe }}",
+                        "blank": true
+                      }
+                    },
+                    {
+                      "fontSize": "12px",
+                      "text": " to unsubscribe."
+                    }
+                  ]
+                },
+                {
+                  "type": "standard-spacer",
+                  "data": {},
+                  "attributes": {},
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                },
+                {
+                  "type": "standard-spacer",
+                  "data": {},
+                  "attributes": {},
+                  "children": [
+                    {
+                      "text": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

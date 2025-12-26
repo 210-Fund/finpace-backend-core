@@ -1,0 +1,294 @@
+service: admin-svc
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-domain-manager
+  - serverless-plugin-aws-alerts
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4002
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  domains:
+    dev: dev.api.finpace.app
+    prod: api.finpace.app
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    prod: us-east-1_ETgyYDHTB
+
+  cognitoClientIds:
+    dev: 39koo1m2verlg0p3jna22os6ep
+    prod: 7g8sc6ol80d19fjos46igpqd3k
+
+  cognitoPoolNames:
+    dev: dev-v3
+    prod: prod
+
+  iotDataEndpoints:
+    dev: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+    prod: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+
+  environments:
+    dev: DEV
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: 'v1/admin'
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 512
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    USER_POOL_ID: ${self:custom.userPools.${self:custom.stage}}
+    STRIPE_TOKEN: ${env:STRIPE_TOKEN_${self:custom.environments.${self:custom.stage}}}
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - events:*
+            - sns:*
+            - s3:*
+            - cognito-identity:*
+            - cognito-idp:*
+            - dynamodb:*
+            - iam:*
+            - cloudwatch:*
+          Resource: '*'
+
+functions:
+  admin-get-firms:
+    name: admin-get-firms-${self:custom.stage}
+    handler: firms/handlers.getFirmsHandler
+    events:
+      - http:
+          path: /firms
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-get-users:
+    name: admin-get-users-${self:custom.stage}
+    handler: firms/handlers.getUsersHandler
+    events:
+      - http:
+          path: /users
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/users
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/users/{userId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+                userId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-get-clients:
+    name: admin-get-clients-${self:custom.stage}
+    handler: firms/handlers.getClientsHandler
+    events:
+      - http:
+          path: /clients
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/clients
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/clients/{clientId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+                clientId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-get-envelopes:
+    name: admin-get-envelopes-${self:custom.stage}
+    handler: firms/handlers.getEnvelopesHandler
+    events:
+      - http:
+          path: /envelopes
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/envelopes
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/envelopes/{envelopeId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+                envelopeId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-get-forms:
+    name: admin-get-forms-${self:custom.stage}
+    handler: firms/handlers.getFormsHandler
+    events:
+      - http:
+          path: /forms
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/forms
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /firms/{firmId}/forms/{formId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+                formId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-create-firm:
+    name: admin-create-firm-${self:custom.stage}
+    handler: firms/create.handler
+    events:
+      - http:
+          path: /firms
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  admin-update-firm:
+    name: admin-update-firm-${self:custom.stage}
+    handler: firms/update.handler
+    events:
+      - http:
+          path: /firms/{firmId}
+          method: put
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'

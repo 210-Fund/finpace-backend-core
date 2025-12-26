@@ -1,0 +1,86 @@
+service: pdf-libs
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-plugin-aws-alerts
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4002
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 512
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - events:*
+            - sns:*
+            - s3:*
+            - cognito-identity:*
+            - cognito-idp:*
+            - dynamodb:*
+            - iam:*
+            - cloudwatch:*
+            - textract:*
+          Resource: '*'
+
+functions:
+  process-template-pdf-upload-textract:
+    name: process-template-pdf-upload-textract-${self:custom.stage}
+    handler: handlers.processDrop
+    memorySize: 2048
+    timeout: 60
+    events:
+      - s3:
+          bucket: bitsy-storage-${self:custom.stage}
+          event: s3:ObjectCreated:*
+          rules:
+            - prefix: public/firms/
+            - suffix: .pdf
+          existing: true

@@ -1,0 +1,57 @@
+name: Deployment
+on:
+  push:
+    branches:
+      - develop
+      - staging
+      - main
+    paths:
+      - '.github/workflows/deploy.yml'
+      - 'src/**'
+      - 'certs/**'
+      - 'libs/**'
+      - 'serverless.yml'
+      - 'package.json'
+      - 'package-lock.json'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: serverless deploy
+        run: npm run deploy:${GITHUB_REF#refs/heads/}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          STRIPE_EVENT_SIGNING_DEV: ${{ secrets.STRIPE_EVENT_SIGNING_DEV }}
+          STRIPE_TOKEN_DEV: ${{ secrets.STRIPE_TOKEN_DEV }}
+          STRIPE_WEBHOOKS_DEV: ${{ secrets.STRIPE_WEBHOOKS_DEV }}
+          STRIPE_EVENT_SIGNING_STAGING: ${{ secrets.STRIPE_EVENT_SIGNING_STAGING }}
+          STRIPE_TOKEN_STAGING: ${{ secrets.STRIPE_TOKEN_STAGING }}
+          STRIPE_WEBHOOKS_STAGING: ${{ secrets.STRIPE_WEBHOOKS_STAGING }}
+          STRIPE_EVENT_SIGNING_PROD: ${{ secrets.STRIPE_EVENT_SIGNING_PROD }}
+          STRIPE_TOKEN_PROD: ${{ secrets.STRIPE_TOKEN_PROD }}
+          STRIPE_WEBHOOKS_PROD: ${{ secrets.STRIPE_WEBHOOKS_PROD }}
+
+      - name: Extract branch name
+        shell: bash
+        run: echo "##[set-output name=branch;]$(echo ${GITHUB_REF#refs/heads/})"
+        id: extract_branch
+
+      - name: Post to Slack
+        if: always()
+        id: slack
+        uses: slackapi/slack-github-action@v1.17.0
+        with:
+          channel-id: 'C027NCSCPMW'
+          slack-message: "Backend deployment to *${{ steps.extract_branch.outputs.branch }}* build result: ${{ job.status }}\n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}

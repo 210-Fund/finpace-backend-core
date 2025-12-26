@@ -1,0 +1,243 @@
+service: automation-svc
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-domain-manager
+  - serverless-plugin-aws-alerts
+  - serverless-offline-aws-eventbridge
+
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4000
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    prod: us-east-1_ETgyYDHTB
+
+  environments:
+    dev: DEV
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  serverless-offline-aws-eventbridge:
+    port: 4010
+    mockEventBridgeServer: true
+    hostname: 127.0.0.1
+    pubSubPort: 4011
+    debug: true
+    account: ''
+    maximumRetryAttempts: 10
+    retryDelayMs: 500
+    payloadSizeLimit: '10mb'
+
+  domains:
+    dev: dev.api.finpace.app
+    prod: api.finpace.app
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: 'v2/automations'
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 1024
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - iot:*
+            - events:*
+            - sns:*
+            - cognito-identity:*
+            - cognito-idp:*
+            - s3:*
+            - dynamodb:*
+          Resource: '*'
+
+functions:
+  get-automations:
+    name: get-automations-${self:custom.stage}
+    handler: functions/automations/get.handler
+    events:
+      - http:
+          path: /
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /{automationId}
+          method: get
+          request:
+            parameters:
+              paths:
+                automationId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-scheduled-automations:
+    name: get-scheduled-automations-${self:custom.stage}
+    handler: functions/automations/get.getScheduledAutomations
+    events:
+      - http:
+          path: /scheduled-automations
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-scheduled-automation:
+    name: delete-scheduled-automation-${self:custom.stage}
+    handler: functions/automations/get.deleteScheduledAutomation
+    events:
+      - http:
+          path: /scheduled-automations/{automationId}
+          method: delete
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  start-automation:
+    handler: functions/automations/start.handler
+    events:
+      - http:
+          path: /
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # update-automation:
+  #   handler: functions/automations/update.handler
+  #   events:
+  #     - http:
+  #         path: /{automationId}
+  #         method: put
+  #         request:
+  #           parameters:
+  #             paths:
+  #               automationId: true
+  #         cors: true
+  #         authorizer:
+  #           arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  automation-orchestrator:
+    name: automation-orchestrator-${self:custom.stage}
+    handler: functions/automations/start.orchestrator
+    timeout: 900
+    events:
+      - schedule: rate(1 hour)
+
+  execute-automation:
+    name: execute-automation-${self:custom.stage}
+    handler: functions/automations/async.handler
+    timeout: 900
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Start Automation
+
+  check-zapier-auth:
+    handler: functions/zapier.checkZapierAuth
+    events:
+      - http:
+          path: /check-zapier-auth
+          method: post
+          cors: true
+
+  subscribe-zapier:
+    handler: functions/zapier.subscribeZapier
+    events:
+      - http:
+          path: /subscribe-zapier
+          method: post
+          cors: true
+
+  unsubscribe-zapier:
+    handler: functions/zapier.unsubscribeZapier
+    events:
+      - http:
+          path: /unsubscribe-zapier
+          method: post
+          cors: true
+
+  sample-data-zapier:
+    handler: functions/zapier.sampleData
+    events:
+      - http:
+          path: /sample-data-zapier
+          method: get
+          cors: true
+
+  zapier-post:
+    handler: functions/zapierTrigger.execute
+    timeout: 60
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Zapier Trigger
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'

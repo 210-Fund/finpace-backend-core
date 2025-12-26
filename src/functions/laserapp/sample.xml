@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LAWEBDATA dhost="TrendTech CRM (replace w/ your issued dhost)">
+    <ContactRecord dformat="mmddyyyy">
+        <ClientNetworth>12000000</ClientNetworth>
+        <CompanyPhone>800-999-4654</CompanyPhone>
+        <TrustFBOCity>Trust City</TrustFBOCity>
+        <ClientAcctPhext>Ext. 451</ClientAcctPhext>
+        <ClientCellPhone>909-999-2345</ClientCellPhone>
+        <CompanyFax>999-874-2353</CompanyFax>
+        <ClientLegalApt>Apt 4345</ClientLegalApt>
+        <CompanyParticipant2>Participant2</CompanyParticipant2>
+        <CompanyCity>CompanyCity</CompanyCity>
+        <ClientNumber>abc123</ClientNumber>
+        <SpouseEmployerName>City of Los Angeles</SpouseEmployerName>
+        <ClientHomePhone>909-424-1222</ClientHomePhone>
+        <SpouseEmployerPhoneExt>Ext. 22</SpouseEmployerPhoneExt>
+        <BankAccount>acct#1234</BankAccount>
+        <ClientSSN>999-99-9999</ClientSSN>
+        <TrustFBOSuite>Suite 99</TrustFBOSuite>
+        <TrustFBOState>CA</TrustFBOState>
+        <SpousePPExp>2012-08-31</SpousePPExp>
+        <ClientIncome>50000.00</ClientIncome>
+        <ClientEmployerAddress>123 Client Employer Street</ClientEmployerAddress>
+        <ClientEmployerZip>90210</ClientEmployerZip>
+        <SpouseDrvLicExp>2013-10-05</SpouseDrvLicExp>
+        <BankZip>91711</BankZip>
+        <SpouseGreenCard>GreenCard#</SpouseGreenCard>
+        <SpouseIncome>900000.00</SpouseIncome>
+        <ClientAttorneyPhext>Ext. 222</ClientAttorneyPhext>
+        <SpouseGCIssDate>2009-08-27</SpouseGCIssDate>
+        <SpouseEmployerZip>90453</SpouseEmployerZip>
+        <CompanyEmail>company@somedomain.com</CompanyEmail>
+        <SpouseMI>M</SpouseMI>
+        <ClientSex>Male</ClientSex>
+        <SpouseSex>Female</SpouseSex>
+        <BankRoute>Route#123</BankRoute>
+        <ClientDrvLicIssDate>2013-10-05</ClientDrvLicIssDate>
+        <SpouseEmployerCity>SpouseEmployerCity</SpouseEmployerCity>
+        <CompanyTaxID>TID#246246246</CompanyTaxID>
+        <SpouseGCJur>United States</SpouseGCJur>
+        <SpouseFirstName>Jane</SpouseFirstName>
+        <SpousePPJur>United States</SpousePPJur>
+        <ClientPassPort>PP#124323535</ClientPassPort>
+        <ClientPhoto>https://www.yoursvr10.com/images/clientx.png</ClientPhoto>
+        <ClientAccountant>Joe Accountant</ClientAccountant>
+        <SpouseSalutation>Dr. Doe</SpouseSalutation>
+        <ClientRetireDate>2036-04-12</ClientRetireDate>
+        <SpouseSSN>555-12-1212</SpouseSSN>
+        <ClientAddress>123 Client Street</ClientAddress>
+        <ClientLiquidAssets>800000.00</ClientLiquidAssets>
+        <ClientEmployerfax>909-888-2423</ClientEmployerfax>
+        <ClientGCJur>United States</ClientGCJur>
+        <CompanyState>CA</CompanyState>
+        <TrustFBOPhone>777-993-3253</TrustFBOPhone>
+        <SpouseDrvLicIssDate>2008-10-31</SpouseDrvLicIssDate>
+        <Bankphoneext>ext. 111</Bankphoneext>
+        <ClientEmployerName>Zebco Systems</ClientEmployerName>
+        <SpouseEmployerPhone>909-999-9999</SpouseEmployerPhone>
+        <TrustAgreementDate>2009-05-19</TrustAgreementDate>
+        <ClientCitizenship>U.S. Citizen</ClientCitizenship>
+        <ClientLegalState>CA</ClientLegalState>
+        <ClientCountry>USA</ClientCountry>
+        <ClientLifeInsuranceAmnt>50000</ClientLifeInsuranceAmnt>
+        <ClientGreenCard>GreenCard#</ClientGreenCard>
+        <TrustPlanType>Living Trust</TrustPlanType>
+        <SpousePPIssDate>2009-12-05</SpousePPIssDate>
+        <SpouseCountry>USA</SpouseCountry>
+        <ClientLegalAddress>123 Generic Way</ClientLegalAddress>
+        <SpouseDOB>1956-10-02</SpouseDOB>
+        <CompanyZip>91784</CompanyZip>
+        <ClientEmail>joeclient@yahoo.com</ClientEmail>
+        <ClientLivingtrust>Fal</ClientLivingtrust>
+        <CompanySuite>Suite 13</CompanySuite>
+        <SpouseEmployerFax>999-452-2352</SpouseEmployerFax>
+        <CompanyParticipant1>Participant1</CompanyParticipant1>
+        <TrustPlanName>Trust Plan Name</TrustPlanName>
+        <ClientPPExp>2013-10-05</ClientPPExp>
+        <ClientMaintNext>2011-04-19</ClientMaintNext>
+        <CompanyAddress>88 Company Street</CompanyAddress>
+        <CompanyContactName>Company Contact</CompanyContactName>
+        <ClientMaintDate>2011-04-19</ClientMaintDate>
+        <ClientEmployerSuite>Suite 10</ClientEmployerSuite>
+        <ClientApt>Apt 12</ClientApt>
+        <ClientDrvLicExp>2013-10-05</ClientDrvLicExp>
+        <CompanyName>John's Company</CompanyName>
+        <TrustGiftState>CA</TrustGiftState>
+        <ClientAcctPhone>800-985-2454</ClientAcctPhone>
+        <ClientTaxBracket>30%</ClientTaxBracket>
+        <ClientDrvLic>ClientDrvLic</ClientDrvLic>
+        <ClientState>CA</ClientState>
+        <ClientGCIssDate>2009-02-08</ClientGCIssDate>
+        <ClientZip>91711</ClientZip>
+        <BankAccountType>Savings</BankAccountType>
+        <SpousePassPort>pp#246246246</SpousePassPort>
+        <TrustTaxID>TTID:2462464</TrustTaxID>
+        <BankFax>909-234-4455</BankFax>
+        <SpouseEmployerState>CA</SpouseEmployerState>
+        <ClientDrvLicJur>State of California</ClientDrvLicJur>
+        <ClientOccupation>Actuary</ClientOccupation>
+        <SpouseLastName>Doe</SpouseLastName>
+        <TrustCustodian>Joe Custodian</TrustCustodian>
+        <ClientEmployerCity>EmployerCity</ClientEmployerCity>
+        <ClientLegalCity>Nowheresville</ClientLegalCity>
+        <SpouseDrvLicJur>California</SpouseDrvLicJur>
+        <BankAddress>123 Bank Street</BankAddress>
+        <BankState>CA</BankState>
+        <SpouseDrvLic>SpouseDrvLic</SpouseDrvLic>
+        <ClientLastName>Doe</ClientLastName>
+        <TrustFBOName>Living Trust of So and So</TrustFBOName>
+        <JointIncome>5000000.00</JointIncome>
+        <BankCity>Bank City</BankCity>
+        <ClientMaritalStatus>M</ClientMaritalStatus>
+        <SpouseOccupation>Plant Director</SpouseOccupation>
+        <SpouseTaxBracket>30%</SpouseTaxBracket>
+        <SpouseEmployerAddress>123 Spouse Empoyer Address</SpouseEmployerAddress>
+        <BankName>Sample Bank &amp;amp; Trust</BankName>
+        <ClientPPJur>USA</ClientPPJur>
+        <ClientSalutation>Mr. Doe</ClientSalutation>
+        <ClientDOB>1986-04-25</ClientDOB>
+        <CompanyPhoneExt>Ext. 88</CompanyPhoneExt>
+        <SpouseEmail>jane@yahoo.com</SpouseEmail>
+        <ClientExperience>Moderate</ClientExperience>
+        <ClientEmployerState>CA</ClientEmployerState>
+        <ClientGCExp>2013-06-27</ClientGCExp>
+        <BankBranch>Branch # 121</BankBranch>
+        <ClientEmployerPhone>999-453-2353</ClientEmployerPhone>
+        <ClientObjective>Income</ClientObjective>
+        <SpouseCellPhone>909-888-4542</SpouseCellPhone>
+        <ClientAttorney>Attorney Name</ClientAttorney>
+        <TrustFBOAddress>123 Trust/FBO Street</TrustFBOAddress>
+        <ClientMI>K</ClientMI>
+        <CLIENT_ID>1E614482JHWH32G1GZ8A1AAQTEPQFG78PR0ZU1VW</CLIENT_ID>
+        <ClientPPIssDate>2008-10-31</ClientPPIssDate>
+        <SpouseGCExp>2013-10-05</SpouseGCExp>
+        <ClientLegalZip>90211</ClientLegalZip>
+        <ClientAttorneyPhone>800-999-4523</ClientAttorneyPhone>
+        <BankPO>P.O. Box 123</BankPO>
+        <SpouseCitizenship>U.S. Citizen</SpouseCitizenship>
+        <TrustFBOPhoneExt>Ext. 34</TrustFBOPhoneExt>
+        <ClientFirstName>John</ClientFirstName>
+        <SpouseEmployerSuite>Suite 22</SpouseEmployerSuite>
+        <TrustFBOZip>90342-1111</TrustFBOZip>
+        <ClientCity>Los Angeles</ClientCity>
+        <BankPhone>800-222-3333</BankPhone>
+        <ClientEmployerPhoneExt>Ext. 134</ClientEmployerPhoneExt>
+        <Beneficiaries addspouse="true" addtrust="true">
+            <Beneficiary>
+                <Address>458 West Street</Address>
+                <EmpZip/>
+                <Mi>A</Mi>
+                <Occupation>Student</Occupation>
+                <City>Fake City</City>
+                <EmpCity/>
+                <CLIENT_ID>0E614482JHWH32G1GZ8A1AAQTEPQFG78PR0ZU1VW</CLIENT_ID>
+                <State>CA</State>
+                <Last>Doe</Last>
+                <EmpAddress/>
+                <Zip>90210</Zip>
+                <Email>jd@yahoo.com</Email>
+                <SSN>565-16-1651</SSN>
+                <Percentage>20</Percentage>
+                <EmployerName/>
+                <EmpState/>
+                <HomePhone>(909)632-1321</HomePhone>
+                <DOB>2001-04-21</DOB>
+                <AptNo>Apt. 10</AptNo>
+                <EmployerPhone/>
+                <Relationship>Son</Relationship>
+                <First>Jimmy</First>
+                <EmpPhoneExt/>
+            </Beneficiary>
+            <Beneficiary>
+                <Address>357 Madison</Address>
+                <EmpZip/>
+                <Mi>B</Mi>
+                <Occupation>Retired</Occupation>
+                <City>Ontario</City>
+                <EmpCity/>
+                <CLIENT_ID>0E614482JHWH32G1GZ8A1AAQTEPQFG78PR0ZU1VW</CLIENT_ID>
+                <State>CA</State>
+                <Last>Doe</Last>
+                <EmpAddress/>
+                <Zip>90935-4543</Zip>
+                <Email>cbd@yahoo.com</Email>
+                <SSN>681-68-1681</SSN>
+                <Percentage>30</Percentage>
+                <EmployerName/>
+                <HomePhone>(626)651-3511</HomePhone>
+                <EmpState/>
+                <DOB>1984-11-16</DOB>
+                <AptNo>Apt 46</AptNo>
+                <EmployerPhone/>
+                <Relationship>Father</Relationship>
+                <First>Christopher</First>
+                <EmpPhoneExt/>
+            </Beneficiary>
+            <Beneficiary>
+                <Address>458 West Street</Address>
+                <EmpZip>91832</EmpZip>
+                <Mi>M</Mi>
+                <Occupation>Student</Occupation>
+                <City>Fake City</City>
+                <EmpCity>Riverside</EmpCity>
+                <CLIENT_ID>0E614482JHWH32G1GZ8A1AAQTEPQFG78PR0ZU1VW</CLIENT_ID>
+                <State>CA</State>
+                <Last>Henderson</Last>
+                <EmpAddress>521 W. 7th. Street</EmpAddress>
+                <Zip>90210</Zip>
+                <Email>rh@yahoo.com</Email>
+                <SSN>684-35-1351</SSN>
+                <Percentage>10</Percentage>
+                <EmployerName>Target</EmployerName>
+                <HomePhone>(909)246-2462</HomePhone>
+                <EmpState>CA</EmpState>
+                <DOB>1990-05-09</DOB>
+                <AptNo>Apt. 10</AptNo>
+                <EmployerPhone>(680)680-6811</EmployerPhone>
+                <Relationship>Step Daughter</Relationship>
+                <First>Rebecca</First>
+                <EmpPhoneExt>651</EmpPhoneExt>
+            </Beneficiary>
+        </Beneficiaries>
+    </ContactRecord>
+</LAWEBDATA>

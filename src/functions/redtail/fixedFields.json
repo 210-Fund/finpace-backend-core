@@ -1,0 +1,594 @@
+{
+  "contact": {
+    "type": "object",
+    "readonly": false,
+    "getUrl": "/contacts/{contactID}",
+    "updateUrl": "/contacts/{contactID}",
+    "fields": {
+      "Firstname": {
+        "type": "string",
+        "visible": true
+      },
+      "Middlename": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Lastname": {
+        "type": "string",
+        "visible": true
+      },
+      "Nickname": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "JobTitle": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Designation": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "DateOfBirth": {
+        "type": "date",
+        "visible": true,
+        "optional": true
+      },
+      "Gender": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": "Unknown",
+        "constraints": {
+          "options": {
+            "Male": "Male",
+            "Female": "Female",
+            "Unknown": "Unknown"
+          }
+        }
+      },
+      "MaritalStatus": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": "Unknown",
+        "constraints": {
+          "options": {
+            "Married": "Married",
+            "Divorced": "Divorced",
+            "Separated": "Separated",
+            "Life Partner": "Life Partner",
+            "Single": "Single",
+            "Unknown": "Unknown"
+          }
+        }
+      },
+      "ClientID": {
+        "type": "string",
+        "visible": false
+      },
+      "TaxID": {
+        "type": "string",
+        "visible": true
+      },
+      "TypeID": {
+        "type": "string",
+        "visible": false,
+        "default": "I"
+      }
+    }
+  },
+  "internets": {
+    "type": "array",
+    "readonly": false,
+    "editExisting": true,
+    "hydrateWithContactID": ["ClientID"],
+    "hydrateWithRecID": ["RecID"],
+    "getUrl": "/contacts/{contactID}/internets",
+    "addUrl": "/contacts/{contactID}/internets/0",
+    "updateUrl": "/contacts/{contactID}/internets/{RecID}",
+    "deleteUrl": "/contacts/{contactID}/internets/{RecID}",
+    "fields": {
+      "Address": {
+        "type": "string",
+        "visible": true
+      },
+      "Label": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": "Email"
+      },
+      "Preferred": {
+        "type": "boolean",
+        "visible": true,
+        "optional": true,
+        "default": false
+      },
+      "ClientID": {
+        "type": "number",
+        "visible": false
+      },
+      "TypeID": {
+        "type": "select",
+        "visible": true,
+        "default": 1,
+        "constraints": {
+          "options": {
+            "Email 1": 1,
+            "Website 1": 2,
+            "Email 2": 3,
+            "Email 3": 4,
+            "Website 2": 5
+          }
+        }
+      },
+      "RecID": {
+        "type": "number",
+        "visible": false,
+        "default": 0
+      }
+    }
+  },
+  "networth": {
+    "type": "object",
+    "readonly": false,
+    "getUrl": "/contacts/{contactID}/networth",
+    "updateUrl": "/contacts/{contactID}/networth",
+    "fields": {
+      "Assets": {
+        "type": "number",
+        "visible": true
+      },
+      "Liabilities": {
+        "type": "number",
+        "visible": true
+      },
+      "Networth": {
+        "type": "number",
+        "visible": true
+      },
+      "NonLiquidAssets": {
+        "type": "number",
+        "visible": true
+      }
+    }
+  },
+  "tax": {
+    "type": "object",
+    "readonly": false,
+    "getUrl": "/contacts/{contactID}/tax",
+    "updateUrl": "/contacts/{contactID}/tax/0",
+    "fields": {
+      "AdjustGrossIncome": {
+        "type": "number",
+        "visible": true
+      },
+      "Bracket": {
+        "type": "number",
+        "visible": true,
+        "constraints": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "Estimate": {
+        "type": "number",
+        "visible": true
+      },
+      "TaxReturn": {
+        "type": "boolean",
+        "visible": true
+      },
+      "TaxReturnYear": {
+        "type": "number",
+        "visible": true
+      }
+    }
+  },
+  "sam": {
+    "type": "object",
+    "readonly": false,
+    "getUrl": "/contacts/{contactID}/sam",
+    "updateUrl": "/contacts/{contactID}/sam/0",
+    "fields": {
+      "Experience_Funds": {
+        "type": "number",
+        "visible": true
+      },
+      "Experience_Other": {
+        "type": "number",
+        "visible": true
+      },
+      "Experience_Partnerships": {
+        "type": "number",
+        "visible": true
+      },
+      "Experience_Stocks": {
+        "type": "number",
+        "visible": true
+      },
+      "Horizon": {
+        "type": "string",
+        "visible": true,
+        "default": "1",
+        "constraints": {
+          "options": {
+            "Short-Term": "1",
+            "Intermediate": "2",
+            "Long-Term": "3"
+          }
+        }
+      },
+      "Tolerance": {
+        "type": "string",
+        "optional": true,
+        "default": "1",
+        "constraints": {
+          "options": {
+            "Low": "1",
+            "Moderate": "2",
+            "High": "3"
+          }
+        }
+      },
+      "ObjectiveID": {
+        "type": "select",
+        "visible": true,
+        "optional": true,
+        "default": 1,
+        "constraints": {
+          "options": {
+            "Aggressive Growth": 1,
+            "Income": 2,
+            "Growth": 3,
+            "Safety of Principal": 4
+          }
+        }
+      }
+    }
+  },
+  "notes": {
+    "type": "array",
+    "readonly": false,
+    "editExisting": false,
+    "getUrl": "/contacts/{contactID}/notes",
+    "addUrl": "/contacts/{contactID}/notes/0",
+    "fields": {
+      "AccountID": {
+        "type": "number",
+        "visible": true,
+        "optional": true,
+        "default": 0
+      },
+      "CategoryID": {
+        "type": "select",
+        "visible": true,
+        "default": "2",
+        "constraints": {
+          "options": {
+            "Customer Service": "4",
+            "General Information": "2",
+            "Policy Support": "3",
+            "Technical Support": "6",
+            "Underwriting Information": "5"
+          }
+        }
+      },
+      "Note": {
+        "type": "string",
+        "visible": true
+      },
+      "TypeID": {
+        "type": "select",
+        "visible": true,
+        "default": 1,
+        "constraints": {
+          "options": {
+            "Note": 1,
+            "Email Sent": 2,
+            "Email Received": 3,
+            "Mail Merge": 4,
+            "Workflow Notes": 5,
+            "Activity": 6,
+            "Opportunity": 7
+          }
+        }
+      }
+    }
+  },
+  "phones": {
+    "type": "array",
+    "readonly": false,
+    "editExisting": true,
+    "hydrateWithContactID": ["ClientID"],
+    "hydrateWithRecID": ["RecID"],
+    "getUrl": "/contacts/{contactID}/phones",
+    "addUrl": "/contacts/{contactID}/phones/0",
+    "updateUrl": "/contacts/{contactID}/phones/{RecID}",
+    "deleteUrl": "/contacts/{contactID}/phones/{RecID}",
+    "fields": {
+      "Number": {
+        "type": "string",
+        "visible": true
+      },
+      "Label": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": "Work"
+      },
+      "Preferred": {
+        "type": "boolean",
+        "visible": true,
+        "optional": true,
+        "default": false
+      },
+      "Extension": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": ""
+      },
+      "SpeedDial": {
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "default": ""
+      },
+      "ClientID": {
+        "type": "number",
+        "visible": false
+      },
+      "TypeID": {
+        "type": "select",
+        "visible": true,
+        "default": "WK",
+        "constraints": {
+          "options": {
+            "Home": "HM",
+            "Cellular": "CL",
+            "Work": "WK",
+            "Pager": "PG",
+            "Toll Free": "TF"
+          }
+        }
+      },
+      "RecID": {
+        "type": "number",
+        "visible": false,
+        "default": 0
+      }
+    }
+  },
+  "addresses": {
+    "type": "array",
+    "readonly": false,
+    "editExisting": true,
+    "hydrateWithContactID": ["ClientID"],
+    "hydrateWithRecID": ["RecID"],
+    "getUrl": "/contacts/{contactID}/addresses",
+    "addUrl": "/contacts/{contactID}/addresses/0",
+    "updateUrl": "/contacts/{contactID}/addresses/{RecID}",
+    "deleteUrl": "/contacts/{contactID}/addresses/{RecID}",
+    "fields": {
+      "Address1": {
+        "type": "string",
+        "visible": true
+      },
+      "Address2": {
+        "type": "string",
+        "visible": true,
+        "default": "",
+        "optional": true
+      },
+      "City": {
+        "type": "string",
+        "visible": true
+      },
+      "State": {
+        "type": "string",
+        "visible": true
+      },
+      "Preferred": {
+        "type": "boolean",
+        "visible": true,
+        "optional": true,
+        "default": false
+      },
+      "Primary": {
+        "type": "boolean",
+        "visible": true,
+        "optional": true,
+        "default": false
+      },
+      "Label": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Zip": {
+        "type": "number",
+        "visible": true,
+        "optional": true
+      },
+      "TypeID": {
+        "type": "select",
+        "visible": true,
+        "default": "H",
+        "constraints": {
+          "options": {
+            "Home": "H",
+            "Mailing": "M",
+            "Other": "O",
+            "Work": "W"
+          }
+        }
+      },
+      "ClientID": {
+        "type": "number",
+        "visible": false
+      },
+      "RecID": {
+        "type": "number",
+        "visible": false,
+        "default": 0
+      }
+    }
+  },
+  "accounts": {
+    "type": "array",
+    "readonly": false,
+    "editExisting": true,
+    "hydrateWithContactID": ["ClientID"],
+    "hydrateWithRecID": ["RecID"],
+    "getUrl": "/contacts/{contactID}/accounts",
+    "addUrl": "/contacts/{contactID}/accounts/0",
+    "updateUrl": "/contacts/{contactID}/accounts/{RecID}",
+    "fields": {
+      "Number": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Company": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Product": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Manager": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Model": {
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "Discretionary": {
+        "type": "boolean",
+        "visible": true,
+        "default": false,
+        "optional": true
+      },
+      "Managed": {
+        "type": "boolean",
+        "visible": true,
+        "default": false,
+        "optional": true
+      },
+      "TaxQualified": {
+        "type": "boolean",
+        "visible": true,
+        "default": false,
+        "optional": true
+      },
+      "StatusID": {
+        "type": "select",
+        "visible": false,
+        "default": 1
+      },
+      "TypeID": {
+        "type": "select",
+        "visible": true,
+        "optional": true,
+        "default": 13,
+        "constraints": {
+          "options": {
+            "401(k)": 7,
+            "529 Plan": 12,
+            "Brokerage Account": 3,
+            "Cash Management Account": 23,
+            "Cash or Equivalents": 38,
+            "Disability Insurance": 17,
+            "Donor Advised Fund": 24,
+            "Educational Savings Account": 34,
+            "Fee-Based Account": 8,
+            "Financial Plan": 14,
+            "Fixed Annuity": 6,
+            "Group Dental": 29,
+            "Group Disability": 32,
+            "Group Life": 35,
+            "Group Long Term Care": 31,
+            "Group Medical": 28,
+            "Group Voluntary Life": 36,
+            "Indexed Annuity": 24,
+            "Individual Dental": 30,
+            "Individual Life": 22,
+            "Individual Medical": 27,
+            "ISI Capital Account": 9,
+            "Long Term Care": 18,
+            "Long Term Disability": 16,
+            "Medicare Advantage Plan": 40,
+            "Medicare Prescription Drug Plan (Part D)": 41,
+            "Medicare Supplement Plan": 42,
+            "Mutual Fund": 4,
+            "Other": 13,
+            "Pooled Income Fund": 26,
+            "Profit Sharing": 11,
+            "REIT": 33,
+            "Return of Premium Term Life Insurance": 43,
+            "Separately Managed Account": 25,
+            "Solo 401(k)": 15,
+            "Term Life": 5,
+            "TSA": 44,
+            "Universal Life": 19,
+            "Variable Annuity": 1,
+            "Variable Life": 39,
+            "Variable Universal Life": 2,
+            "Whole Life": 20,
+            "Worker's Comp": 37
+          }
+        }
+      },
+      "TaxQualifiedID": {
+        "type": "select",
+        "visible": true,
+        "optional": true,
+        "default": 9,
+        "constraints": {
+          "options": {
+            "401(a)": 21,
+            "401(k)": 7,
+            "403(b)": 3,
+            "457 Plan": 4,
+            "529 Plan": 15,
+            "Beneficiary IRA": 20,
+            "Educational IRA": 5,
+            "Health Savings Account": 17,
+            "HR10": 6,
+            "Medical Savings Account": 18,
+            "Non Deductible IRA": 19,
+            "Other": 9,
+            "Pension Plan": 8,
+            "Profit Sharing Plan": 12,
+            "Rollover IRA": 16,
+            "Roth IRA": 1,
+            "SEP IRA": 10,
+            "Simple IRA": 11,
+            "Traditional IRA": 2
+          }
+        }
+      },
+      "ClientID": {
+        "type": "number",
+        "visible": false
+      },
+      "RecID": {
+        "type": "number",
+        "visible": false,
+        "default": 0
+      }
+    }
+  }
+}

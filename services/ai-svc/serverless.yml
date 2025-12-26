@@ -1,0 +1,130 @@
+service: ai-svc
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-domain-manager
+  - serverless-plugin-aws-alerts
+
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4003
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  domains:
+    dev: dev.api.finpace.app
+    prod: api.finpace.app
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    prod: us-east-1_ETgyYDHTB
+
+  cognitoClientIds:
+    dev: 39koo1m2verlg0p3jna22os6ep
+    prod: 7g8sc6ol80d19fjos46igpqd3k
+
+  cognitoPoolNames:
+    dev: dev-v3
+    prod: prod
+
+  iotDataEndpoints:
+    dev: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+    prod: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+
+  environments:
+    dev: DEV
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: 'v1/ai'
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 512
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    USER_POOL_ID: ${self:custom.userPools.${self:custom.stage}}
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - events:*
+            - sns:*
+            - s3:*
+            - cognito-identity:*
+            - cognito-idp:*
+            - dynamodb:*
+            - iam:*
+            - cloudwatch:*
+          Resource: '*'
+
+functions:
+  ai-generate-suggestion:
+    name: ai-generate-suggestion-${self:custom.stage}
+    handler: suggestions/handler.generateSuggestion
+    events:
+      - http:
+          path: /suggestions
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'

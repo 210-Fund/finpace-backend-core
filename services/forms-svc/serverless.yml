@@ -1,0 +1,184 @@
+service: forms-svc
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-domain-manager
+  - serverless-plugin-aws-alerts
+  - serverless-offline-aws-eventbridge
+
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4000
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    prod: us-east-1_ETgyYDHTB
+
+  cognitoClientIds:
+    dev: 39koo1m2verlg0p3jna22os6ep
+    prod: 7g8sc6ol80d19fjos46igpqd3k
+
+  cognitoPoolNames:
+    dev: dev-v3
+    prod: prod
+
+  iotDataEndpoints:
+    dev: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+    prod: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+
+  environments:
+    dev: DEV
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  serverless-offline-aws-eventbridge:
+    port: 4010
+    mockEventBridgeServer: true
+    hostname: 127.0.0.1
+    pubSubPort: 4011
+    debug: true
+    account: ''
+    maximumRetryAttempts: 10
+    retryDelayMs: 500
+    payloadSizeLimit: '10mb'
+
+  domains:
+    dev: dev.api.finpace.app
+    prod: api.finpace.app
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: 'v2/forms'
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 512
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - iot:*
+            - events:*
+            - sns:*
+            - cognito-identity:*
+            - cognito-idp:*
+            - dynamodb:*
+            - s3:*
+          Resource: '*'
+
+functions:
+  create-public-form-v2:
+    name: create-public-form-v2-${self:custom.stage}
+    handler: functions/forms/public-create.handler
+    events:
+      - http:
+          path: /public/new
+          method: post
+          cors: true
+          authorizer:
+            name: captcha-authorizer
+            resultTtlInSeconds: 0
+
+  update-public-form-v2:
+    name: update-public-form-v2-${self:custom.stage}
+    handler: functions/forms/public-update.handler
+    events:
+      - http:
+          path: /public/edit/{formId}
+          method: put
+          request:
+            parameters:
+              paths:
+                formId: true
+          cors: true
+
+  # get-public-form:
+  #   name: get-public-form-${self:custom.stage}
+  #   handler: functions/forms/public-get.handler
+  #   events:
+  #     - http:
+  #         path: /public/{formId}
+  #         method: get
+  #         request:
+  #           parameters:
+  #             paths:
+  #               formId: true
+  #         cors: true
+
+  # update-public-form:
+  #   name: update-public-form-${self:custom.stage}
+  #   handler: functions/forms/public-update.handler
+  #   events:
+  #     - http:
+  #         path: /public/{formId}
+  #         method: put
+  #         request:
+  #           parameters:
+  #             paths:
+  #               formId: true
+  #         cors: true
+
+  captcha-authorizer:
+    name: captcha-authorizer-${self:custom.stage}
+    handler: functions/authorizer/captcha.handler
+
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'

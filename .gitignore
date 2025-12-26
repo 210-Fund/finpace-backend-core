@@ -1,0 +1,9 @@
+node_modules
+.serverless
+.vscode
+.esbuild
+.env
+.idea
+
+# DS Store
+.DS_Store

@@ -1,0 +1,1094 @@
+{
+  "id": {
+    "name": "ID",
+    "type": "number",
+    "visible": true,
+    "readonly": true,
+    "optional": true
+  },
+  "creator": {
+    "name": "Creator",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "created_at": {
+    "name": "Created At",
+    "type": "date",
+    "visible": true,
+    "readonly": true,
+    "optional": true
+  },
+  "updated_at": {
+    "name": "Updated At",
+    "type": "date",
+    "visible": true,
+    "readonly": true,
+    "optional": true
+  },
+  "prefix": {
+    "name": "Prefix",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "first_name": {
+    "name": "First Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "middle_name": {
+    "name": "Middle Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "last_name": {
+    "name": "Last Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "suffix": {
+    "name": "Suffix",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "nickname": {
+    "name": "Nickname",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "job_title": {
+    "name": "Job Title",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "company_name": {
+    "name": "Company Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "twitter_name": {
+    "name": "Twitter Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "linkedin_url": {
+    "name": "LinkedIn URL",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "background_information": {
+    "name": "Background Information",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "birth_date": {
+    "name": "Birthdate",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "anniversary": {
+    "name": "Anniversary",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "client_since": {
+    "name": "Client Since",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "date_of_death": {
+    "name": "Date of Death",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "assigned_to": {
+    "name": "Assigned To",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "referred_by": {
+    "name": "Referred By",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "ssn": {
+    "name": "SSN",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "type": {
+    "name": "Type",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Person": "Person",
+        "Household": "Household",
+        "Organization": "Organization",
+        "Trust": "Trust"
+      }
+    }
+  },
+  "gender": {
+    "name": "Gender",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Male": "Male",
+        "Female": "Female",
+        "Unknown": "Unknown",
+        "Non-binary": "Non-binary"
+      }
+    }
+  },
+  "contact_source": {
+    "name": "Contact Source",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Referral": "Referral",
+        "Conference": "Conference",
+        "Direct Mail": "Direct Mail",
+        "Cold Call": "Cold Call",
+        "Other": "Other"
+      }
+    }
+  },
+  "contact_type": {
+    "name": "Contact Type",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Client": "Client",
+        "Past Client": "Past Client",
+        "Prospect": "Prospect",
+        "Vendor": "Vendor",
+        "Organization": "Organization"
+      }
+    }
+  },
+  "status": {
+    "name": "Status",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Active": "Active",
+        "Inactive": "Inactive"
+      }
+    }
+  },
+  "marital_status": {
+    "name": "Marital Status",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Married": "Married",
+        "Single": "Single",
+        "Divorced": "Divorced",
+        "Widowed": "Widowed",
+        "Life Partner": "Life Partner",
+        "Seperated": "Seperated",
+        "Unknown": "Unknown"
+      }
+    }
+  },
+  "attorney": {
+    "name": "Attorney",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "cpa": {
+    "name": "CPA",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "doctor": {
+    "name": "Doctor",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "insurance": {
+    "name": "Insurance",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "business_manager": {
+    "name": "Business Manager",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "family_officer": {
+    "name": "Family Officer",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "assistant": {
+    "name": "Assistant",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "other": {
+    "name": "Other",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "trusted_contact": {
+    "name": "Trusted Contact",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "important_information": {
+    "name": "Important Information",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "personal_interests": {
+    "name": "Personal Interests",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "investment_objective": {
+    "name": "Investment Objective",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Aggressive Growth": "Aggressive Growth",
+        "Growth": "Growth",
+        "Income": "Income",
+        "Safety of Principal": "Safety of Principal"
+      }
+    }
+  },
+  "time_horizon": {
+    "name": "Time Horizon",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Short Term": "Short Term",
+        "Intermediate": "Intermediate",
+        "Long Term": "Long Term"
+      }
+    }
+  },
+  "risk_tolerance": {
+    "name": "Risk Tolerance",
+    "type": "string",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "options": {
+        "Low": "Low",
+        "Moderate": "Moderate",
+        "High Risk": "High Risk"
+      }
+    }
+  },
+  "mutual_fund_experience": {
+    "name": "Mutual Fund Experience",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "stocks_and_bonds_experience": {
+    "name": "Stocks and Bonds Experience",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "partnerships_experience": {
+    "name": "Partnerships Experience",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "other_investing_experience": {
+    "name": "Other Investing Experience",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "gross_annual_income": {
+    "name": "Gross Annual Income",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "assets": {
+    "name": "Assets",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "non_liquid_assets": {
+    "name": "Non Liquid Assets",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "liabilities": {
+    "name": "Liabilities",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "adjusted_gross_income": {
+    "name": "Adjusted Gross Income",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "estimated_taxes": {
+    "name": "Estimated Taxes",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "confirmed_by_tax_return": {
+    "name": "Confirmed by Tax Return",
+    "type": "boolean",
+    "visible": true,
+    "optional": true
+  },
+  "tax_year": {
+    "name": "Tax Year",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "tax_bracket": {
+    "name": "Tax Bracket",
+    "type": "number",
+    "visible": true,
+    "optional": true
+  },
+  "birth_place": {
+    "name": "Birth Place",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "maiden_name": {
+    "name": "Maiden Name",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "passport_number": {
+    "name": "Passport Number",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "green_card_number": {
+    "name": "Green Card Number",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "occupation": {
+    "name": "Occupation",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "name": {
+        "name": "Name",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "start_date": {
+        "name": "Start Date",
+        "type": "date",
+        "visible": true,
+        "optional": true,
+        "constraints": {
+          "format": "yyyy-mm-dd"
+        }
+      }
+    }
+  },
+  "drivers_license": {
+    "name": "Driver's License",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "number": {
+        "name": "Number",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "state": {
+        "name": "State",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "issued_date": {
+        "name": "Issue Date",
+        "type": "date",
+        "visible": true,
+        "optional": true,
+        "constraints": {
+          "format": "yyyy-mm-dd"
+        }
+      },
+      "expires_date": {
+        "name": "Expires Date",
+        "type": "date",
+        "visible": true,
+        "optional": true,
+        "constraints": {
+          "format": "yyyy-mm-dd"
+        }
+      }
+    }
+  },
+  "retirement_date": {
+    "name": "Retirement Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "signed_fee_agreement_date": {
+    "name": "Signed Fee Agreement Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "signed_ips_agreement_date": {
+    "name": "Signed IPS Agreement Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "signed_fp_agreement_date": {
+    "name": "Signed FP Agreement Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "last_adv_offering_date": {
+    "name": "Last ADV Offering Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "initial_crs_offering_date": {
+    "name": "Initial CRS Offering Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "last_crs_offering_date": {
+    "name": "Last CRS Offering Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "last_privacy_offering_date": {
+    "name": "Last Privacy Offering Date",
+    "type": "date",
+    "visible": true,
+    "optional": true,
+    "constraints": {
+      "format": "yyyy-mm-dd"
+    }
+  },
+  "household": {
+    "name": "Household",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "id": {
+        "name": "ID",
+        "type": "number",
+        "visible": true,
+        "optional": true
+      },
+      "name": {
+        "name": "Name",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "title": {
+        "name": "Title",
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "constraints": {
+          "options": {
+            "Head": "Head",
+            "Spouse": "Spouse",
+            "Partner": "Partner",
+            "Child": "Child",
+            "Grandchild": "Grandchild",
+            "Parent": "Parent",
+            "Grandparent": "Grandparent",
+            "Sibling": "Sibling",
+            "Other Dependent": "Other Dependent"
+          }
+        }
+      },
+      "members": {
+        "name": "Members",
+        "type": "array",
+        "visible": true,
+        "optional": true,
+        "fields": {
+          "id": {
+            "name": "Name",
+            "type": "number",
+            "visible": true,
+            "optional": true
+          },
+          "first_name": {
+            "name": "First Name",
+            "type": "string",
+            "visible": true,
+            "optional": true
+          },
+          "last_name": {
+            "name": "Last Name",
+            "type": "string",
+            "visible": true,
+            "optional": true
+          },
+          "title": {
+            "name": "Title",
+            "type": "string",
+            "visible": true,
+            "optional": true
+          },
+          "type": {
+            "name": "Type",
+            "type": "string",
+            "visible": true,
+            "optional": true
+          }
+        }
+      }
+    }
+  },
+  "image": {
+    "name": "Image",
+    "type": "string",
+    "visible": true,
+    "optional": true
+  },
+  "tags": {
+    "name": "Tags",
+    "type": "array",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "id": {
+        "name": "ID",
+        "type": "number",
+        "visible": true,
+        "optional": true
+      },
+      "name": {
+        "name": "Name",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "street_addresses__Work": {
+    "name": "Address - Work",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "street_line_1": {
+        "name": "Street Line 1",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "street_line_2": {
+        "name": "Street Line 2",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "city": {
+        "name": "City",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "state": {
+        "name": "State",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "zip_code": {
+        "name": "Zip Code",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "country": {
+        "name": "Country",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "street_addresses__Home": {
+    "name": "Address - Home",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "street_line_1": {
+        "name": "Street Line 1",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "street_line_2": {
+        "name": "Street Line 2",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "city": {
+        "name": "City",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "state": {
+        "name": "State",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "zip_code": {
+        "name": "Zip Code",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "country": {
+        "name": "Country",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "street_addresses__Mobile": {
+    "name": "Address - Mobile",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "street_line_1": {
+        "name": "Street Line 1",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "street_line_2": {
+        "name": "Street Line 2",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "city": {
+        "name": "City",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "state": {
+        "name": "State",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "zip_code": {
+        "name": "Zip Code",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "country": {
+        "name": "Country",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "street_addresses__Other": {
+    "name": "Address - Other",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "street_line_1": {
+        "name": "Street Line 1",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "street_line_2": {
+        "name": "Street Line 2",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "city": {
+        "name": "City",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "state": {
+        "name": "State",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "zip_code": {
+        "name": "Zip Code",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "country": {
+        "name": "Country",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "email_addresses__Work": {
+    "name": "Email Address - Work",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "email_addresses__Other": {
+    "name": "Email Address - Other",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "email_addresses__Home": {
+    "name": "Email Address - Home",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "email_addresses__Mobile": {
+    "name": "Email Address - Mobile",
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "phone_numbers__Work": {
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "name": "Phone Number - Work",
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      },
+      "extension": {
+        "name": "Extension",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "phone_numbers__Home": {
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "name": "Phone Number - Home",
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      },
+      "extension": {
+        "name": "Extension",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "phone_numbers__Mobile": {
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "name": "Phone Number - Mobile",
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      },
+      "extension": {
+        "name": "Extension",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "phone_numbers__Other": {
+    "type": "object",
+    "visible": true,
+    "optional": true,
+    "name": "Phone Number - Other",
+    "fields": {
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      },
+      "extension": {
+        "name": "Extension",
+        "type": "string",
+        "visible": true,
+        "optional": true
+      }
+    }
+  },
+  "websites": {
+    "name": "Websites",
+    "type": "array",
+    "visible": true,
+    "optional": true,
+    "fields": {
+      "id": {
+        "name": "ID",
+        "type": "number",
+        "visible": true,
+        "optional": true
+      },
+      "address": {
+        "name": "Address",
+        "type": "string",
+        "visible": true
+      },
+      "principal": {
+        "name": "Principal",
+        "type": "boolean",
+        "visible": true,
+        "optional": true
+      },
+      "kind": {
+        "name": "Kind",
+        "type": "string",
+        "visible": true,
+        "optional": true,
+        "constraints": {
+          "options": {
+            "Website": "Website",
+            "Facebook": "Facebook",
+            "Blog": "Blog"
+          }
+        }
+      }
+    }
+  }
+}

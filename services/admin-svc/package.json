@@ -1,0 +1,16 @@
+{
+  "name": "admin-svc",
+  "version": "1.0.0",
+  "description": "admin service",
+  "scripts": {
+    "start": "serverless offline start --verbose --stage dev",
+    "package": "serverless package --verbose",
+    "deploy:develop": "serverless deploy --verbose --stage dev",
+    "deploy:main": "serverless deploy --verbose --stage prod"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "",
+  "license": "ISC"
+}

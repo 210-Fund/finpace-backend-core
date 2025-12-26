@@ -1,0 +1,1484 @@
+[
+  {
+    "FundFamily": "American",
+    "FundName": "AMCAP FUND R4",
+    "Cusip": "023375843",
+    "Symbol": "RAFEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN BALANCED FD R4",
+    "Cusip": "024071847",
+    "Symbol": "RLBEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "American Funds Global Balanced - R4",
+    "Cusip": "02629W833",
+    "Symbol": "RGBEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMER US GOVT SECURITIES R4",
+    "Cusip": "026300848",
+    "Symbol": "RGVEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN FUNDS MORTGAGE FUND-R-4",
+    "Cusip": "02630V832",
+    "Symbol": "RMAEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN HIGH INCOME TR R4",
+    "Cusip": "026547844",
+    "Symbol": "RITEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN MUTUAL FD R4",
+    "Cusip": "027681840",
+    "Symbol": "RMFEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "BOND FD OF AMERICA R4",
+    "Cusip": "097873848",
+    "Symbol": "RBFEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMER CAPITAL INCOME BUILDER R4",
+    "Cusip": "140193848",
+    "Symbol": "RIREX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMER CAPITAL WORLD BOND FD R4 (2431)",
+    "Cusip": "140541848",
+    "Symbol": "RCWEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMER CAP WORLD GRTH INCOME R4",
+    "Cusip": "140543844",
+    "Symbol": "RWIEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "EUROPACIFIC GROWTH FD R4",
+    "Cusip": "298706847",
+    "Symbol": "REREX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMER FUNDAMENTAL INVESTORS R4",
+    "Cusip": "360802847",
+    "Symbol": "RFNEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "GROWTH FD OF AMERICA R4 (2405)",
+    "Cusip": "399874841",
+    "Symbol": "RGAEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "INCOME FD OF AMERICA R4",
+    "Cusip": "453320848",
+    "Symbol": "RIDEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "INTERMED BOND FD OF AMER R4",
+    "Cusip": "458809845",
+    "Symbol": "RBOEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "INTERNATIONAL GROWTH AND INCOM",
+    "Cusip": "45956T832",
+    "Symbol": "RIGEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "INVESTMENT CO OF AMERICA R4 (2404)",
+    "Cusip": "461308843",
+    "Symbol": "RICEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN NEW ECONOMY FD R4",
+    "Cusip": "643822844",
+    "Symbol": "RNGEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN NEW PERSPECTIVE R4 (2407)",
+    "Cusip": "648018844",
+    "Symbol": "RNPEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN NEW WORLD FD R4",
+    "Cusip": "649280849",
+    "Symbol": "RNWEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "AMERICAN SMALLCAP WORLD FD R4",
+    "Cusip": "831681846",
+    "Symbol": "RSLEX"
+  },
+  {
+    "FundFamily": "American",
+    "FundName": "American Washington Mutual Investors Fund - R4",
+    "Cusip": "939330841",
+    "Symbol": "RWMEX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK AGGRESSIVEGROWTH PREPARED CL A",
+    "Cusip": "09256H799",
+    "Symbol": "BAAPX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK HIGH YIELDBOND CLASS A",
+    "Cusip": "09260B663",
+    "Symbol": "BHYAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK EMERGING MARKETS FD INC A",
+    "Cusip": "09251J105",
+    "Symbol": "MDDCX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK EQUITY DIVIDEND FD CL A",
+    "Cusip": "09251M108",
+    "Symbol": "MDDVX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK INTERNATIONAL FD A",
+    "Cusip": "09248G107",
+    "Symbol": "MDILX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK INTERNAT'L OPPORT CLASS A",
+    "Cusip": "091929307",
+    "Symbol": "BREAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LATIN AMERICA FD CL A",
+    "Cusip": "09250X105",
+    "Symbol": "MDLTX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LONGDURATION BOND PORT A",
+    "Cusip": "091937219",
+    "Symbol": "BLADX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK INFLATION PRO BOND PORT INV A",
+    "Cusip": "09260B572",
+    "Symbol": "BPRAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK CAPITAL APPRECIATION INVT A",
+    "Cusip": "09251R107",
+    "Symbol": "MDFGX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK FOCUS GROWTH FD INC A",
+    "Cusip": "09251P101",
+    "Symbol": "MDFOX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LARGE CAP VALUE FD CL A",
+    "Cusip": "09250J858",
+    "Symbol": "MDLVX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LARGE CAP CORE FUND CL A",
+    "Cusip": "09250J106",
+    "Symbol": "MDLRX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LARGE CAP CORE PLUS CL A",
+    "Cusip": "09250J759",
+    "Symbol": "BALPX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK MID CAP GROWTH EQUITY CL A",
+    "Cusip": "091928846",
+    "Symbol": "BMGAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK MID CAP VALUE EQUITY CL A",
+    "Cusip": "091928788",
+    "Symbol": "BMCAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK MID CAP VALUE OPPORTIES CL A",
+    "Cusip": "09255V104",
+    "Symbol": "MDRFX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK CORE BOND PORTFOLIO CL A",
+    "Cusip": "09260B101",
+    "Symbol": "BCBAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK LOW DURATION CLASS A",
+    "Cusip": "09260B523",
+    "Symbol": "BLDAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK MULTI ASSET INCOME PORT A",
+    "Cusip": "09256H351",
+    "Symbol": "BAICX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK STRATEGIC INC OPP PORT CL A",
+    "Cusip": "09260B416",
+    "Symbol": "BASIX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK GLOBAL ALLOCATION CL A",
+    "Cusip": "09251T103",
+    "Symbol": "MDLOX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK HEALTH SCIENCES OPP PRT A",
+    "Cusip": "091937573",
+    "Symbol": "SHSAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACK ROCK ALL CAP ENERGY & RESOURCES A",
+    "Cusip": "091937334",
+    "Symbol": "BACAX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK NATURAL RESOURCES TR CL A",
+    "Cusip": "09252H108",
+    "Symbol": "MDGRX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK GLOBAL DYN EQUITY INV CL A",
+    "Cusip": "09251W106",
+    "Symbol": "MDEGX"
+  },
+  {
+    "FundFamily": "BLACKROCK FUNDS",
+    "FundName": "BLACKROCK GLOBAL SMALL CAP FD CL A",
+    "Cusip": "09252A103",
+    "Symbol": "MDGCX"
+  },
+  {
+    "FundFamily": "DIREXION",
+    "FundName": "DIREXION MONTHLY S&P 500 BEAR 2X INV",
+    "Cusip": "254939218",
+    "Symbol": "DXSSX"
+  },
+  {
+    "FundFamily": "DIREXION",
+    "FundName": "DIREXION MONTHLY S&P 500 BULL 2X INV",
+    "Cusip": "254939705",
+    "Symbol": "DXSLX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN GROWTH OPPORTUNITIES FD A",
+    "Cusip": "354713687",
+    "Symbol": "FGRAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN FOUNDING FDPORTFOLIO CL A",
+    "Cusip": "35472P844",
+    "Symbol": "FFALX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN TEMPLETON CONSERV ALLOC CL A",
+    "Cusip": "35472P109",
+    "Symbol": "FTCIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN TEMPLETON GROWTH ALLOC CL A",
+    "Cusip": "35472P505",
+    "Symbol": "FGTIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN TEMPLETON MOD ALLOC CLASS A",
+    "Cusip": "35472P307",
+    "Symbol": "FMTIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN BALANCED FDCL A",
+    "Cusip": "353612682",
+    "Symbol": "FBLAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN RISING DIVIDENDS CLASS A",
+    "Cusip": "353825102",
+    "Symbol": "FRDPX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "MUTUAL SERIES MUTUALEUROPEAN CLASS A",
+    "Cusip": "628380834",
+    "Symbol": "TEMIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN INTL GROWTH CL A",
+    "Cusip": "353533730",
+    "Symbol": "FNGAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON FOREIGN CLASS A",
+    "Cusip": "880196209",
+    "Symbol": "TEMFX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN COREFOLIO ALLOCATION CL A",
+    "Cusip": "35472P786",
+    "Symbol": "FTCOX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN FLEX CAP GROWTH CL A",
+    "Cusip": "35251D103",
+    "Symbol": "FKCGX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN FOCUSED CORE EQUITY CL A",
+    "Cusip": "354713448",
+    "Symbol": "FCEQX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN GROWTH CLASS A",
+    "Cusip": "353496508",
+    "Symbol": "FKGRX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN MUTUAL RECOVERY CL A",
+    "Cusip": "35402P203",
+    "Symbol": "FMRAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN SMALL-MID CAP GROWTH A",
+    "Cusip": "354713109",
+    "Symbol": "FRSGX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON BRIC FD CL A",
+    "Cusip": "88019R757",
+    "Symbol": "TABRX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON CHINA WORLD FD CL A",
+    "Cusip": "88018X201",
+    "Symbol": "TCWAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON EMERGING MRTKS SMALL CAP A",
+    "Cusip": "88019R732",
+    "Symbol": "TEMMX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN BALANCE SHEET INVESTMENT A",
+    "Cusip": "355148107",
+    "Symbol": "FRBSX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "MUTUAL SERIES MUTUALBEACON CLASS A",
+    "Cusip": "628380875",
+    "Symbol": "TEBIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "MUTUAL SERIES MUTUALSHARES CLASS A",
+    "Cusip": "628380602",
+    "Symbol": "TESIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN LOW DURATN TOTAL RETURN CL A",
+    "Cusip": "353612690",
+    "Symbol": "FLDAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN TOTALRETURN CL A",
+    "Cusip": "353612856",
+    "Symbol": "FKBAX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "MUTUAL SERIES FINCL SERVICES CLASS A",
+    "Cusip": "354026106",
+    "Symbol": "TFSIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN NATURAL RESOURCES A",
+    "Cusip": "354713604",
+    "Symbol": "FRNRX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN GOLD AND PRECIOUS METALS CL A",
+    "Cusip": "353535107",
+    "Symbol": "FKRCX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN DYNATECH FUND A",
+    "Cusip": "353496201",
+    "Symbol": "FKDNX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "FRANKLIN MUTUAL QUEST FUND CLASS A",
+    "Cusip": "628380800",
+    "Symbol": "TEQIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "MUTUAL SERIES GLOBALDISCOVERY CLASS A",
+    "Cusip": "628380859",
+    "Symbol": "TEDIX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON GROWTH CLASS A",
+    "Cusip": "880199104",
+    "Symbol": "TEPLX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON GLOBAL SMALL CO FUND CL A",
+    "Cusip": "88022L102",
+    "Symbol": "TEMGX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON WORLD CLASS A",
+    "Cusip": "880196100",
+    "Symbol": "TEMWX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON GLOBAL BOND CLASS A",
+    "Cusip": "880208103",
+    "Symbol": "TPINX"
+  },
+  {
+    "FundFamily": "FRANKLIN TEMPLETON",
+    "FundName": "TEMPLETON GLOBAL TOTAL RETURN CL A",
+    "Cusip": "880208889",
+    "Symbol": "TGTRX"
+  },
+  {
+    "FundFamily": "HEARTLAND",
+    "FundName": "HEARTLAND VALUE",
+    "Cusip": "422359109",
+    "Symbol": "HRTVX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO CONVERTIBLE SECURITIES MUTUAL FUND CLASS A",
+    "Cusip": "00888W403",
+    "Symbol": "CNSAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO CORPORATE BOND MUTUAL FUND CLASS A",
+    "Cusip": "1421858",
+    "Symbol": "ACCBX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO HIGH YIELD MUTUAL FUND CLASS A",
+    "Cusip": "00142C706",
+    "Symbol": "AMHYX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO DIVERSIFIED DIVIDEND MUTUAL FUND CLASS A",
+    "Cusip": "1413541",
+    "Symbol": "LCEAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO EQUITY AND INCOME MUTUAL FUND CLASS A",
+    "Cusip": "00142J479",
+    "Symbol": "ACEIX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO EQV EUROPEAN EQUITY MUTUAL FUND CLASS A",
+    "Cusip": "8882854",
+    "Symbol": "AEDAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO INCOME FUND CL A",
+    "Cusip": "00142C847",
+    "Symbol": "AGOVX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO CHARTER MUTUAL FUND CLASS A",
+    "Cusip": "1413103",
+    "Symbol": "CHTRX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO MAIN STREET MID CAP FUND CL A",
+    "Cusip": "00900R572",
+    "Symbol": "OPMSX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO SUMMIT MUTUAL FUND CLASS A",
+    "Cusip": "1413160",
+    "Symbol": "ASMMX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO AMERICAN FRANCHISE MUTUAL FUND CLASS A",
+    "Cusip": "00142J578",
+    "Symbol": "VAFAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO DISCOVERY MID CAP GROWTH FUND CL A",
+    "Cusip": "00143W842",
+    "Symbol": "OEGAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO EQUALLY WEIGHTED S&P 500 FUND A",
+    "Cusip": "00142J818",
+    "Symbol": "VADAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO WORLD BOND FACTOR FUND CL A",
+    "Cusip": "00141V507",
+    "Symbol": "AUBAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO S&P 500 INDEX MUTUAL FUND CLASS A",
+    "Cusip": "00142J628",
+    "Symbol": "SPIAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO AMERICAN VALUE MUTUAL FUND CLASS A",
+    "Cusip": "00143M844",
+    "Symbol": "MSAVX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO COMSTOCK MUTUAL FUND CLASS A",
+    "Cusip": "00143M711",
+    "Symbol": "ACSTX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GROWTH AND INCOME MUTUAL FUND CLASS A",
+    "Cusip": "00142J362",
+    "Symbol": "ACGIX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO EQV ASIA PACIFIC EQUITY MUTUAL FUND CLASS A",
+    "Cusip": "8882888",
+    "Symbol": "ASIAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GREATER CHINA FUND CL A",
+    "Cusip": "00141T155",
+    "Symbol": "AACFX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO SMALL CAP GROWTH MUTUAL FUND CLASS A",
+    "Cusip": "00141M770",
+    "Symbol": "GTSAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GOLD & SPECIAL MINERALS FUND CL A",
+    "Cusip": "00143N750",
+    "Symbol": "OPGSX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL REAL ESTATE INCOME FUND CL A",
+    "Cusip": "00141A628",
+    "Symbol": "ASRAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO REAL ESTATE MUTUAL FUND CLASS A",
+    "Cusip": "00142C565",
+    "Symbol": "IARAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL GROWTH MUTUAL FUND CLASS A",
+    "Cusip": "008882300",
+    "Symbol": "AGGAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO BALANCED-RISK ALLOCATION FUND CL A",
+    "Cusip": "00141V747",
+    "Symbol": "ABRZX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO DEVELOPING MARKETS FUND CL A",
+    "Cusip": "00143W701",
+    "Symbol": "ODMAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO OPPENHEIMER INTERNATIONAL GROWTH FUND CL A",
+    "Cusip": "00900W647",
+    "Symbol": "OIGAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO QUALITY INCOME MUTUAL FUND CLASS A",
+    "Cusip": "00888W619",
+    "Symbol": "VKMGX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO CAPITAL APPRECIATION FUND CL A",
+    "Cusip": "00141G732",
+    "Symbol": "OPTFX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO MAIN STREET ALL CAP FUND CL A",
+    "Cusip": "00141B782",
+    "Symbol": "OMSOX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO SELECT RISK: HIGH GROWTH INVESTOR FUND CL A",
+    "Cusip": "00900R713",
+    "Symbol": "OAAIX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO ACTIVE ALLOCATION FUND CL A",
+    "Cusip": "00900R846",
+    "Symbol": "OAAAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO RISING DIVIDENDS FUND CL A",
+    "Cusip": "00141B584",
+    "Symbol": "OARDX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO DIVIDEND INCOME MUTUAL FUND CLASS A",
+    "Cusip": "00142F535",
+    "Symbol": "IAUTX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO SENIOR FLOATING RATE FUND CL A",
+    "Cusip": "00141G872",
+    "Symbol": "OOSAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO AMERICAN VALUE MUTUAL FUND CLASS A",
+    "Cusip": "00143M844",
+    "Symbol": "MSAVX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO COMSTOCK SELECT FUND CL A",
+    "Cusip": "00143N628",
+    "Symbol": "CGRWX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO INTERNATIONAL DIVERSIFIED FUND CL A",
+    "Cusip": "00900R101",
+    "Symbol": "OIDAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO MAIN STREET FUND CL A",
+    "Cusip": "00141B725",
+    "Symbol": "MSIGX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL STRATEGIC INCOME FUND CL A",
+    "Cusip": "00143K814",
+    "Symbol": "OPSIX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO MAIN STREET MID CAP FUND CL A",
+    "Cusip": "00900R572",
+    "Symbol": "OPMSX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL FUND CL A",
+    "Cusip": "00900W100",
+    "Symbol": "OPPAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL OPPORTUNITIES FUND CL A",
+    "Cusip": "00900W779",
+    "Symbol": "OPGIX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO GLOBAL FOCUS FUND CL A",
+    "Cusip": "00900W704",
+    "Symbol": "GLVAX"
+  },
+  {
+    "FundFamily": "INVESCO",
+    "FundName": "INVESCO INTERNATIONAL BOND FUND CL A",
+    "Cusip": "00143K673",
+    "Symbol": "OIBAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY INTERNATIONAL CORE EQUITY FD CL A",
+    "Cusip": "465897353",
+    "Symbol": "IVIAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY ASSET STRATEGY CL A",
+    "Cusip": "466000759",
+    "Symbol": "WASAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY BALANCED CLASS A",
+    "Cusip": "465898625",
+    "Symbol": "IBNAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY LIMITED TERM BOND FUND CL A",
+    "Cusip": "466000882",
+    "Symbol": "WLTAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY INTERNATIONAL GROWTH FD CL A",
+    "Cusip": "465897502",
+    "Symbol": "IVINX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY LARGE CAP GROWTH CL A",
+    "Cusip": "466000627",
+    "Symbol": "WLGAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY MANAGED INTERNATIONAL OPPS A",
+    "Cusip": "465898229",
+    "Symbol": "IVTAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY MID CAP GROWTH CL A",
+    "Cusip": "466000577",
+    "Symbol": "WMGAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY CORE EQUITY CL A",
+    "Cusip": "466000106",
+    "Symbol": "WCEAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY VALUE CL A",
+    "Cusip": "465898385",
+    "Symbol": "IYVAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY HIGH INCOME CL A",
+    "Cusip": "466000668",
+    "Symbol": "WHIAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY INTERNATIONAL BALANCED CLASS A",
+    "Cusip": "465898567",
+    "Symbol": "IVBAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY PACIFIC OPPORTUNITIES CL A",
+    "Cusip": "465897866",
+    "Symbol": "IPOAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY SMALL CAP GROWTHCL A",
+    "Cusip": "466000502",
+    "Symbol": "WSGAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY ENERGY FUND CL A",
+    "Cusip": "466000395",
+    "Symbol": "IEYAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY SCIENCE & TECHNOLOGY CL A",
+    "Cusip": "466000718",
+    "Symbol": "WSTAX"
+  },
+  {
+    "FundFamily": "IVY",
+    "FundName": "IVY CUNDILL GLOBAL VALUE CLASS A",
+    "Cusip": "465898880",
+    "Symbol": "ICDAX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS GLOBAL SELECT CL S",
+    "Cusip": "47103C498",
+    "Symbol": "JORIX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS BALANCED CLASS R",
+    "Cusip": "47103C803",
+    "Symbol": "JDBRX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS OVERSEASCLASS R",
+    "Cusip": "47103C456",
+    "Symbol": "JDIRX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS FUND CLASS R",
+    "Cusip": "47103C670",
+    "Symbol": "JDGRX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS TRITON CLASS R",
+    "Cusip": "47103C340",
+    "Symbol": "JGMRX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS GROWTH AND INCOME CLASS R",
+    "Cusip": "47103C621",
+    "Symbol": "JDNRX"
+  },
+  {
+    "FundFamily": "JANUS",
+    "FundName": "JANUS WORLDWIDE CLASS R",
+    "Cusip": "47103C282",
+    "Symbol": "JDWRX"
+  },
+  {
+    "FundFamily": "NATIONWIDE",
+    "FundName": "NATIONWIDE SHORT TERM BOND CLASS A",
+    "Cusip": "63868C847",
+    "Symbol": "NWJSX"
+  },
+  {
+    "FundFamily": "NATIONWIDE",
+    "FundName": "NATIONWIDE EQUITY INCOME FUND CL A",
+    "Cusip": "63868B427",
+    "Symbol": "NWGYX"
+  },
+  {
+    "FundFamily": "NATIONWIDE",
+    "FundName": "NATIONWIDE GENEVA MID CAP GRWTH A",
+    "Cusip": "63868B732",
+    "Symbol": "NWHVX"
+  },
+  {
+    "FundFamily": "NATIONWIDE",
+    "FundName": "NATIONWIDE NYSE ARCA TECH 100 INDEX A",
+    "Cusip": "63868B377",
+    "Symbol": "NWJCX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO ALL ASSET FUND CLASS A",
+    "Cusip": "72200Q711",
+    "Symbol": "PASAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO ALL ASSET ALL AUTHORITY CL A",
+    "Cusip": "72200Q232",
+    "Symbol": "PAUAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO CONVERTIBLE FUND CL A",
+    "Cusip": "693391872",
+    "Symbol": "PCVDX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO INVESTMENT GRADE CORP BOND CL A",
+    "Cusip": "722008307",
+    "Symbol": "PBDAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO TOTAL RETURN CLASS A",
+    "Cusip": "693390445",
+    "Symbol": "PTTAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO HIGH YIELD CLASS A",
+    "Cusip": "693390379",
+    "Symbol": "PHDAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO EMERGINGMARKETS BOND FUND A",
+    "Cusip": "693391575",
+    "Symbol": "PAEMX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO EMERGING LOCALBOND FUND CL A",
+    "Cusip": "72201F425",
+    "Symbol": "PELAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO FUNDAMENTAL INDEXPLUS TR FUND A",
+    "Cusip": "72201F888",
+    "Symbol": "PIXAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO INTL STOCKSPLSTR STRAT (US$HDG) A",
+    "Cusip": "72200Q430",
+    "Symbol": "PIPAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO REAL RETURN CLASS A",
+    "Cusip": "693391120",
+    "Symbol": "PRTNX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO GNMA CLASS A",
+    "Cusip": "693391476",
+    "Symbol": "PAGNX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO COMMODITIES PLUS STRATEGY CL A",
+    "Cusip": "72201P159",
+    "Symbol": "PCLAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO INTL STOCKSPLSTR STRAT (UNHDG) A",
+    "Cusip": "72201F557",
+    "Symbol": "PPUAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO STOCKSPLUS CLASS A",
+    "Cusip": "693391393",
+    "Symbol": "PSPAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO STOCKSPLUS TOTAL RETURN CL A",
+    "Cusip": "72200Q620",
+    "Symbol": "PTOAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO STOCKSPLUS TR SHORT STRATEGY CL A",
+    "Cusip": "72201F763",
+    "Symbol": "PSSAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO FLOATINGINCOME FUND CL A",
+    "Cusip": "722005162",
+    "Symbol": "PFIAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO FUNDAMENTAL ADVANTAGE TR STRAT A",
+    "Cusip": "72201M164",
+    "Symbol": "PTFAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO GLOBAL ADVT STRATEGY BOND CL A",
+    "Cusip": "72201M321",
+    "Symbol": "PGSAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO LOW DURATION CLASS A",
+    "Cusip": "693390411",
+    "Symbol": "PTLAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO MORTGAGEBACKED SEC CL A",
+    "Cusip": "693391526",
+    "Symbol": "PMRAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO SHORT TERM CLASS A",
+    "Cusip": "693391211",
+    "Symbol": "PSHAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO UNCONSTRAINED BOND FUND CL A",
+    "Cusip": "72201M479",
+    "Symbol": "PUBAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO DIVERSIFIED INCOME FUND CL A",
+    "Cusip": "72200Q661",
+    "Symbol": "PDVAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO INCOME FUND CL A",
+    "Cusip": "72201F474",
+    "Symbol": "PONAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO SMALL CAP STOCKSPLUS TR CL A",
+    "Cusip": "72201F698",
+    "Symbol": "PCKAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO COMMODITY REAL RETURN CL A",
+    "Cusip": "722005584",
+    "Symbol": "PCRAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO FOREIGN BOND FUND (UNHEDGED) CL A",
+    "Cusip": "722005196",
+    "Symbol": "PFUAX"
+  },
+  {
+    "FundFamily": "PIMCO",
+    "FundName": "PIMCO GLOBAL BOND FUND (UNHEDGED) CL A",
+    "Cusip": "72202G356",
+    "Symbol": "PAGPX"
+  },
+  {
+    "FundFamily": "PSI",
+    "FundName": "PSI MARKET NEUTRAL CLASS A",
+    "Cusip": "66537V211",
+    "Symbol": "FXMAX"
+  },
+  {
+    "FundFamily": "PSI",
+    "FundName": "PSI STRATEGIC GROWTHCLASS A",
+    "Cusip": "66537V187",
+    "Symbol": "FXSAX"
+  },
+  {
+    "FundFamily": "PSI",
+    "FundName": "PSI TACTICAL GROWTH CLASS A",
+    "Cusip": "66537V179",
+    "Symbol": "FXTAX"
+  },
+  {
+    "FundFamily": "PSI",
+    "FundName": "PSI TOTAL RETURN CLASS A",
+    "Cusip": "66537V195",
+    "Symbol": "FXBAX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM INCOME FUND CLASS A",
+    "Cusip": "746792100",
+    "Symbol": "PINCX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "Putnam Large Cap Value Fund",
+    "Cusip": "746745108",
+    "Symbol": "PEYAX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM US GOVERNMENTINCOME TRUST CLASS A",
+    "Cusip": "746885102",
+    "Symbol": "PGSIX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM GROWTH OPPORTUNITIES CL A",
+    "Cusip": "746802800",
+    "Symbol": "POGAX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM INVESTORS CLASS A",
+    "Cusip": "746809102",
+    "Symbol": "PINVX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM RESEARCH CLASS A",
+    "Cusip": "746802883",
+    "Symbol": "PNRAX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM VOYAGERCLASS A",
+    "Cusip": "747012102",
+    "Symbol": "PVOYX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM ABSOLUTE RETURN 100 FUND CL A",
+    "Cusip": "746764448",
+    "Symbol": "PARTX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM ABSOLUTE RETURN 300 FUND CL A",
+    "Cusip": "746764372",
+    "Symbol": "PTRNX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM ABSOLUTE RETURN 500 FUND CL A",
+    "Cusip": "746764703",
+    "Symbol": "PJMDX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM ABSOLUTE RETURN 700 CL A",
+    "Cusip": "746764315",
+    "Symbol": "PDMAX"
+  },
+  {
+    "FundFamily": "PUTNAM",
+    "FundName": "PUTNAM AMERICAN GOVTINCOME CLASS A",
+    "Cusip": "74644B102",
+    "Symbol": "PAGVX"
+  },
+  {
+    "FundFamily": "RYDEX ADVISOR",
+    "FundName": "RYDEX NOVA ADVISOR CLASS",
+    "Cusip": "783554546",
+    "Symbol": "RYNAX"
+  },
+  {
+    "FundFamily": "RYDEX ADVISOR",
+    "FundName": "RYDEX NASDQA 100 CLASS H",
+    "Cusip": "78356C612",
+    "Symbol": "RYHOX"
+  },
+  {
+    "FundFamily": "RYDEX ADVISOR",
+    "FundName": "RYDEX TELECOMMADVISOR CLASS",
+    "Cusip": "783554611",
+    "Symbol": "RYMAX"
+  },
+  {
+    "FundFamily": "RYDEX ADVISOR",
+    "FundName": "RYDEX UTILITIES ADVISOR CLASS",
+    "Cusip": "783554462",
+    "Symbol": "RYAUX"
+  },
+  {
+    "FundFamily": "RYDEX ADVISOR",
+    "FundName": "RYDEX INVERSE S&P 500 STRATEGY CL H",
+    "Cusip": "78356C620",
+    "Symbol": "RYUHX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX INVERSE DOW 2XSTRATEGY CL H",
+    "Cusip": "78355Y409",
+    "Symbol": "RYCWX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX INVERSE NASDAQ 1002X CL H",
+    "Cusip": "783554397",
+    "Symbol": "RYVNX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX INVERSE RUSSEL2000 2X STRAT CL H",
+    "Cusip": "78356A699",
+    "Symbol": "RYIRX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX INVERSE RUSSEL2000 STRATEGY CL H",
+    "Cusip": "78355E528",
+    "Symbol": "RYSHX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX INVERSE S&P 500 2X STRATEGY CL H",
+    "Cusip": "783554421",
+    "Symbol": "RYTPX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX LEISURE FUND CL H",
+    "Cusip": "783554678",
+    "Symbol": "RYLAX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX RUSSELL 2000 FD CL H",
+    "Cusip": "78356A665",
+    "Symbol": "RYRHX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX S&P 500 FD CL H",
+    "Cusip": "78356A632",
+    "Symbol": "RYSPX"
+  },
+  {
+    "FundFamily": "RYDEX INVESTOR",
+    "FundName": "RYDEX TRANSPORTATION CLASS H",
+    "Cusip": "783554587",
+    "Symbol": "RYPAX"
+  },
+  {
+    "FundFamily": "SIERRA CORE FUNDS",
+    "FundName": "SIERRA TACTICAL ALL ASSET MUTUAL FUND CLASS A1",
+    "Cusip": "66537X282",
+    "Symbol": "SIRZX"
+  },
+  {
+    "FundFamily": "SIERRA CORE FUNDS",
+    "FundName": "SIERRA STRATEGIC INCOME FUND CL A",
+    "Cusip": "66537Y520",
+    "Symbol": "SSIZX"
+  },
+  {
+    "FundFamily": "STADION",
+    "FundName": "STADION CORE ADV PORTFOLIO CLASS A",
+    "Cusip": "85235B202",
+    "Symbol": "ETFRX"
+  },
+  {
+    "FundFamily": "STADION",
+    "FundName": "STADION MANAGED PORTFOLIO CLASS A",
+    "Cusip": "85235B103",
+    "Symbol": "ETFFX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE NEW AMEGROWTH ADV CL",
+    "Cusip": "779557206",
+    "Symbol": "PAWAX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RET 2050 ADV CL SHS",
+    "Cusip": "74149P739",
+    "Symbol": "PARFX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2005 FUND ADV SHRS",
+    "Cusip": "74149P713",
+    "Symbol": "PARGX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2015 ADVISOR CLASS",
+    "Cusip": "74149P689",
+    "Symbol": "PARHX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2025 FUND ADV SHRS",
+    "Cusip": "74149P663",
+    "Symbol": "PARJX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2035 ADVISOR CLASS",
+    "Cusip": "74149P648",
+    "Symbol": "PARKX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2045 FUND ADV SHRS",
+    "Cusip": "74149P622",
+    "Symbol": "PARLX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2055 FUND ADV SHRS",
+    "Cusip": "74149P598",
+    "Symbol": "PAROX"
+  },
+  {
+    "FundFamily": "T ROWE PRICE ADVISOR",
+    "FundName": "T ROWE PRICE RTMT 2060 FUND ADV SHRS",
+    "Cusip": "74149P283",
+    "Symbol": "TRTGX"
+  },
+  {
+    "FundFamily": "The Standard",
+    "FundName": "GUARANTEED FIXED INTEREST FUND CL 9",
+    "Cusip": "853528115",
+    "Symbol": "XGFF9"
+  },
+  {
+    "FundFamily": "VIRTUS",
+    "FundName": "VIRTUS VONTOBEL EMERGING MRTK OPPT CLASS A",
+    "Cusip": "92828W387",
+    "Symbol": "HEMZX"
+  },
+  {
+    "FundFamily": "VIRTUS",
+    "FundName": "VIRTUS MULTI SECTOR SHORT TERM BOND CL A",
+    "Cusip": "92828R644",
+    "Symbol": "NARAX"
+  },
+  {
+    "FundFamily": "VIRTUS",
+    "FundName": "VIRTUS GLOBAL REAL ESTATE SECS CL A",
+    "Cusip": "92828R412",
+    "Symbol": "VGSAX"
+  },
+  {
+    "FundFamily": "Virtus Funds",
+    "FundName": "Virtus ALLIANZGI INCOME & GROWTH CL A",
+    "Cusip": "92837N584",
+    "Symbol": "AZNAX"
+  },
+  {
+    "FundFamily": "Virtus Funds",
+    "FundName": "Virtus ALLIANZGI HEALTH SCIENCES CLASS A",
+    "Cusip": "92837N667",
+    "Symbol": "RAGHX"
+  },
+  {
+    "FundFamily": "Virtus Funds",
+    "FundName": "Virtus ALLIANZGI Water Fund",
+    "Cusip": "92838V494",
+    "Symbol": "AWTAX"
+  },
+  {
+    "FundFamily": "Virtus Funds",
+    "FundName": "Virtus ALLIANZGI TECHNOLOGY CL A",
+    "Cusip": "92837Q801",
+    "Symbol": "RAGTX"
+  },
+  {
+    "FundFamily": "Voya",
+    "FundName": "Voya Growth Opportunities A",
+    "Cusip": "92913K801",
+    "Symbol": "NLCAX"
+  },
+  {
+    "FundFamily": "Voya",
+    "FundName": "Voya Mid Cap Research Enhanced Index A",
+    "Cusip": "92918A105",
+    "Symbol": "VYMQX"
+  },
+  {
+    "FundFamily": "Voya",
+    "FundName": "Voya MidCap Opportunities A",
+    "Cusip": "92913K884",
+    "Symbol": "NMCAX"
+  },
+  {
+    "FundFamily": "Voya",
+    "FundName": "Voya SmallCap Growth A",
+    "Cusip": "92918A782",
+    "Symbol": "VWYFX"
+  }
+]

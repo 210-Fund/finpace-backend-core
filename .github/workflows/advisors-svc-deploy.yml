@@ -1,0 +1,43 @@
+name: Advisors Svc Deployment
+on:
+  push:
+    branches:
+      - develop
+      - main
+    paths:
+      - '.github/workflows/advisors-svc-deploy.yml'
+      - 'services/advisors-svc/**'
+      - 'libs/**'
+      - 'package.json'
+      - 'package-lock.json'
+
+concurrency:
+  group: deploy-advisors-svc
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: serverless deploy
+        run: npm run deploy:${GITHUB_REF#refs/heads/}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+        working-directory: services/advisors-svc
+      - name: Post to Slack
+        id: slack
+        if: always()
+        uses: slackapi/slack-github-action@v1.25.0
+        with:
+          channel-id: 'C027NCSCPMW'
+          slack-message: "advisors-Svc-Deployment: ${{ github.ref }} - ${{ job.status }}\n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}

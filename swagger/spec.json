@@ -1,0 +1,458 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Finpace Automation Service",
+    "version": "2024-08-31T11:47:20Z"
+  },
+  "servers": [
+    {
+      "url": "https://api.finpace.app/v2/automations"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Zapier",
+      "description": "Zapier related operations"
+    }
+  ],
+  "paths": {
+    "/check-zapier-auth": {
+      "post": {
+        "summary": "Check Zapier Authentication",
+        "operationId": "checkZapierAuth",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apiKey": {
+                    "type": "string",
+                    "example": "base64encodedstring"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "advisorId": {
+                      "type": "string"
+                    },
+                    "firmId": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Missing apiKey"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Advisor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Advisor not found"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Zapier"]
+      },
+      "options": {
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {}
+          }
+        },
+        "tags": ["Zapier"]
+      }
+    },
+    "/subscribe-zapier": {
+      "post": {
+        "summary": "Subscribe to Zapier",
+        "operationId": "subscribeZapier",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apiKey": {
+                    "type": "string",
+                    "example": "base64encodedstring"
+                  },
+                  "targetUrl": {
+                    "type": "string",
+                    "example": "https://example.com/webhook"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "eventType"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Subscription successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiKey": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Missing apiKey, type or targetUrl"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Zapier"]
+      },
+      "options": {
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {}
+          }
+        },
+        "tags": ["Zapier"]
+      }
+    },
+    "/unsubscribe-zapier": {
+      "post": {
+        "summary": "Unsubscribe from Zapier",
+        "operationId": "unsubscribeZapier",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apiKey": {
+                    "type": "string",
+                    "example": "base64encodedstring"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "eventType"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unsubscription successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Success"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Missing apiKey or type"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Zapier"]
+      },
+      "options": {
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {}
+          }
+        },
+        "tags": ["Zapier"]
+      }
+    },
+    "/sample-data-zapier": {
+      "get": {
+        "summary": "Get sample data",
+        "operationId": "sampleData",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["client", "form"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sample data retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "example": "John Doe"
+                      },
+                      "email": {
+                        "type": "string",
+                        "example": "john@finpace.com"
+                      },
+                      "status": {
+                        "type": "string",
+                        "example": "draft"
+                      },
+                      "templateId": {
+                        "type": "string",
+                        "example": "templateId"
+                      },
+                      "createdAt": {
+                        "type": "string",
+                        "example": "2024-08-25T14:10:11.904Z"
+                      },
+                      "currentReviewerRole": {
+                        "type": "string",
+                        "example": "advisor"
+                      },
+                      "firmId": {
+                        "type": "string",
+                        "example": "thetechco"
+                      },
+                      "clientId": {
+                        "type": "string",
+                        "example": "client-uuid"
+                      },
+                      "formTitle": {
+                        "type": "string",
+                        "example": "Title of the form"
+                      },
+                      "submission": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "firstName": {
+                              "type": "string",
+                              "example": "Joe"
+                            },
+                            "lastName": {
+                              "type": "string",
+                              "example": "Johnson"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "joe@gmail.com"
+                            }
+                          }
+                        }
+                      },
+                      "advisorId": {
+                        "type": "string",
+                        "example": "advisorId"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "formId"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Invalid request"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Zapier"]
+      },
+      "options": {
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {}
+          }
+        },
+        "tags": ["Zapier"]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "1_ETgyYDHTB": {
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header",
+        "x-amazon-apigateway-authtype": "cognito_user_pools"
+      }
+    }
+  }
+}

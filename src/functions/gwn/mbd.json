@@ -1,0 +1,2737 @@
+[
+  {
+    "FundName": "Alger Health Sciences A",
+    "Symbol": "AHSAX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Alger Mid Cap Growth A",
+    "Symbol": "AMGAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Alger Small Cap Growth A",
+    "Symbol": "ALSAX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "AllianceBernstein Bond Inflation Strategy A",
+    "Symbol": "ABNAX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "AllianceBernstein Discovery Growth A",
+    "Symbol": "CHCLX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "AllianceBernstein Discovery Value A",
+    "Symbol": "ABASX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "AllianceBernstein Equity Income A",
+    "Symbol": "AUIAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "AllianceBernstein Global Bond A",
+    "Symbol": "ANAGX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "AllianceBernstein High Income A",
+    "Symbol": "AGDAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "AllianceBernstein Intermediate Bond A",
+    "Symbol": "ABQUX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "AllianceBernstein Relative Value A",
+    "Symbol": "CABDX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Alliance Bernstein Risk Allocation",
+    "Symbol": "CABNX",
+    "FundFamily": "Asset Allocation"
+  },
+  {
+    "FundName": "AllianceBernstein Small Cap Growth A",
+    "Symbol": "QUASX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "American Century Emerging Markets A",
+    "Symbol": "AEMMX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "American Century Equity Income A",
+    "Symbol": "TWEAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "American Century Ginnie Mae A",
+    "Symbol": "BGNAX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "American Century Government Bond A",
+    "Symbol": "ABTAX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "American Century Growth A",
+    "Symbol": "TCRAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Century Heritage A",
+    "Symbol": "ATHAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "American Century International Growth A",
+    "Symbol": "TWGAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "American Century Large Company Value A",
+    "Symbol": "ALPAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "American Century Strat Allc: Agrsv A",
+    "Symbol": "ACVAX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "American Century Strat Allc: Cnsrv A",
+    "Symbol": "ACCAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "American Century Strat Allc: Mod A",
+    "Symbol": "ACOAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "American Century Sustainable Equity A",
+    "Symbol": "AFDAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Century Ultra® A",
+    "Symbol": "TWUAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Century Value A",
+    "Symbol": "TWADX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "American Funds 2010 Trgt Date Retire R4",
+    "Symbol": "RDATX",
+    "FundFamily": "Target-Date 2000-2010"
+  },
+  {
+    "FundName": "American Funds 2015 Trgt Date Retire R4",
+    "Symbol": "RDBTX",
+    "FundFamily": "Target-Date 2015"
+  },
+  {
+    "FundName": "American Funds 2020 Trgt Date Retire R4",
+    "Symbol": "RDCTX",
+    "FundFamily": "Target-Date 2020"
+  },
+  {
+    "FundName": "American Funds 2025 Trgt Date Retire R4",
+    "Symbol": "RDDTX",
+    "FundFamily": "Target-Date 2025"
+  },
+  {
+    "FundName": "American Funds 2030 Trgt Date Retire R4",
+    "Symbol": "RDETX",
+    "FundFamily": "Target-Date 2030"
+  },
+  {
+    "FundName": "American Funds 2035 Trgt Date Retire R4",
+    "Symbol": "RDFTX",
+    "FundFamily": "Target-Date 2035"
+  },
+  {
+    "FundName": "American Funds 2040 Trgt Date Retire R4",
+    "Symbol": "RDGTX",
+    "FundFamily": "Target-Date 2040"
+  },
+  {
+    "FundName": "American Funds 2045 Trgt Date Retire R4",
+    "Symbol": "RDHTX",
+    "FundFamily": "Target-Date 2045"
+  },
+  {
+    "FundName": "American Funds 2050 Trgt Date Retire R4",
+    "Symbol": "RDITX",
+    "FundFamily": "Target-Date 2050"
+  },
+  {
+    "FundName": "American Funds 2055 Trgt Date Retire R4",
+    "Symbol": "RDJTX",
+    "FundFamily": "Target-Date 2055"
+  },
+  {
+    "FundName": "American Funds 2060 Trgt Date Retire R4",
+    "Symbol": "RDKTX",
+    "FundFamily": "Target-Date 2060+"
+  },
+  {
+    "FundName": "American Funds AMCAP R4",
+    "Symbol": "RAFEX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds American Balanced R4",
+    "Symbol": "RLBEX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "American Funds American High-Inc R4",
+    "Symbol": "RITEX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "American Funds American Mutual R4",
+    "Symbol": "RMFEX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "American Funds Bond Fund of America R4",
+    "Symbol": "RBFEX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "American Funds Capital Income Bldr R4",
+    "Symbol": "RIREX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "American Funds Capital World Bond R4",
+    "Symbol": "RCWEX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "American Funds Capital World Gr&Inc R4",
+    "Symbol": "RWIEX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "American Funds Europacific Growth R4",
+    "Symbol": "REREX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "American Funds Fundamental Invs R4",
+    "Symbol": "RFNEX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Funds Growth Fund of Amer R4",
+    "Symbol": "RGAEX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds Income Fund of Amer R4",
+    "Symbol": "RIDEX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "American Funds Interm Bd Fd of Amer R4",
+    "Symbol": "RBOEX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "American Funds Invmt Co of Amer R4",
+    "Symbol": "RICEX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Funds New Economy R4",
+    "Symbol": "RNGEX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds New Perspective R4",
+    "Symbol": "RNPEX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "American Funds New World R4",
+    "Symbol": "RNWEX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "American Funds SMALLCAP World R4",
+    "Symbol": "RSLEX",
+    "FundFamily": "World Small/Mid Stock"
+  },
+  {
+    "FundName": "American Funds ST Bd Fd of America R4",
+    "Symbol": "RAMEX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "American Funds US Government Sec R4",
+    "Symbol": "RGVEX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "American Funds Washington Mutual R4",
+    "Symbol": "RWMEX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Funds 2030 Target Date Retire R3",
+    "Symbol": "RCETX",
+    "FundFamily": "Target-Date 2030"
+  },
+  {
+    "FundName": "American Funds 2035 Target Date Retire R3",
+    "Symbol": "RCFTX",
+    "FundFamily": "Target-Date 2035"
+  },
+  {
+    "FundName": "American Funds 2040 Target Date Retire R3",
+    "Symbol": "RCKTX",
+    "FundFamily": "Target-Date 2040"
+  },
+  {
+    "FundName": "American Funds 2045 Target Date Retire R3",
+    "Symbol": "RCHTX",
+    "FundFamily": "Target-Date 2045"
+  },
+  {
+    "FundName": "American Funds 2050 Target Date Retire R3",
+    "Symbol": "RCITX",
+    "FundFamily": "Target-Date 2050"
+  },
+  {
+    "FundName": "American Funds AMCAP R3",
+    "Symbol": "RAFCX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds American Balanced R3",
+    "Symbol": "RLBCX",
+    "FundFamily": "Allocation - 50% TO 70% Equity"
+  },
+  {
+    "FundName": "American Funds American High-Inc R3",
+    "Symbol": "RITCX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "American Funds American Mutual R3",
+    "Symbol": "RMFCX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "American Funds Bond Fund of America R3",
+    "Symbol": "RBFCX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "American Funds Capital Income Bldr R3",
+    "Symbol": "RIRCX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "American Funds Capital World Bond R3",
+    "Symbol": "RCWCX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "American Funds Capital World Gr&Inc R3",
+    "Symbol": "RWICX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "American Funds Europacific Growth R3",
+    "Symbol": "RERCX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "American Funds Fundamental Invs R3",
+    "Symbol": "RFNCX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Funds Growth Fund of Amer R3",
+    "Symbol": "RGACX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds Income Fund of Amer R3",
+    "Symbol": "RIDCX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "American Funds Interm Bd Fd of Amer R3",
+    "Symbol": "RBOCX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "American Funds Invmt Co of Amer R3",
+    "Symbol": "RICCX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "American Funds New Economy R3",
+    "Symbol": "RNGCX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "American Funds New Perspective R3",
+    "Symbol": "RNPCX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "American Funds New World R3",
+    "Symbol": "RNWCX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "American Funds SMALLCAP World R3",
+    "Symbol": "RSLCX",
+    "FundFamily": "World Small/Mid Stock"
+  },
+  {
+    "FundName": "American Funds ST Bd Fd of Amer R3",
+    "Symbol": "RAMCX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "American Funds US Government Sec R3",
+    "Symbol": "RGVCX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "American Funds Washington Mutual R3",
+    "Symbol": "RWMCX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "BlackRock 20/80 Target Allocation Inv A",
+    "Symbol": "BACPX",
+    "FundFamily": "Allocation - 15% to 30% Equity"
+  },
+  {
+    "FundName": "BlackRock Balanced Capital Inv A",
+    "Symbol": "MDCPX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "BlackRock Equity Dividend Inv A",
+    "Symbol": "MDDVX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "BlackRock Large Cap Focus Growth Inv A",
+    "Symbol": "MDLHX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "BlackRock Mid Cap Dividend Investor A",
+    "Symbol": "MDRFX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "BlackRock Natural Resources Inv A",
+    "Symbol": "MDGRX",
+    "FundFamily": "Natural Resources"
+  },
+  {
+    "FundName": "Calamos Global Equity A",
+    "Symbol": "CAGEX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Calamos Global Growth & Income A",
+    "Symbol": "CVLOX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Calamos Growth & Income A",
+    "Symbol": "CVTRX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Calamos Growth A",
+    "Symbol": "CVGRX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Calamos International Growth A",
+    "Symbol": "CIGRX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Calvert Mid Cap Value A",
+    "Symbol": "CMVAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Calvert Balanced A",
+    "Symbol": "CSIFX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Calvert Bond A",
+    "Symbol": "CSIBX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Calvert Equity A",
+    "Symbol": "CSIEX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Calvert Small-Cap A",
+    "Symbol": "CCVAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Columbia Corporate Income A",
+    "Symbol": "LIIAX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Columbia Disciplined Small Core A",
+    "Symbol": "LSMAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Columbia Dividend Income A",
+    "Symbol": "LBSAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Columbia Mid Cap Growth A",
+    "Symbol": "CBSAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Columbia Strategic Income A",
+    "Symbol": "COSIX",
+    "FundFamily": "Nontraditional Bond"
+  },
+  {
+    "FundName": "Columbia Thermostat A",
+    "Symbol": "CTFAX",
+    "FundFamily": "Allocation - 15% to 30% Equity"
+  },
+  {
+    "FundName": "Davis Appreciation & Income A",
+    "Symbol": "RPFCX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Davis NY Venture A",
+    "Symbol": "NYVTX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Delaware Corporate Bond A",
+    "Symbol": "DGCAX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Delaware Diversified Income A",
+    "Symbol": "DPDFX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Delaware Emerging Markets A",
+    "Symbol": "DEMAX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "Delaware Extended Duration Bond A",
+    "Symbol": "DEEAX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Delaware Foundation Cnsrv Allc A",
+    "Symbol": "DFIAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Delaware Foundation Growth Allc A",
+    "Symbol": "DFGAX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Delaware Global Value A",
+    "Symbol": "DABAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Delaware High-Yield Opportunities A",
+    "Symbol": "DHOAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Delaware Intl Value Equity A",
+    "Symbol": "DEGIX",
+    "FundFamily": "Foreign Large Value"
+  },
+  {
+    "FundName": "Delaware Limited-Term Diversified Inc A",
+    "Symbol": "DTRIX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Delaware REIT A",
+    "Symbol": "DPREX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Delaware Select Growth A",
+    "Symbol": "DVEAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Delaware Small Cap Value A",
+    "Symbol": "DEVLX",
+    "FundFamily": "Small Company"
+  },
+  {
+    "FundName": "Delaware Smid Cap Growth A",
+    "Symbol": "DFCIX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Delaware Strategic Allocation A",
+    "Symbol": "DFBAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Delaware Strategic Income A",
+    "Symbol": "DEGGX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Delaware US Growth A",
+    "Symbol": "DUGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Delaware Value® A",
+    "Symbol": "DDVAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Delaware Wealth Builder A",
+    "Symbol": "DDIAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Diamond Hill All Cap Select A",
+    "Symbol": "DHTAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Diamond Hill Corporate Credit A",
+    "Symbol": "DSIAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Diamond Hill Large Cap A",
+    "Symbol": "DHLAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Diamond Hill Long-Short A",
+    "Symbol": "DIAMX",
+    "FundFamily": "Long-Short Equity"
+  },
+  {
+    "FundName": "Diamond Hill Small Cap A",
+    "Symbol": "DHSCX",
+    "FundFamily": "Growth"
+  },
+  {
+    "FundName": "Dreyfus Global Dynamic Bond Income A",
+    "Symbol": "DGDAX",
+    "FundFamily": "Nontraditional Bond"
+  },
+  {
+    "FundName": "Dreyfus Intermediate Term Income A",
+    "Symbol": "DRITX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "DWS GNMA A",
+    "Symbol": "GGGGX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "DWS Multisector Income A",
+    "Symbol": "KSTAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Eaton Vance Floating Rate A",
+    "Symbol": "EVBLX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Eaton Vance Floating-Rate Advantage A",
+    "Symbol": "EAFAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Fidelity Advisor Asset Manager® 70% A",
+    "Symbol": "FAASX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2005 A",
+    "Symbol": "FFAVX",
+    "FundFamily": "Target-Date 2000-2010"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2010 A",
+    "Symbol": "FACFX",
+    "FundFamily": "Target-Date 2000-2010"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2015 A",
+    "Symbol": "FFVAX",
+    "FundFamily": "Target-Date 2015"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2020 A",
+    "Symbol": "FDAFX",
+    "FundFamily": "Target-Date 2020"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2025 A",
+    "Symbol": "FATWX",
+    "FundFamily": "Target-Date 2025"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2030 A",
+    "Symbol": "FAFEX",
+    "FundFamily": "Target-Date 2030"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2035 A",
+    "Symbol": "FATHX",
+    "FundFamily": "Target-Date 2035"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® 2040 A",
+    "Symbol": "FAFFX",
+    "FundFamily": "Target-Date 2040"
+  },
+  {
+    "FundName": "Fidelity Advisor Freedom® Income A",
+    "Symbol": "FAFAX",
+    "FundFamily": "Target-Date Retirement"
+  },
+  {
+    "FundName": "Fidelity Advisor® Growth Strategies A",
+    "Symbol": "FGVAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® High Income Fund Class A",
+    "Symbol": "FGQMX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Japan Cl A",
+    "Symbol": "FJPAX",
+    "FundFamily": "Japan Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Latin America",
+    "Symbol": "FLTAX",
+    "FundFamily": "Latin America Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Stk Sel All Cap A",
+    "Symbol": "FARAX",
+    "FundFamily": "Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Strategic Growth A",
+    "Symbol": "FTQAX",
+    "FundFamily": "Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Ultra Short Bond A",
+    "Symbol": "FUBAX",
+    "FundFamily": "Income"
+  },
+  {
+    "FundName": "Fidelity Advisor® Balanced A",
+    "Symbol": "FABLX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Fidelity Advisor® Biotechnology A",
+    "Symbol": "FBTAX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Fidelity Advisor® Canada A",
+    "Symbol": "FACNX",
+    "FundFamily": "Miscellaneous Region"
+  },
+  {
+    "FundName": "Fidelity Advisor® Communications Equip A",
+    "Symbol": "FDMAX",
+    "FundFamily": "Technology"
+  },
+  {
+    "FundName": "Fidelity Advisor® Consumer Discret A",
+    "Symbol": "FCNAX",
+    "FundFamily": "Consumer Cyclical"
+  },
+  {
+    "FundName": "Fidelity Advisor® Diversified Intl A",
+    "Symbol": "FDVAX",
+    "FundFamily": "Foreign Large Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Dividend Growth A",
+    "Symbol": "FADAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Emerging Asia A",
+    "Symbol": "FEAAX",
+    "FundFamily": "Pacific/Asia Ex Japan Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Emerging Markets A",
+    "Symbol": "FAMKX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "Fidelity Advisor® Emerging Markets Inc A",
+    "Symbol": "FMKAX",
+    "FundFamily": "Emerging Markets Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Energy A",
+    "Symbol": "FANAX",
+    "FundFamily": "Equity Energy"
+  },
+  {
+    "FundName": "Fidelity Advisor® Equity Growth A",
+    "Symbol": "EPGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Equity Income A",
+    "Symbol": "FEIAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Fidelity Advisor® Equity Value A",
+    "Symbol": "FAVAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Fidelity Advisor® Europe A",
+    "Symbol": "FHJUX",
+    "FundFamily": "Europe Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Financial Services A",
+    "Symbol": "FAFDX",
+    "FundFamily": "Financial"
+  },
+  {
+    "FundName": "Fidelity Advisor® Floating Rate Hi Inc A",
+    "Symbol": "FFRAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Fidelity Advisor® Global Capital Apprec A",
+    "Symbol": "FGEAX",
+    "FundFamily": "World Small/Mid Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Government Income A",
+    "Symbol": "FVIAX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "Fidelity Advisor® Growth & Income A",
+    "Symbol": "FGIRX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Growth Opportunities A",
+    "Symbol": "FAGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Health Care A",
+    "Symbol": "FACDX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Fidelity Advisor® High Income A",
+    "Symbol": "FHIAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® High Income Advantage A",
+    "Symbol": "FAHDX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Industrials A",
+    "Symbol": "FCLAX",
+    "FundFamily": "Industrials"
+  },
+  {
+    "FundName": "Fidelity Advisor® Infl-Prot Bond A",
+    "Symbol": "FIPAX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® International Discv A",
+    "Symbol": "FAIDX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Intl Capital App A",
+    "Symbol": "FCPAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Investment Gr Bd A",
+    "Symbol": "FGBAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Large Cap A",
+    "Symbol": "FALAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Latin America A",
+    "Symbol": "FLFAX",
+    "FundFamily": "Latin America Stock"
+  },
+  {
+    "FundName": "Fidelity Advisor® Leveraged Co Stk A",
+    "Symbol": "FLSAX",
+    "FundFamily": "Mid-Cap Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Limited Term Bond A",
+    "Symbol": "FDIAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Mid Cap II A",
+    "Symbol": "FIIAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Mortgage Securities A",
+    "Symbol": "FMGAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® New Insights A",
+    "Symbol": "FNIAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® New Markets Income A",
+    "Symbol": "FGVMX",
+    "FundFamily": "Emerging Markets Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Overseas A",
+    "Symbol": "FAOAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Real Estate A",
+    "Symbol": "FHEAX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Fidelity Advisor® Semiconductors A",
+    "Symbol": "FELAX",
+    "FundFamily": "Technology"
+  },
+  {
+    "FundName": "Fidelity Advisor® Short Fxd-Inc A",
+    "Symbol": "FSFAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Short-Term Bond A",
+    "Symbol": "FBNAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Small Cap A",
+    "Symbol": "FSCDX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Small Cap Growth A",
+    "Symbol": "FCAGX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Small Cap Value A",
+    "Symbol": "FCVAX",
+    "FundFamily": "Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Stock Sel All Cap A",
+    "Symbol": "FMAMX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Fidelity Advisor® Stock Selector Mid Cp A",
+    "Symbol": "FMCDX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Fidelity Advisor® Strategic Div & Inc® A",
+    "Symbol": "FASDX",
+    "FundFamily": "Allocation - 70% - 85%"
+  },
+  {
+    "FundName": "Fidelity Advisor® Strategic Income A",
+    "Symbol": "FSTAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Technology A",
+    "Symbol": "FADTX",
+    "FundFamily": "Technology"
+  },
+  {
+    "FundName": "Fidelity Advisor® Total Bond A",
+    "Symbol": "FEPAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Fidelity Advisor® Utilities A",
+    "Symbol": "FUGAX",
+    "FundFamily": "Utilities"
+  },
+  {
+    "FundName": "Fidelity Advisor® Value A",
+    "Symbol": "FAVFX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Fidelity Advisor® Value Leaders A",
+    "Symbol": "FVLAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Fidelity Advisor® Value Strategies A",
+    "Symbol": "FSOAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Fidelity Inflation-Protected Bond Index Fund",
+    "Symbol": "FIPDX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Fidelity® Government Cash Reserves",
+    "Symbol": "FDRXX",
+    "FundFamily": "Money Marget-Taxable"
+  },
+  {
+    "FundName": "Fidelity® Inflation-Prot Bd Inx Inv",
+    "Symbol": "FSIQX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Fidelity® Magellan®",
+    "Symbol": "FMAGX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Franklin Large Cap Value A",
+    "Symbol": "FLVAX",
+    "FundFamily": "Growth"
+  },
+  {
+    "FundName": "Franklin Limited Maturity US Govt A",
+    "Symbol": "FRGVX",
+    "FundFamily": "Short Term Government"
+  },
+  {
+    "FundName": "Franklin Adjustable US Govt Secs A",
+    "Symbol": "FISAX",
+    "FundFamily": "Short Government"
+  },
+  {
+    "FundName": "Franklin Balance Sheet Investment A",
+    "Symbol": "FRBSX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Franklin Biotechnology Discovery A",
+    "Symbol": "FBDIX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Franklin Conservative Allocation A",
+    "Symbol": "FTCIX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Franklin Convertible Securities A",
+    "Symbol": "FISCX",
+    "FundFamily": "Convertibles"
+  },
+  {
+    "FundName": "Franklin Corefolio Allocation A",
+    "Symbol": "FTCOX",
+    "FundFamily": "Allcoation - 85%+ Equity"
+  },
+  {
+    "FundName": "Franklin DynaTech A",
+    "Symbol": "FKDNX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Franklin Equity Income A",
+    "Symbol": "FISEX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Franklin Floating Rate Daily Access A",
+    "Symbol": "FAFRX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Franklin Founding Funds Allocation A",
+    "Symbol": "FFALX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Franklin Gold and Precious Metals A",
+    "Symbol": "FKRCX",
+    "FundFamily": "Equity Precious Metals"
+  },
+  {
+    "FundName": "Franklin Growth A",
+    "Symbol": "FKGRX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Franklin Growth Allocation A",
+    "Symbol": "FGTIX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Franklin Growth Opportunities A",
+    "Symbol": "FGRAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Franklin High Income A1",
+    "Symbol": "FHAIX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Franklin Income A1",
+    "Symbol": "FKINX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Franklin MicroCap Value A",
+    "Symbol": "FRMCX",
+    "FundFamily": "Growth & Income"
+  },
+  {
+    "FundName": "Franklin Moderate Allocation A",
+    "Symbol": "FMTIX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Franklin Mutual Beacon A",
+    "Symbol": "TEBIX",
+    "FundFamily": "Allocation - 85%+ Equity"
+  },
+  {
+    "FundName": "Franklin Mutual European A",
+    "Symbol": "TEMIX",
+    "FundFamily": "Europe Stock"
+  },
+  {
+    "FundName": "Franklin Mutual Financial Services A",
+    "Symbol": "TFSIX",
+    "FundFamily": "Financial"
+  },
+  {
+    "FundName": "Franklin Mutual Global Discovery A",
+    "Symbol": "TEDIX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Franklin Mutual Quest A",
+    "Symbol": "TEQIX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Franklin Mutual Shares A",
+    "Symbol": "TESIX",
+    "FundFamily": "Allocation - 85%+ Equity"
+  },
+  {
+    "FundName": "Franklin Real Estate Securities A",
+    "Symbol": "FREEX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Franklin Rising Dividends A",
+    "Symbol": "FRDPX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Franklin Small Cap Growth A",
+    "Symbol": "FSGRX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Franklin Small Cap Value A",
+    "Symbol": "FRVLX",
+    "FundFamily": "Small Company"
+  },
+  {
+    "FundName": "Franklin Small-Mid Cap Growth A",
+    "Symbol": "FRSGX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Franklin Strategic Income A",
+    "Symbol": "FRSTX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Franklin Total Return A",
+    "Symbol": "FKBAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Franklin US Government Secs A",
+    "Symbol": "FKUSX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "Franklin Utilities A1",
+    "Symbol": "FKUTX",
+    "FundFamily": "Utilities"
+  },
+  {
+    "FundName": "Templeton Global Bond A",
+    "Symbol": "TPINX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "Templeton Global Currency A",
+    "Symbol": "ICPHX",
+    "FundFamily": "Multicurrency"
+  },
+  {
+    "FundName": "Goldman Sachs Equity Income A",
+    "Symbol": "GSGRX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Goldman Sachs Government Income A",
+    "Symbol": "GSGOX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "Goldman Sachs Growth Opportunities A",
+    "Symbol": "GGOAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Goldman Sachs Mid Cap Value A",
+    "Symbol": "GCMAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Goldman Sachs Real Estate Securities A",
+    "Symbol": "GREAX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Goldman Sachs Small Cap Value A",
+    "Symbol": "GSSMX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Goldman Sachs US Eq Div and Premium A",
+    "Symbol": "GSPAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Guggenheim Floating Rate Strats A",
+    "Symbol": "GIFAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Guggenheim Long Short Equity A",
+    "Symbol": "RYAMX",
+    "FundFamily": "Long-Short Equity"
+  },
+  {
+    "FundName": "Guggenheim Total Return Bond A",
+    "Symbol": "GIBAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Hartford Balanced Income A",
+    "Symbol": "HBLAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Hartford Core Equity A",
+    "Symbol": "HAIAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Hartford Dividend & Growth A",
+    "Symbol": "IHGIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Hartford Emerging Markets Equity A",
+    "Symbol": "HERAX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "Hartford Equity Income A",
+    "Symbol": "HQIAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Hartford Floating Rate High Inc A",
+    "Symbol": "HFHAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Hartford Global Equity Income A",
+    "Symbol": "HLEAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Hartford Growth Opportunities A",
+    "Symbol": "HGOAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Hartford Healthcare A",
+    "Symbol": "HGHAX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Hartford Inflation Plus A",
+    "Symbol": "HIPAX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Hartford International Equity A",
+    "Symbol": "HDVAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "Hartford International Growth A",
+    "Symbol": "HNCAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Hartford International Opportunities A",
+    "Symbol": "IHOAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "Hartford International Small Company A",
+    "Symbol": "HNSAX",
+    "FundFamily": "Foreign Small/Mid Growth"
+  },
+  {
+    "FundName": "Hartford MidCap Value A",
+    "Symbol": "HMVAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Hartford Short Duration A",
+    "Symbol": "HSDAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Hartford Small Cap Value A",
+    "Symbol": "HSMAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Hartford Strategic Income",
+    "Symbol": "HSNAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Hartford World Bond A",
+    "Symbol": "HWDAX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "Invesco American Value A",
+    "Symbol": "MSAVX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Invesco Asia Pacific Growth A",
+    "Symbol": "ASIAX",
+    "FundFamily": "Pacific/Asia ex-Japan Stock"
+  },
+  {
+    "FundName": "Invesco Charter A",
+    "Symbol": "CHTRX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Invesco Comstock A",
+    "Symbol": "ACSTX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Corporate Bond A",
+    "Symbol": "ACCBX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Invesco Developing Markets A",
+    "Symbol": "GTDDX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "Invesco Diversified Dividend A",
+    "Symbol": "LCEAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Dividend Income A",
+    "Symbol": "IAUTX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Endeavor A",
+    "Symbol": "ATDAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Invesco Energy A",
+    "Symbol": "IENAX",
+    "FundFamily": "Equity Energy"
+  },
+  {
+    "FundName": "Invesco Equity and Income A",
+    "Symbol": "ACEIX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Invesco European Growth A",
+    "Symbol": "AEDAX",
+    "FundFamily": "Europe Stock"
+  },
+  {
+    "FundName": "Invesco Global Core Equity A",
+    "Symbol": "AWSAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Invesco Global Growth A",
+    "Symbol": "AGGAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Invesco Global Low Volatility Eq Yld A",
+    "Symbol": "GTNDX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Invesco Global Real Estate A",
+    "Symbol": "AGREX",
+    "FundFamily": "Global Real Estate"
+  },
+  {
+    "FundName": "Invesco Global Small & Mid Cap Gr A",
+    "Symbol": "AGAAX",
+    "FundFamily": "World Small/Mid Stock"
+  },
+  {
+    "FundName": "Invesco Gold & Precious Metals A",
+    "Symbol": "IGDAX",
+    "FundFamily": "Equity Precious Metals"
+  },
+  {
+    "FundName": "Invesco Growth Allocation A",
+    "Symbol": "AADAX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "Invesco Growth & Income A",
+    "Symbol": "ACGIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Health Care A",
+    "Symbol": "GGHCX",
+    "FundFamily": "Health"
+  },
+  {
+    "FundName": "Invesco High Yield A",
+    "Symbol": "AMHYX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Invesco Income A",
+    "Symbol": "AGOVX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Invesco International Growth A",
+    "Symbol": "AIIEX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Invesco International Small Company A",
+    "Symbol": "IEGAX",
+    "FundFamily": "Foreign Small/Mid Blend"
+  },
+  {
+    "FundName": "Invesco Intl Core Equity A",
+    "Symbol": "IBVAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "Invesco Low Volatility Equity Yield A",
+    "Symbol": "SCAUX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Mid Cap Core Equity A",
+    "Symbol": "GTAGX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Invesco Mid Cap Growth A",
+    "Symbol": "VGRAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Invesco Moderate Allocation A",
+    "Symbol": "AMKAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Invesco Real Estate A",
+    "Symbol": "IARAX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Invesco Select Companies A",
+    "Symbol": "ATIAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Invesco Short Duration Inflation Prot A",
+    "Symbol": "LMTAX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Invesco Short Term Bond A",
+    "Symbol": "STBAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Invesco Small Cap Discovery A",
+    "Symbol": "VASCX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Invesco Small Cap Equity A",
+    "Symbol": "SMEAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Invesco Small Cap Growth A",
+    "Symbol": "GTSAX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Invesco Technology A",
+    "Symbol": "ITYAX",
+    "FundFamily": "Technology"
+  },
+  {
+    "FundName": "Invesco Value Opportunities A",
+    "Symbol": "VVOAX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Invesco Capital Appreciation A",
+    "Symbol": "OPTFX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Invesco Capital Income A",
+    "Symbol": "OPPEX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Invesco Developing Markets A",
+    "Symbol": "ODMAX",
+    "FundFamily": "Diversified Emerging Markets"
+  },
+  {
+    "FundName": "Invesco Discovery A",
+    "Symbol": "OPOCX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Invesco Discovery Mid Cap Growth",
+    "Symbol": "OEGAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Invesco Dividend Opportunity A",
+    "Symbol": "OSVAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Equity Income A",
+    "Symbol": "OAEIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Invesco Global A",
+    "Symbol": "OPPAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Invesco Global Opportunities A",
+    "Symbol": "OPGIX",
+    "FundFamily": "World Small/Mid Stock"
+  },
+  {
+    "FundName": "Invesco Global Strategic Inc A",
+    "Symbol": "OPSIX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Invesco Gold & Special Minerals A",
+    "Symbol": "OPGSX",
+    "FundFamily": "Equity Precious Metals"
+  },
+  {
+    "FundName": "Invesco International Bond A",
+    "Symbol": "OIBAX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "Invesco International Growth A",
+    "Symbol": "OIGAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Invesco Limited-Term Bond A",
+    "Symbol": "OUSGX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Invesco Limited-Term Government A",
+    "Symbol": "OPGVX",
+    "FundFamily": "Short Government"
+  },
+  {
+    "FundName": "Invesco Main Street A",
+    "Symbol": "MSIGX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Invesco Main Street All Cap A",
+    "Symbol": "OMSOX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Invesco Main Street Mid Cap A",
+    "Symbol": "OPMSX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Invesco Mid Cap Value A",
+    "Symbol": "QVSCX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Invesco Rising Dividends A",
+    "Symbol": "OARDX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Invesco Senior Floating Rate A",
+    "Symbol": "OOSAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Invesco Total Return Bond A",
+    "Symbol": "OPIGX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Invesco Value A",
+    "Symbol": "CGRWX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Ivy Asset Strategy A",
+    "Symbol": "WASAX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Ivy Balanced A",
+    "Symbol": "IBNAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Ivy Core Equity A",
+    "Symbol": "WCEAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Ivy High Income A",
+    "Symbol": "WHIAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Ivy Large Cap Growth A",
+    "Symbol": "WLGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Ivy Mid Cap Growth A",
+    "Symbol": "WMGAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Ivy Science & Technology A",
+    "Symbol": "WSTAX",
+    "FundFamily": "Technology"
+  },
+  {
+    "FundName": "Ivy Small Cap Growth A",
+    "Symbol": "WSGAX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Janus Henderson Balanced A",
+    "Symbol": "JDBAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Janus Henderson Contrarian A",
+    "Symbol": "JCNAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Janus Henderson Enterprise A",
+    "Symbol": "JDMAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Janus Henderson Flexible Bond A",
+    "Symbol": "JDFAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Janus Henderson Forty A",
+    "Symbol": "JDCAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Janus Henderson Global Research A",
+    "Symbol": "JDWAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Janus Henderson Global Select A",
+    "Symbol": "JORAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Janus Henderson Growth & Income A",
+    "Symbol": "JDNAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Janus Henderson High-Yield A",
+    "Symbol": "JHYAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Janus Henderson Mid Cap Value A",
+    "Symbol": "JDPAX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Janus Henderson Overseas A",
+    "Symbol": "JDIAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "Janus Henderson Research A",
+    "Symbol": "JRAAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Janus Henderson Small Cap Value Fund",
+    "Symbol": "JDSAX",
+    "FundFamily": ""
+  },
+  {
+    "FundName": "Janus Henderson Triton A",
+    "Symbol": "JGMAX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Janus Henderson US Managed Volatility A",
+    "Symbol": "JRSAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "JHancock Bond A",
+    "Symbol": "JHNBX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "JHancock Disciplined Value A",
+    "Symbol": "JVLAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "JHancock Disciplined Value Mid Cap A",
+    "Symbol": "JVMAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "JHancock Global Equity A",
+    "Symbol": "JHGEX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "JHancock Global Shareholder Yield A",
+    "Symbol": "JGYAX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "JHancock Greater China Opportunities A",
+    "Symbol": "JCOAX",
+    "FundFamily": "China Region"
+  },
+  {
+    "FundName": "JHancock Income A",
+    "Symbol": "JHFIX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "JHancock Investment Grade Bond A",
+    "Symbol": "TAUSX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "JHancock Multimanager Lifestyle Mod A",
+    "Symbol": "JALMX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "JHancock New Opportunities A",
+    "Symbol": "JASOX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "JHancock Strategic Income Opps A",
+    "Symbol": "JIPAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "JHancock US Global Leaders Growth A",
+    "Symbol": "USGLX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "JPMorgan Core Bond A",
+    "Symbol": "PGBOX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "JPMorgan Core Plus Bond A",
+    "Symbol": "ONIAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "JPMorgan Diversified A",
+    "Symbol": "JDVAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "JPMorgan Emerging Markets Debt A",
+    "Symbol": "JEDAX",
+    "FundFamily": "Emerging Markets Bond"
+  },
+  {
+    "FundName": "JPMorgan Equity Income A",
+    "Symbol": "OIEIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "JPMorgan Equity Index A",
+    "Symbol": "OGEAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "JPMorgan Government Bond A",
+    "Symbol": "OGGAX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "JPMorgan Growth & Income A",
+    "Symbol": "VGRIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "JPMorgan Hedged Equity A",
+    "Symbol": "JHQAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "JPMorgan High Yield A",
+    "Symbol": "OHYAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "JPMorgan Income Builder A",
+    "Symbol": "JNBAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "JPMorgan International Equity A",
+    "Symbol": "JSEAX",
+    "FundFamily": "Foreign Large Bond"
+  },
+  {
+    "FundName": "JPMorgan International Rsrch Enh Eq A",
+    "Symbol": "OEIAX",
+    "FundFamily": "Foreign Large Bond"
+  },
+  {
+    "FundName": "JPMorgan Intrepid Mid Cap A",
+    "Symbol": "PECAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "JPMorgan Investor Balanced A",
+    "Symbol": "OGIAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "JPMorgan Investor Conservative Growth A",
+    "Symbol": "OICAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "JPMorgan Investor Growth & Income A",
+    "Symbol": "ONGIX",
+    "FundFamily": "Allocation - 70% to 85% Equity"
+  },
+  {
+    "FundName": "JPMorgan Investor Growth A",
+    "Symbol": "ONGAX",
+    "FundFamily": "Allocation - 85%+"
+  },
+  {
+    "FundName": "JPMorgan Large Cap Growth A",
+    "Symbol": "OLGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "JPMorgan Large Cap Value A",
+    "Symbol": "OLVAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "JPMorgan Market Expansion Enh Index A",
+    "Symbol": "OMEAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "JPMorgan Mid Cap Growth A",
+    "Symbol": "OSGIX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "JPMorgan Realty Income A",
+    "Symbol": "URTAX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "JPMorgan Short Duration Bond A",
+    "Symbol": "OGLVX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "JPMorgan Small Cap Equity A",
+    "Symbol": "VSEAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "JPMorgan Small Cap Growth A",
+    "Symbol": "PGSGX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "JPMorgan US Equity A",
+    "Symbol": "JUEAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "BrandywineGLOBAL Global Unconst Bond A",
+    "Symbol": "LROAX",
+    "FundFamily": "Nontraditional Bond"
+  },
+  {
+    "FundName": "ClearBridge Aggressive Growth A",
+    "Symbol": "SHRAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "ClearBridge International Small Cap A",
+    "Symbol": "LCOAX",
+    "FundFamily": "Foreign Small/Mid Value"
+  },
+  {
+    "FundName": "ClearBridge Large Cap Growth A",
+    "Symbol": "SBLGX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "ClearBridge Mid Cap A",
+    "Symbol": "SBMAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "ClearBridge Small Cap Growth A",
+    "Symbol": "SASMX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "EnTrustPermal Alternative Core A",
+    "Symbol": "LPTAX",
+    "FundFamily": "Multialternative"
+  },
+  {
+    "FundName": "QS Conservative Growth A",
+    "Symbol": "SBBAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Western Asset Adjustable Rate Income A",
+    "Symbol": "ARMZX",
+    "FundFamily": "Ultrashort Bond"
+  },
+  {
+    "FundName": "Western Asset Core Bond A",
+    "Symbol": "WABAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Western Asset Core Plus Bond A",
+    "Symbol": "WAPAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Western Asset Corporate Bond A",
+    "Symbol": "SIGAX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Western Asset Inflation Idxd Plus Bd A",
+    "Symbol": "WAFAX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "Western Asset Mortgage Backed Sec A",
+    "Symbol": "SGVAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Loomis Sayles Bond Retail",
+    "Symbol": "LSBRX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Mainstay Income Builder A",
+    "Symbol": "MTRAX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Mainstay Large Cap Growth A",
+    "Symbol": "MLAAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "MainStay MacKay High Yield Corporate Bond A",
+    "Symbol": "MHCAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Mainstay MacKay International Opportunities A",
+    "Symbol": "MYITX",
+    "FundFamily": "Foreign Large Value"
+  },
+  {
+    "FundName": "MFS® Diversified Income A",
+    "Symbol": "DIFAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "MFS® Equity Opportunities A",
+    "Symbol": "SRFAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "MFS® Global High Yield A",
+    "Symbol": "MHOAX",
+    "FundFamily": "High Yield Blend"
+  },
+  {
+    "FundName": "MFS® Government Securities A",
+    "Symbol": "MFGSX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "MFS® International Growth A",
+    "Symbol": "MGRAX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "MFS® International Value A",
+    "Symbol": "MGIAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "MFS® Massachusetts Inv Gr Stk A",
+    "Symbol": "MIGFX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "MFS® Mid Cap Value A",
+    "Symbol": "MVCAX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "MFS® Moderate Allocation A",
+    "Symbol": "MAMAX",
+    "FundFamily": "Allcoation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Nationwide International Index A",
+    "Symbol": "GIIAX",
+    "FundFamily": "Foreign Large Blend"
+  },
+  {
+    "FundName": "Nationwide Mid Cap Market Indx A",
+    "Symbol": "GMXAX",
+    "FundFamily": "Mid-Cap Blend"
+  },
+  {
+    "FundName": "Nationwide S&P 500 Index A",
+    "Symbol": "GRMAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Nationwide Small Cap Index A",
+    "Symbol": "GMRAX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Nuveen Dividend Value A",
+    "Symbol": "FFEIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Nuveen Large Cap Growth A",
+    "Symbol": "NLAGX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Nuveen Strategic Income A",
+    "Symbol": "FCDDX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "PGIM Global Total Return A",
+    "Symbol": "GTRAX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "PGIM Jennison Focused Growth A",
+    "Symbol": "SPFAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "PIMCO All Asset A",
+    "Symbol": "PASAX",
+    "FundFamily": "Tactical Allocation"
+  },
+  {
+    "FundName": "PIMCO All Asset All Authority A",
+    "Symbol": "PAUAX",
+    "FundFamily": "Tactical Allocation"
+  },
+  {
+    "FundName": "PIMCO Diversified Inc A",
+    "Symbol": "PDVAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "PIMCO Global Bond Opps (USD-Hedged) A",
+    "Symbol": "PAIIX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "PIMCO Global Multi-Asset A",
+    "Symbol": "PGMAX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "PIMCO GNMA and Government Secs A",
+    "Symbol": "PAGNX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "PIMCO High Yield A",
+    "Symbol": "PHDAX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "PIMCO Income A",
+    "Symbol": "PONAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "PIMCO International Bond (Unhedged) A",
+    "Symbol": "PFUAX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "PIMCO International Bond (USD-Hedged) A",
+    "Symbol": "PFOAX",
+    "FundFamily": "World Bond"
+  },
+  {
+    "FundName": "PIMCO Investment Grade Credit Bond A",
+    "Symbol": "PBDAX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "PIMCO Long-Term US Government A",
+    "Symbol": "PFGAX",
+    "FundFamily": "Long Government"
+  },
+  {
+    "FundName": "PIMCO Low Duration A",
+    "Symbol": "PTLAX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "PIMCO Mortgage-Backed Securities A",
+    "Symbol": "PMRAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "PIMCO RAE Fundamental Advantage PLUS A",
+    "Symbol": "PTFAX",
+    "FundFamily": "Market Neutral"
+  },
+  {
+    "FundName": "PIMCO RAE Plus A",
+    "Symbol": "PIXAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "PIMCO Real Return A",
+    "Symbol": "PRTNX",
+    "FundFamily": "Inflation-Protected Bond"
+  },
+  {
+    "FundName": "PIMCO RealPath™ 2020 A",
+    "Symbol": "PTYAX",
+    "FundFamily": "Target-Date 20020"
+  },
+  {
+    "FundName": "PIMCO Short-Term A",
+    "Symbol": "PSHAX",
+    "FundFamily": "Ultrashort Bond"
+  },
+  {
+    "FundName": "PIMCO StocksPLUS® A",
+    "Symbol": "PSPAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "PIMCO StocksPLUS® Absolute Return A",
+    "Symbol": "PTOAX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "PIMCO Total Return A",
+    "Symbol": "PTTAX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Pioneer A",
+    "Symbol": "PIODX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Pioneer Bond A",
+    "Symbol": "PIOBX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Pioneer Classic Balanced A",
+    "Symbol": "AOBLX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Pioneer Core Equity",
+    "Symbol": "PIOTX",
+    "FundFamily": "Large Blend"
+  },
+  {
+    "FundName": "Pioneer Disciplined Value A",
+    "Symbol": "CVFCX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Pioneer Dynamic Credit A",
+    "Symbol": "RCRAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Pioneer Equity Income A",
+    "Symbol": "PEQIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Pioneer Flexible Opportunities A",
+    "Symbol": "PMARX",
+    "FundFamily": "Tactical Allocation"
+  },
+  {
+    "FundName": "Pioneer Fundamental Growth A",
+    "Symbol": "PIGFX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Pioneer Global Equity A",
+    "Symbol": "GLOSX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Pioneer Global High Yield A",
+    "Symbol": "PGHYX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Pioneer High Yield A",
+    "Symbol": "TAHYX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Pioneer International Equity A",
+    "Symbol": "PIIFX",
+    "FundFamily": "Foreign Large Bond"
+  },
+  {
+    "FundName": "Pioneer Mid Cap Value A",
+    "Symbol": "PCGRX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Pioneer Real Estate A",
+    "Symbol": "PWREX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Pioneer Select Mid Cap Growth A",
+    "Symbol": "PGOFX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Pioneer Short Term Income A",
+    "Symbol": "STABX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Pioneer Solutions Balanced A",
+    "Symbol": "PIALX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Pioneer Solutions Growth A",
+    "Symbol": "GRAAX",
+    "FundFamily": "World Allocation"
+  },
+  {
+    "FundName": "Pioneer Strategic Income A",
+    "Symbol": "PSRAX",
+    "FundFamily": "Multisector Bond"
+  },
+  {
+    "FundName": "Quaker Impact Growth Advisor",
+    "Symbol": "QUAGX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Rydex Consumer Products A",
+    "Symbol": "RYPDX",
+    "FundFamily": "Consumer Defensive"
+  },
+  {
+    "FundName": "T. Rowe Price Dividend Growth",
+    "Symbol": "TADGX",
+    "FundFamily": ""
+  },
+  {
+    "FundName": "T. Rowe Price Growth Stock",
+    "Symbol": "TRSAX",
+    "FundFamily": ""
+  },
+  {
+    "FundName": "T. Rowe Price Global Stock Fund",
+    "Symbol": "PRGSX",
+    "FundFamily": ""
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2030 Inv",
+    "Symbol": "VTHRX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2035 Inv",
+    "Symbol": "VTTHX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2040 Inv",
+    "Symbol": "VFORX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2045 Inv",
+    "Symbol": "VTIVX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2050 Inv",
+    "Symbol": "VFIFX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2055 Inv",
+    "Symbol": "VFFVX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2060 Inv",
+    "Symbol": "VTTSX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement 2065 Inv",
+    "Symbol": "VLXVX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Target Retirement Income Inv",
+    "Symbol": "VTINX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard STAR Inv",
+    "Symbol": "VGSTX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Balanced Index Adm",
+    "Symbol": "VBIAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Dividend Growth Inv",
+    "Symbol": "VDIGX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Equity-Income Adm",
+    "Symbol": "VEIRX",
+    "FundFamily": "Large Cap Value"
+  },
+  {
+    "FundName": "Vanguard Total Intl Stock Index Admiral",
+    "Symbol": "VTIAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard FTSE All-Wld ex-US Idx Admiral",
+    "Symbol": "VFWAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Developed Markets Index Admiral",
+    "Symbol": "VTMGX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard International Growth Adm",
+    "Symbol": "VWILX",
+    "FundFamily": "Large Cap Growth"
+  },
+  {
+    "FundName": "Vanguard Total Stock Mkt Idx Adm",
+    "Symbol": "VTSAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard 500 Index Admiral",
+    "Symbol": "VFIAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Growth Index Admiral",
+    "Symbol": "VIGAX",
+    "FundFamily": "Large Cap Growth"
+  },
+  {
+    "FundName": "Vanguard Mid Cap Index Admiral",
+    "Symbol": "VIMAX",
+    "FundFamily": "Mid Cap Core"
+  },
+  {
+    "FundName": "Vanguard Extended Market Index Admiral",
+    "Symbol": "VEXAX",
+    "FundFamily": "Mid Cap Growth"
+  },
+  {
+    "FundName": "Vanguard Explorer Adm",
+    "Symbol": "VEXRX",
+    "FundFamily": "Mid Cap Growth"
+  },
+  {
+    "FundName": "Vanguard Wellesley® Income Admiral™",
+    "Symbol": "VWIAX",
+    "FundFamily": "Large Cap Value"
+  },
+  {
+    "FundName": "Vanguard Emerging Markets Bond Admiral",
+    "Symbol": "VEGBX",
+    "FundFamily": "Emerging Markets Bond"
+  },
+  {
+    "FundName": "Vanguard Core Bond Admiral",
+    "Symbol": "VCOBX",
+    "FundFamily": "Intermediate Core bond"
+  },
+  {
+    "FundName": "Vanguard Total Bond Market Index Adm",
+    "Symbol": "VBTLX",
+    "FundFamily": "Intermediate Core Bond"
+  },
+  {
+    "FundName": "Vanguard Interm-Term Bond Index Adm",
+    "Symbol": "VBILX",
+    "FundFamily": "Intermediate Core bond"
+  },
+  {
+    "FundName": "Vanguard Small Cap Index Adm",
+    "Symbol": "VSMAX",
+    "FundFamily": "Small Cap Core"
+  },
+  {
+    "FundName": "Vanguard Health Care Adm",
+    "Symbol": "VGHAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Total World Stock Index Admiral",
+    "Symbol": "VTWAX",
+    "FundFamily": "Large Cap Core"
+  },
+  {
+    "FundName": "Vanguard Total Intl Bd Idx Admiral™",
+    "Symbol": "VTABX",
+    "FundFamily": "Small Cap Value"
+  },
+  {
+    "FundName": "Virtus Ceredex Large-Cap Value Equity A",
+    "Symbol": "SVIIX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Virtus Ceredex Mid-Cap Value Equity A",
+    "Symbol": "SAMVX",
+    "FundFamily": "Mid-Cap Value"
+  },
+  {
+    "FundName": "Virtus Ceredex Small-Cap Value Eq A",
+    "Symbol": "SASVX",
+    "FundFamily": "Small Blend"
+  },
+  {
+    "FundName": "Virtus Conservative Allc Strat A",
+    "Symbol": "SVCAX",
+    "FundFamily": "Allocation - 30% to 50% Equity"
+  },
+  {
+    "FundName": "Virtus Growth Allocation Strategy A",
+    "Symbol": "SGIAX",
+    "FundFamily": "Allocation - 50% to 70% Equity"
+  },
+  {
+    "FundName": "Virtus Seix Core Bond A",
+    "Symbol": "STGIX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Virtus Seix Corporate Bond A",
+    "Symbol": "SAINX",
+    "FundFamily": "Corporate Bond"
+  },
+  {
+    "FundName": "Virtus Seix Floating Rate High Inc A",
+    "Symbol": "SFRAX",
+    "FundFamily": "Bank Loan"
+  },
+  {
+    "FundName": "Virtus Seix High Income A",
+    "Symbol": "SAHIX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Virtus Seix High Yield A",
+    "Symbol": "HYPSX",
+    "FundFamily": "High Yield Bond"
+  },
+  {
+    "FundName": "Virtus Seix Short-Term Bond A",
+    "Symbol": "STSBX",
+    "FundFamily": "Short-Term Bond"
+  },
+  {
+    "FundName": "Virtus Seix Total Return Bond A",
+    "Symbol": "CBPSX",
+    "FundFamily": "Intermediate-Term Bond"
+  },
+  {
+    "FundName": "Virtus Seix US Mortgage A",
+    "Symbol": "SLTMX",
+    "FundFamily": "Intermediate Government"
+  },
+  {
+    "FundName": "Virtus Silvant Large-Cap Growth Stk A",
+    "Symbol": "STCIX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Virtus Silvant Small-Cap Growth Stk A",
+    "Symbol": "SCGIX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Virtus WCM International Equity A",
+    "Symbol": "SCIIX",
+    "FundFamily": "Foreign Large Growth"
+  },
+  {
+    "FundName": "Virtus Zevenbergen Innovative Gr Stk A",
+    "Symbol": "SAGAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Voya Global Equity A",
+    "Symbol": "NAWGX",
+    "FundFamily": "World Large Stock"
+  },
+  {
+    "FundName": "Voya International Real Estate A",
+    "Symbol": "IIRAX",
+    "FundFamily": "Global Real Estate"
+  },
+  {
+    "FundName": "Voya Large Cap Value A",
+    "Symbol": "IEDAX",
+    "FundFamily": "Large Value"
+  },
+  {
+    "FundName": "Voya Large-Cap Growth A",
+    "Symbol": "NLCAX",
+    "FundFamily": "Large Growth"
+  },
+  {
+    "FundName": "Voya MidCap Opportunities A",
+    "Symbol": "NMCAX",
+    "FundFamily": "Mid-Cap Growth"
+  },
+  {
+    "FundName": "Voya Real Estate A",
+    "Symbol": "CLARX",
+    "FundFamily": "Real Estate"
+  },
+  {
+    "FundName": "Voya SmallCap Opportunities A",
+    "Symbol": "NSPAX",
+    "FundFamily": "Small Growth"
+  },
+  {
+    "FundName": "Lincoln Stable Value Fund",
+    "Symbol": "FIO",
+    "FundFamily": "Moderate Allocation"
+  },
+  {
+    "FundName": "Pioneer Money Market*",
+    "Symbol": "PMTXX",
+    "FundFamily": "Money Market"
+  }
+]

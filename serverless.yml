@@ -1,0 +1,1417 @@
+service: bitsy-backend
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-domain-manager
+  - serverless-api-gateway-throttling
+  - serverless-associate-waf
+  - serverless-offline
+  - serverless-ngrok-tunnel
+  - serverless-plugin-split-stacks
+  - serverless-plugin-aws-alerts
+  - serverless-offline-aws-eventbridge
+
+package:
+  individually: true
+  patterns:
+    - 'certs/**'
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    target: node20
+    concurrency: 10
+    zipConcurrency: 10
+    external:
+      - samlp
+      - ssh2-sftp-client
+      - '@sparticuz/chromium'
+      - mjml
+    watch:
+      pattern: ['src/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4000
+
+  apiGatewayThrottling:
+    maxRequestsPerSecond: 1000
+    maxConcurrentRequests: 500
+
+  associateWaf:
+    name: ApiGateway-HTTP-Flood-Sample
+    version: V2
+
+  ngrokTunnel:
+    envPath: './.env'
+    tunnels:
+      - port: 4000
+        envProp: 'NGROK_API_GATEWAY'
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    staging: us-east-1_fHrVRGWVc
+    prod: us-east-1_ETgyYDHTB
+
+  cognitoClientIds:
+    dev: 39koo1m2verlg0p3jna22os6ep
+    staging: 2nlnehp4gsu48k67thsmslrfff
+    prod: 7g8sc6ol80d19fjos46igpqd3k
+
+  cognitoPoolNames:
+    dev: dev-v3
+    staging: staging
+    prod: prod
+
+  iotDataEndpoints:
+    dev: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+    staging: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+    prod: a1jl9tg4u9rdqs-ats.iot.us-east-1.amazonaws.com
+
+  environments:
+    dev: DEV
+    staging: STAGING
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    staging: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  serverless-offline-aws-eventbridge:
+    port: 4010
+    mockEventBridgeServer: true
+    hostname: 127.0.0.1
+    pubSubPort: 4011
+    debug: true
+    account: ''
+    maximumRetryAttempts: 1
+    retryDelayMs: 500
+    payloadSizeLimit: '10mb'
+
+  domains:
+    dev: dev.api.finpace.app
+    staging: staging.api.finpace.app
+    prod: api.finpace.app
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: ''
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+  alerts:
+    stages:
+      - prod
+      - dev
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  memorySize: 512
+  region: us-east-1
+  versionFunctions: false
+  apiGateway:
+    minimumCompressionSize: 1024
+    shouldStartNameWithService: true
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    STAGE: ${self:custom.stage}
+    TEMPLATES_TABLE: ${self:custom.stage}-templates
+    LIBRARY_TEMPLATES_TABLE: ${self:custom.stage}-library-templates
+    FIRM_ADMINS_TABLE: ${self:custom.stage}-firm-admins
+    ADVISORS_TABLE: ${self:custom.stage}-advisors
+    CLIENTS_TABLE: ${self:custom.stage}-clients
+    FORMS_TABLE: ${self:custom.stage}-forms
+    CASE_NOTES_TABLE: ${self:custom.stage}-case-notes
+    FIRM_INTEGRATIONS_TABLE: ${self:custom.stage}-firm-integrations
+    ADVISOR_INTEGRATIONS_TABLE: ${self:custom.stage}-advisor-integrations
+    STORAGE_BUCKET: bitsy-storage-${self:custom.stage}
+    STRIPE_TOKEN: ${env:STRIPE_TOKEN_${self:custom.environments.${self:custom.stage}}}
+    STRIPE_WEBHOOKS: ${env:STRIPE_WEBHOOKS_${self:custom.environments.${self:custom.stage}}}
+    STRIPE_EVENT_SIGNING: ${env:STRIPE_EVENT_SIGNING_${self:custom.environments.${self:custom.stage}}}
+    SENDGRID_API_KEY: ${env:SENDGRID_API_KEY}
+  logRetentionInDays: 90
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - iot:*
+            - events:*
+            - sns:*
+            - ses:*
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - cognito-identity:*
+            - cognito-idp:*
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - s3:*
+          Resource:
+            - arn:aws:s3:::bitsy-storage-*
+        - Effect: Allow
+          Action:
+            - dynamodb:*
+          Resource: '*'
+
+functions:
+  register:
+    handler: src/functions/users/register.handler
+    events:
+      - http:
+          path: register
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-envelopes:
+    handler: src/functions/docusign/get-envelopes.handler
+    events:
+      - http:
+          path: envelopes
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  list-documents:
+    handler: src/functions/docusign/list-documents.handler
+    events:
+      - http:
+          path: envelopes/{envelopeId}/documents
+          method: get
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # list-recipients:
+  #   handler: src/functions/docusign/list-recipients.handler
+  #   events:
+  #     - http:
+  #         path: envelopes/{envelopeId}/recipients
+  #         method: get
+  #         request:
+  #           parameters:
+  #             paths:
+  #               envelopeId: true
+  #         cors: true
+  #         authorizer:
+  #           arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-signing-url:
+    handler: src/functions/docusign/get-signing-url.handler
+    events:
+      - http:
+          path: envelopes/{envelopeId}/recipients/{roleName}/url
+          method: get
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+                roleName: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-recipient-tabs:
+    handler: src/functions/docusign/get-recipient-tabs.handler
+    events:
+      - http:
+          path: envelopes/{envelopeId}/recipients/{roleName}/tabs
+          method: get
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+                roleName: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-envelope:
+    handler: src/functions/docusign/update-envelope.handler
+    memorySize: 2048
+    ephemeralStorageSize: 2048
+    events:
+      - http:
+          path: envelopes/{envelopeId}
+          method: put
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # create-envelope:
+  #   handler: src/functions/docusign/create-envelope.handler
+  #   events:
+  #     - http:
+  #         path: envelopes
+  #         method: post
+  #         cors: true
+  #         authorizer:
+  #           arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-envelope-v2:
+    handler: src/functions/docusign/create-envelope-v2.handler
+    timeout: 300
+    memorySize: 2048
+    ephemeralStorageSize: 2048
+    url:
+      cors:
+        allowCredentials: true
+      # authorizer: aws_iam
+
+  download-document:
+    handler: src/functions/docusign/download-document.handler
+    memorySize: 2048
+    ephemeralStorageSize: 2048
+    events:
+      - http:
+          path: envelopes/{envelopeId}/documents/{documentId}
+          method: get
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+                documentId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  finalize-envelope:
+    handler: src/functions/docusign/finalize-envelope.handler
+    events:
+      - http:
+          path: envelopes/{envelopeId}/finalize
+          method: post
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  resend-signing-email:
+    handler: src/functions/docusign/resend-signing-email.handler
+    events:
+      - http:
+          path: envelopes/{envelopeId}/recipients/{roleName}/resend
+          method: post
+          request:
+            parameters:
+              paths:
+                envelopeId: true
+                roleName: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  docusign-callback:
+    handler: src/functions/docusign/callback.handler
+    events:
+      - http:
+          path: firms/{firmId}/docusign/callback
+          method: post
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+
+  get-advisors:
+    handler: src/functions/advisors/get.handler
+    events:
+      - http:
+          path: advisors
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: advisors/{advisorId}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-public-advisor:
+    handler: src/functions/advisors/publicGet.handler
+    events:
+      - http:
+          path: public/advisors/{advisorId}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+
+  create-advisor:
+    handler: src/functions/advisors/create.handler
+    events:
+      - http:
+          path: advisors
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-advisor:
+    handler: src/functions/advisors/update.handler
+    events:
+      - http:
+          path: advisors/{advisorId}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-advisor:
+    handler: src/functions/advisors/delete.handler
+    events:
+      - http:
+          path: advisors/{advisorId}
+          method: delete
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-clients-crm-values:
+    handler: src/functions/clients/get-crm-values.handler
+    events:
+      - http:
+          path: clients/{clientId}/integrations/{integrationType}/values
+          method: get
+          request:
+            parameters:
+              paths:
+                clientId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  find-clients-from-integration:
+    handler: src/functions/clients/find-from-integration.handler
+    events:
+      - http:
+          path: integrations/{integrationType}/clients
+          method: get
+          request:
+            parameters:
+              paths:
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  import-clients:
+    handler: src/functions/clients/import-from-integration.handler
+    timeout: 300
+    events:
+      - http:
+          path: import-clients
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-client-crm-values:
+    handler: src/functions/clients/upsert.handler
+    vpc:
+      securityGroupIds:
+        - sg-0f115713de90fe67c
+      subnetIds:
+        - subnet-02b80e5bef5ae99cb
+        - subnet-0aca9c4933c1848c5
+    events:
+      - http:
+          path: clients/{clientId}/integrations/{integrationType}/values
+          method: put
+          request:
+            parameters:
+              paths:
+                clientId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-firm-integration-fields:
+    handler: src/functions/fields/firms/get.handler
+    events:
+      - http:
+          path: firms/{firmId}/integration-fields
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: firms/{firmId}/integration-fields/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-advisor-integration-fields:
+    handler: src/functions/fields/advisors/get.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integration-fields
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: advisors/{advisorId}/integration-fields/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-firm-fields-mappings:
+    handler: src/functions/fields/firms/get-mappings.handler
+    events:
+      - http:
+          path: firms/{firmId}/integration-field-mappings
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: firms/{firmId}/integration-field-mappings/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-advisor-fields-mappings:
+    handler: src/functions/fields/advisors/get-mappings.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integration-field-mappings
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: advisors/{advisorId}/integration-field-mappings/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-firm-fields-mappings:
+    handler: src/functions/fields/firms/update-mappings.handler
+    events:
+      - http:
+          path: firms/{firmId}/integration-field-mappings/{integrationType}
+          method: put
+          request:
+            parameters:
+              paths:
+                firmId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-advisor-fields-mappings:
+    handler: src/functions/fields/advisors/update-mappings.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integration-field-mappings/{integrationType}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  salesforce-enroll:
+    handler: src/functions/salesforce/enroll.handler
+    events:
+      - http:
+          path: salesforce/enroll
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  publish-sms:
+    handler: src/functions/sms/publish.handler
+    events:
+      - http:
+          path: sms
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-sms:
+    handler: src/functions/sms/get.handler
+    events:
+      - http:
+          path: sms/{recipientId}
+          method: get
+          request:
+            parameters:
+              paths:
+                recipientId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  oauth-callback:
+    handler: src/functions/auth/callback.handler
+    events:
+      - http:
+          path: oauth/callback/{integration}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                integration: true
+
+  oauth-refresh:
+    handler: src/functions/auth/refresh.handler
+    timeout: 300
+    events:
+      - schedule: rate(30 days)
+
+  sendgrid-callback:
+    handler: src/functions/sendgrid/callback.handler
+    events:
+      - http:
+          path: sendgrid/callback
+          method: post
+          cors: true
+
+  saml-sso:
+    name: ${self:custom.stage}-saml-sso
+    handler: src/functions/schwab/saml.handler
+    events:
+      - http:
+          path: saml/{integration}
+          method: post
+          cors: true
+          request:
+            parameters:
+              paths:
+                integration: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-firm-integrations:
+    handler: src/functions/integrations/firms/get.handler
+    events:
+      - http:
+          path: firms/{firmId}/integrations
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: firms/{firmId}/integrations/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                integrationType: true
+                firmId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-advisor-integrations:
+    handler: src/functions/integrations/advisors/get.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integrations
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: advisors/{advisorId}/integrations/{integrationType}
+          method: get
+          request:
+            parameters:
+              paths:
+                integrationType: true
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-firm-integration:
+    handler: src/functions/integrations/firms/create.handler
+    events:
+      - http:
+          path: firms/{firmId}/integrations
+          method: post
+          cors: true
+          request:
+            parameters:
+              paths:
+                firmId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-advisor-integration:
+    handler: src/functions/integrations/advisors/create.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integrations
+          method: post
+          cors: true
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-firm-integration:
+    handler: src/functions/integrations/firms/update.handler
+    events:
+      - http:
+          path: firms/{firmId}/integrations/{integrationType}
+          method: put
+          request:
+            parameters:
+              paths:
+                firmId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-advisor-integration:
+    handler: src/functions/integrations/advisors/update.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integrations/{integrationType}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-firm-integration:
+    handler: src/functions/integrations/firms/delete.handler
+    events:
+      - http:
+          path: firms/{firmId}/integrations/{integrationType}
+          method: delete
+          request:
+            parameters:
+              paths:
+                firmId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-advisor-integration:
+    handler: src/functions/integrations/advisors/delete.handler
+    events:
+      - http:
+          path: advisors/{advisorId}/integrations/{integrationType}
+          method: delete
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integrationType: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-client:
+    handler: src/functions/clients/create.handler
+    events:
+      - http:
+          path: clients
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-client:
+    handler: src/functions/clients/update.handler
+    events:
+      - http:
+          path: clients/{clientId}
+          method: put
+          request:
+            parameters:
+              paths:
+                clientId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-client:
+    handler: src/functions/clients/delete.handler
+    events:
+      - http:
+          path: clients/{clientId}
+          method: delete
+          request:
+            parameters:
+              paths:
+                clientId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-firm-admins:
+    handler: src/functions/firm-admins/get.handler
+    events:
+      - http:
+          path: firm-admins
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: firm-admins/{firmAdminId}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmAdminId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-firm-admin:
+    handler: src/functions/firm-admins/create.handler
+    events:
+      - http:
+          path: firm-admins
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-firm-admin:
+    handler: src/functions/firm-admins/update.handler
+    events:
+      - http:
+          path: firm-admins/{firmAdminId}
+          method: put
+          request:
+            parameters:
+              paths:
+                firmAdminId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-firm-admin:
+    handler: src/functions/firm-admins/delete.handler
+    events:
+      - http:
+          path: firm-admins/{firmAdminId}
+          method: delete
+          request:
+            parameters:
+              paths:
+                firmAdminId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  post-confirmation:
+    handler: src/functions/cognito/post-confirmation.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: PostConfirmation
+          existing: true
+          forceDeploy: true
+
+  post-authetication:
+    handler: src/functions/cognito/post-authentication.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: PostAuthentication
+          existing: true
+          forceDeploy: true
+
+  pre-signup-challenge:
+    handler: src/functions/cognito/pre-signup.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: PreSignUp
+          existing: true
+          forceDeploy: true
+
+  define-auth-challenge:
+    handler: src/functions/cognito/define-auth-challenge.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: DefineAuthChallenge
+          existing: true
+          forceDeploy: true
+
+  create-auth-challenge:
+    handler: src/functions/cognito/create-auth-challenge.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: CreateAuthChallenge
+          existing: true
+          forceDeploy: true
+
+  verify-auth-challenge:
+    handler: src/functions/cognito/verify-auth-challenge.handler
+    events:
+      - cognitoUserPool:
+          pool: ${self:custom.cognitoPoolNames.${self:custom.stage}}
+          trigger: VerifyAuthChallengeResponse
+          existing: true
+          forceDeploy: true
+
+  get-firm:
+    handler: src/functions/firms/get.handler
+    events:
+      - http:
+          path: firms/{firmId}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-public-firm:
+    handler: src/functions/firms/publicGet.handler
+    events:
+      - http:
+          path: public/firms/{firmId}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+
+  update-firm:
+    handler: src/functions/firms/update.handler
+    events:
+      - http:
+          path: firms/{firmId}
+          method: put
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-template:
+    handler: src/functions/templates/create.handler
+    events:
+      - http:
+          path: templates
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-templates-fields:
+    handler: src/functions/templates/get-fields.handler
+    events:
+      - http:
+          path: templates-fields
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: templates-fields/{templateId}
+          method: get
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-templates:
+    handler: src/functions/templates/get.handler
+    events:
+      - http:
+          path: templates
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: templates/{templateId}
+          method: get
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: public/firms/{firmId}/templates/{templateId}
+          method: get
+          request:
+            parameters:
+              paths:
+                firmId: true
+                templateId: true
+          cors: true
+
+  update-template:
+    handler: src/functions/templates/update.handler
+    events:
+      - http:
+          path: templates/{templateId}
+          method: put
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-template:
+    handler: src/functions/templates/delete.handler
+    events:
+      - http:
+          path: templates/{templateId}
+          method: delete
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # templates library
+  get-library-templates:
+    handler: src/functions/library-templates/get.handler
+    events:
+      - http:
+          path: library-templates
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: library-templates/{templateId}
+          method: get
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-library-template:
+    handler: src/functions/library-templates/create.handler
+    events:
+      - http:
+          path: library-templates
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: library-templates/{templateId}
+          method: post
+          request:
+            parameters:
+              paths:
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # TODO: Add back later
+  # update-library-template:
+  #   handler: src/functions/library-templates/update.handler
+  #   events:
+  #     - http:
+  #         path: library-templates/{templateId}
+  #         method: put
+  #         request:
+  #           parameters:
+  #             paths:
+  #               templateId: true
+  #         cors: true
+  #         authorizer:
+  #           arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  # delete-library-template:
+  #   handler: src/functions/library-templates/delete.handler
+  #   events:
+  #     - http:
+  #         path: library-templates/{templateId}
+  #         method: delete
+  #         request:
+  #           parameters:
+  #             paths:
+  #               templateId: true
+  #         cors: true
+  #         authorizer:
+  #           arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  auth-sso:
+    handler: src/functions/auth/sso.handler
+    events:
+      - http:
+          path: auth/sso/{firmId}
+          method: post
+          request:
+            parameters:
+              paths:
+                firmId: true
+          cors: true
+
+  auth-magic-link:
+    handler: src/functions/auth/magic-link.handler
+    events:
+      - http:
+          path: auth/magic-link
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-form:
+    handler: src/functions/forms/create.handler
+    events:
+      - http:
+          path: forms
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-forms:
+    handler: src/functions/forms/get.handler
+    events:
+      - http:
+          path: forms
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: forms/{formId}
+          method: get
+          request:
+            parameters:
+              paths:
+                formId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-form:
+    handler: src/functions/forms/update.handler
+    events:
+      - http:
+          path: forms/{formId}
+          method: put
+          request:
+            parameters:
+              paths:
+                formId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-client-forms:
+    handler: src/functions/forms/clients/get.handler
+    events:
+      - http:
+          path: /clients/{clientId}/forms
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-docusign-templates:
+    handler: src/functions/docusign/get-templates.handler
+    events:
+      - http:
+          path: docusign/templates
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-docusign-template-tabs:
+    handler: src/functions/docusign/get-template-tabs.handler
+    events:
+      - http:
+          path: docusign/{templateType}/templates/{templateId}/tabs
+          method: get
+          request:
+            parameters:
+              paths:
+                templateType: true
+                templateId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-notifications:
+    handler: src/functions/notifications/get.handler
+    events:
+      - http:
+          path: notifications
+          method: get
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: notifications/{notificationId}
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                notificationId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-notification:
+    handler: src/functions/notifications/update.handler
+    events:
+      - http:
+          path: notifications
+          method: put
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-email:
+    handler: src/functions/cognito/update-email.handler
+    events:
+      - http:
+          path: email
+          method: put
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  persist-notification:
+    handler: src/functions/notifications/persist.handler
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Bitsy Notification
+
+  send-email-async:
+    name: send-email-async-${self:custom.stage}
+    handler: src/functions/notifications/email.sendEmailAsync
+    timeout: 300
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Send Email
+
+  post-envelope-processing:
+    handler: src/functions/post-envelope/process.handler
+    timeout: 300 # 5 mins
+    memorySize: 2048
+    ephemeralStorageSize: 2048
+    vpc:
+      securityGroupIds:
+        - sg-0f115713de90fe67c
+      subnetIds:
+        - subnet-02b80e5bef5ae99cb
+        - subnet-0aca9c4933c1848c5
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Post Envelope Processing
+
+  post-form-completion-processing:
+    handler: src/functions/notifications/email.processCompletedForm
+    name: post-form-completion-processing-${self:custom.stage}
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Post Form Completion Processing
+
+  stripe-checkout:
+    handler: src/functions/stripe/checkout.handler
+    events:
+      - http:
+          path: stripe/checkout
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  stripe-callback:
+    handler: src/functions/stripe/callback.handler
+    events:
+      - http:
+          path: stripe/callback
+          method: post
+          cors: true
+
+  stripe-customer-portal:
+    handler: src/functions/stripe/customer-portal.handler
+    events:
+      - http:
+          path: stripe/customer/portal
+          method: post
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-gwn-models:
+    handler: src/functions/gwn/get-models.handler
+    events:
+      - http:
+          path: gwn-models
+          method: get
+          cors: true
+
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'
+
+    EventBridgeBus:
+      Type: AWS::Events::EventBus
+      Properties:
+        Name: bitsy-event-bus-${self:custom.stage}

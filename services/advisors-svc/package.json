@@ -1,0 +1,16 @@
+{
+  "name": "advisors-svc",
+  "version": "1.0.0",
+  "description": "Serverless aws-nodejs-typescript template",
+  "scripts": {
+    "package": "serverless package --verbose",
+    "deploy:develop": "serverless deploy --verbose --stage dev",
+    "deploy:main": "serverless deploy --verbose --stage prod",
+    "start": "serverless offline start --verbose"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Finpace",
+  "license": "MIT"
+}

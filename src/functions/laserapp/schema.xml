@@ -1,0 +1,1741 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+************************************************************************************************************************
+************** LASER APP SCHEMA DEFINITION FOR 'LAWEBDATA" XML DOCUMENTS
+************** Copyright © 2012-2018 Laser App Software Inc.
+************** last update: 04/24/2018
+************************************************************************************************************************
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns="http://www.laserapp.com" targetNamespace="http://www.laserapp.com" elementFormDefault="qualified">
+	<xs:complexType name="LAWEBDATA">
+		<xs:annotation>
+			<xs:documentation>LAWEBDATA - This is the contact data only message which can be posted directly to the Laser App Anywhere URI service from any online CRM registered with us.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="ControlData" type="ControlData" minOccurs="0" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>Primary Element containing automation and routing information for the form. Only present when posting electronically.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element minOccurs="0" maxOccurs="1" name="AutoLaunchForm">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="filename" minOccurs="1" maxOccurs="20" type="filename">
+							<xs:annotation>
+								<xs:documentation>Contains the GUID identifier (derived in part from consuming the LXMLFormFeedService SOAP Web service) for a single form to launch. Note: GUID may have .bin extension for legacy compatibility, but must contain all uppercase letters.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element ref="ContactRecord" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation>Contains contact data (included related individuals) to be used in filling out form(s) for the duration of the Laser App Anywhere session. Laser App Anywhere will encrypt and store this information for the duration of the end-user browser session after which it is discarded. The only exception to this is if the Anywhere end-user has the ability to save a "Work in Progress" which will encrypt and save the form meta-data along with the contact info for a predetermined amount of time or when the form is next updated.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="dhost" use="required" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>The dhost attribute contains the string identifying your product name. This is typically the name of your online CRM. This attribute along with the registered IP addresses of your server(s) is used to "authenticate" your CRM as an allowed sender of the XML message.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="ssouser" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>Optional attribute containing the user login/email address for automatic login. String must be valid email address. Note: any third party UI utilizing this value should make it optional to the user along with the related ssopass attribute.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="ssopass" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>Base64 encoded password string for attribute ssouser. This value (along with ssouser should be optional in any third-party UI). This value should also be able to be left blank or the attribute completely omitted to accomodate users that authenticate through SAML in which case only the ssouser is needed.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="preload" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>Optional comma delimited list of form GUID identifiers to populate into form launch queue.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:element name="LAWEBDATA" type="LAWEBDATA"/>
+
+	<xs:complexType name="ContactRecord">
+		<xs:all>
+			<xs:element ref="CLIENT_ID">
+				<xs:annotation>
+					<xs:documentation>The primary unique record ID for this contact. This element is required and used to associated saved works in progress with the appropriate contact.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element ref="BankAccount" minOccurs="0"/>
+			<xs:element ref="BankAccountType" minOccurs="0"/>
+			<xs:element ref="BankAddress" minOccurs="0"/>
+			<xs:element ref="BankBranch" minOccurs="0"/>
+			<xs:element ref="BankCity" minOccurs="0"/>
+			<xs:element ref="BankFax" minOccurs="0"/>
+			<xs:element ref="BankName" minOccurs="0"/>
+			<xs:element ref="BankPhone" minOccurs="0"/>
+			<xs:element ref="Bankphoneext" minOccurs="0"/>
+			<xs:element ref="BankPO" minOccurs="0"/>
+			<xs:element ref="BankRoute" minOccurs="0"/>
+			<xs:element ref="BankState" minOccurs="0"/>
+			<xs:element ref="BankZip" minOccurs="0"/>
+			<xs:element ref="ClientAccountant" minOccurs="0"/>
+			<xs:element ref="ClientAcctPhext" minOccurs="0"/>
+			<xs:element ref="ClientAcctPhone" minOccurs="0"/>
+			<xs:element ref="ClientAddress" minOccurs="0"/>
+			<xs:element ref="ClientApt" minOccurs="0"/>
+			<xs:element ref="ClientAttorney" minOccurs="0"/>
+			<xs:element ref="ClientAttorneyPhext" minOccurs="0"/>
+			<xs:element ref="ClientAttorneyPhone" minOccurs="0"/>
+			<xs:element ref="ClientCellPhone" minOccurs="0"/>
+			<xs:element ref="ClientCitizenship" minOccurs="0"/>
+			<xs:element ref="ClientCity" minOccurs="0"/>
+			<xs:element ref="ClientCountry" minOccurs="0"/>
+			<xs:element ref="ClientDOB" minOccurs="0"/>
+			<xs:element ref="ClientDrvLic" minOccurs="0"/>
+			<xs:element ref="ClientDrvLicExp" minOccurs="0"/>
+			<xs:element ref="ClientDrvLicIssDate" minOccurs="0"/>
+			<xs:element ref="ClientDrvLicJur" minOccurs="0"/>
+			<xs:element ref="ClientEmail" minOccurs="0"/>
+			<xs:element ref="ClientEmployerAddress" minOccurs="0"/>
+			<xs:element ref="ClientEmployerCity" minOccurs="0"/>
+			<xs:element ref="ClientEmployerfax" minOccurs="0"/>
+			<xs:element ref="ClientEmployerName" minOccurs="0"/>
+			<xs:element ref="ClientEmployerPhone" minOccurs="0"/>
+			<xs:element ref="ClientEmployerPhoneExt" minOccurs="0"/>
+			<xs:element ref="ClientEmployerState" minOccurs="0"/>
+			<xs:element ref="ClientEmployerSuite" minOccurs="0"/>
+			<xs:element ref="ClientEmployerZip" minOccurs="0"/>
+			<xs:element ref="ClientExperience" minOccurs="0"/>
+			<xs:element ref="ClientFirstName" minOccurs="0"/>
+			<xs:element ref="ClientGCExp" minOccurs="0"/>
+			<xs:element ref="ClientGCIssDate" minOccurs="0"/>
+			<xs:element ref="ClientGCJur" minOccurs="0"/>
+			<xs:element ref="ClientGreenCard" minOccurs="0"/>
+			<xs:element ref="ClientHomePhone" minOccurs="0"/>
+			<xs:element ref="ClientIncome" minOccurs="0"/>
+			<xs:element ref="ClientLastName" minOccurs="0"/>
+			<xs:element ref="ClientLegalAddress" minOccurs="0"/>
+			<xs:element ref="ClientLegalApt" minOccurs="0"/>
+			<xs:element ref="ClientLegalCity" minOccurs="0"/>
+			<xs:element ref="ClientLegalState" minOccurs="0"/>
+			<xs:element ref="ClientLegalZip" minOccurs="0"/>
+			<xs:element ref="ClientLifeInsuranceAmnt" minOccurs="0"/>
+			<xs:element ref="ClientLiquidAssets" minOccurs="0"/>
+			<xs:element ref="ClientLivingtrust" minOccurs="0"/>
+			<xs:element ref="ClientMaintDate" minOccurs="0"/>
+			<xs:element ref="ClientMaintMsg" minOccurs="0"/>
+			<xs:element ref="ClientMaintNext" minOccurs="0"/>
+			<xs:element ref="ClientMaritalStatus" minOccurs="0"/>
+			<xs:element ref="ClientMI" minOccurs="0"/>
+			<xs:element ref="ClientNetworth" minOccurs="0"/>
+			<xs:element ref="ClientNumber" minOccurs="0"/>
+			<xs:element ref="ClientObjective" minOccurs="0"/>
+			<xs:element ref="ClientOccupation" minOccurs="0"/>
+			<xs:element ref="ClientPassPort" minOccurs="0"/>
+			<xs:element ref="ClientPhoto" minOccurs="0"/>
+			<xs:element ref="ClientPPExp" minOccurs="0"/>
+			<xs:element ref="ClientPPIssDate" minOccurs="0"/>
+			<xs:element ref="ClientPPJur" minOccurs="0"/>
+			<xs:element ref="ClientRetireDate" minOccurs="0"/>
+			<xs:element ref="ClientSalutation" minOccurs="0"/>
+			<xs:element ref="ClientSex" minOccurs="0"/>
+			<xs:element ref="ClientSSN" minOccurs="0"/>
+			<xs:element ref="ClientState" minOccurs="0"/>
+			<xs:element ref="ClientTaxBracket" minOccurs="0"/>
+			<xs:element ref="ClientZip" minOccurs="0"/>
+			<xs:element ref="CompanyAddress" minOccurs="0"/>
+			<xs:element ref="CompanyCity" minOccurs="0"/>
+			<xs:element ref="CompanyContactName" minOccurs="0"/>
+			<xs:element ref="CompanyEmail" minOccurs="0"/>
+			<xs:element ref="CompanyFax" minOccurs="0"/>
+			<xs:element ref="CompanyName" minOccurs="0"/>
+			<xs:element ref="CompanyParticipant1" minOccurs="0"/>
+			<xs:element ref="CompanyParticipant2" minOccurs="0"/>
+			<xs:element ref="CompanyPhone" minOccurs="0"/>
+			<xs:element ref="CompanyPhoneExt" minOccurs="0"/>
+			<xs:element ref="CompanyState" minOccurs="0"/>
+			<xs:element ref="CompanySuite" minOccurs="0"/>
+			<xs:element ref="CompanyTaxID" minOccurs="0"/>
+			<xs:element ref="CompanyZip" minOccurs="0"/>
+			<xs:element ref="JointIncome" minOccurs="0"/>
+			<xs:element ref="SpouseCellPhone" minOccurs="0"/>
+			<xs:element ref="SpouseCitizenship" minOccurs="0"/>
+			<xs:element ref="SpouseCountry" minOccurs="0"/>
+			<xs:element ref="SpouseDOB" minOccurs="0"/>
+			<xs:element ref="SpouseDrvLic" minOccurs="0"/>
+			<xs:element ref="SpouseDrvLicExp" minOccurs="0"/>
+			<xs:element ref="SpouseDrvLicIssDate" minOccurs="0"/>
+			<xs:element ref="SpouseDrvLicJur" minOccurs="0"/>
+			<xs:element ref="SpouseEmail" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerAddress" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerCity" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerFax" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerName" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerPhone" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerPhoneExt" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerState" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerSuite" minOccurs="0"/>
+			<xs:element ref="SpouseEmployerZip" minOccurs="0"/>
+			<xs:element ref="SpouseFirstName" minOccurs="0"/>
+			<xs:element ref="SpouseGCExp" minOccurs="0"/>
+			<xs:element ref="SpouseGCIssDate" minOccurs="0"/>
+			<xs:element ref="SpouseGCJur" minOccurs="0"/>
+			<xs:element ref="SpouseGreenCard" minOccurs="0"/>
+			<xs:element ref="SpouseIncome" minOccurs="0"/>
+			<xs:element ref="SpouseLastName" minOccurs="0"/>
+			<xs:element ref="SpouseMI" minOccurs="0"/>
+			<xs:element ref="SpouseOccupation" minOccurs="0"/>
+			<xs:element ref="SpousePassPort" minOccurs="0"/>
+			<xs:element ref="SpousePPExp" minOccurs="0"/>
+			<xs:element ref="SpousePPIssDate" minOccurs="0"/>
+			<xs:element ref="SpousePPJur" minOccurs="0"/>
+			<xs:element ref="SpouseSalutation" minOccurs="0"/>
+			<xs:element ref="SpouseSex" minOccurs="0"/>
+			<xs:element ref="SpouseSSN" minOccurs="0"/>
+			<xs:element ref="SpouseTaxBracket" minOccurs="0"/>
+			<xs:element ref="TrustAgreementDate" minOccurs="0"/>
+			<xs:element ref="TrustCustodian" minOccurs="0"/>
+			<xs:element ref="TrustFBOAddress" minOccurs="0"/>
+			<xs:element ref="TrustFBOCity" minOccurs="0"/>
+			<xs:element ref="TrustFBOName" minOccurs="0"/>
+			<xs:element ref="TrustFBOPhone" minOccurs="0"/>
+			<xs:element ref="TrustFBOPhoneExt" minOccurs="0"/>
+			<xs:element ref="TrustFBOState" minOccurs="0"/>
+			<xs:element ref="TrustFBOSuite" minOccurs="0"/>
+			<xs:element ref="TrustFBOZip" minOccurs="0"/>
+			<xs:element ref="TrustGiftState" minOccurs="0"/>
+			<xs:element ref="TrustPlanName" minOccurs="0"/>
+			<xs:element ref="TrustPlanType" minOccurs="0"/>
+			<xs:element ref="TrustTaxID" minOccurs="0"/>
+			<xs:element ref="Beneficiaries" minOccurs="1" maxOccurs="1"/>
+		</xs:all>
+		<xs:attribute name="dformat" use="optional">
+			<xs:annotation>
+				<xs:documentation>The optional dformat attribute specifies the conversion of ISO dates (e.g., yyyy-mm-dd) from XML element into the display on the form. If the attribute is ommitted ISO dates are formated as mm/dd/yyyy. Valid options are "mmddyyyy", or "ddmmyyyy".</xs:documentation>
+			</xs:annotation>
+			<xs:simpleType>
+				<xs:restriction base="xs:NMTOKEN">
+					<xs:enumeration value="mmddyyyy"/>
+					<xs:enumeration value="ddmmyyyy"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:element name="ContactRecord" type="ContactRecord">
+		<xs:annotation>
+			<xs:documentation>Contains contact data (included related individuals) to be used in
+				filling out form(s) for this session. If omitted local database records are used.
+				See "Fields and Constants" section of SDK for field details.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="CLIENT_ID">
+		<xs:annotation>
+			<xs:documentation>The primary unique record ID for this contact. Required if DataPersist=1 so records are updated.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="40"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankAccount">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="15"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankAccountType">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankBranch">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankFax">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Bankphoneext">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankPO">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankRoute">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="15"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="BankZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAccountant">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAcctPhext">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAcctPhone">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAddress">
+		<xs:annotation>
+			<xs:documentation>Set to primary address for contact</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientApt">
+		<xs:annotation>
+			<xs:documentation>Apt. #, PO, or Suite</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAttorney">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAttorneyPhext">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientAttorneyPhone">
+		<xs:annotation>
+			<xs:documentation>Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientCellPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientCitizenship">
+		<xs:annotation>
+			<xs:documentation>Set to "U.S. Citizen" or "Non Resident Alien" to trigger check
+				boxes.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientCity">
+		<xs:annotation>
+			<xs:documentation>Primary City for Contact</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientCountry">
+		<xs:annotation>
+			<xs:documentation>Client's Country of Residence</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientDOB" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Client's Date of Birth</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientDrvLic">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Number</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientDrvLicExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Expiration Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientDrvLicIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientDrvLicJur">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmail">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="40"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerfax">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="45"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerPhoneExt">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerSuite">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientEmployerZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientExperience">
+		<xs:annotation>
+			<xs:documentation>Used rarely in forms (must match drop down items)</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="None"/>
+				<xs:enumeration value="Low"/>
+				<xs:enumeration value="Moderate"/>
+				<xs:enumeration value="High"/>
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientFirstName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientGCExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Exp. Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientGCIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientGCJur">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientGreenCard">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Exp. #</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientHomePhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientIncome" type="xs:string"/>
+	<xs:element name="ClientLastName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLegalAddress">
+		<xs:annotation>
+			<xs:documentation>* Used only when ClientAddress, is a P.O. Box</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLegalApt">
+		<xs:annotation>
+			<xs:documentation>* Used only when ClientAddress, is a P.O. Box</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLegalCity">
+		<xs:annotation>
+			<xs:documentation>* Used only when ClientAddress, is a P.O. Box</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLegalState">
+		<xs:annotation>
+			<xs:documentation>* Used only when ClientAddress, is a P.O. Box</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLegalZip">
+		<xs:annotation>
+			<xs:documentation>* Used only when ClientAddress, is a P.O. Box</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientLifeInsuranceAmnt" type="xs:string"/>
+	<xs:element name="ClientLiquidAssets" type="xs:string"/>
+	<xs:element name="ClientLivingtrust">
+		<xs:annotation>
+			<xs:documentation>("Yes" or "No") Rarely used in forms</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="3"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientMaintDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Used for Reporting only</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientMaintMsg">
+		<xs:annotation>
+			<xs:documentation>Used for Reporting only</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientMaintNext" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Used for Reporting only</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientMaritalStatus">
+		<xs:annotation>
+			<xs:documentation>"M" = Married or "S"=Single as 1st char</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Married"/>
+				<xs:enumeration value="Single"/>
+				<xs:enumeration value="M"/>
+				<xs:enumeration value="S"/>
+				<xs:maxLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientMI">
+		<xs:annotation>
+			<xs:documentation>Client's Middle Initial</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientNetworth" type="xs:string"/>
+	<xs:element name="ClientNumber">
+		<xs:annotation>
+			<xs:documentation>* For user ref. only (not used in forms)</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientObjective">
+		<xs:annotation>
+			<xs:documentation>Client's Investment Objective. Used rarely in forms (must match drop
+				down items)</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientOccupation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="42"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientPassPort">
+		<xs:annotation>
+			<xs:documentation>Passport #</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientPhoto" type="xs:anyURI">
+		<xs:annotation>
+			<xs:documentation>Optional text node containing a fully qualified https url to an image thumbnail (.gif, .jpg, or .png) of the contact. The image may be larger but will be scaled to 53X53 pixels and show on the contact data tab. Note: the URL must be https and have no parameters (e.g., "?").</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+
+	<xs:element name="ClientPPExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Passport Exp. Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientPPIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Passport Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ClientPPJur">
+		<xs:annotation>
+			<xs:documentation>Passport Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientRetireDate" type="xs:date"/>
+	<xs:element name="ClientSalutation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientSex">
+		<xs:annotation>
+			<xs:documentation>"M" or "F" as 1st char</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Male"/>
+				<xs:enumeration value="Female"/>
+				<xs:enumeration value="M"/>
+				<xs:enumeration value="F"/>
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientSSN">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="11"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientState">
+		<xs:annotation>
+			<xs:documentation>Primary State for Contact</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientTaxBracket">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="10%"/>
+				<xs:enumeration value="15%"/>
+				<xs:enumeration value="25%"/>
+				<xs:enumeration value="27%"/>
+				<xs:enumeration value="28%"/>
+				<xs:enumeration value=">28%"/>
+				<xs:enumeration value="30%"/>
+				<xs:enumeration value="31%"/>
+				<xs:enumeration value="33%"/>
+				<xs:enumeration value="35%"/>
+				<xs:enumeration value="36%"/>
+				<xs:enumeration value="38.6%"/>
+				<xs:enumeration value="39.6%"/>
+				<xs:maxLength value="5"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="ClientZip">
+		<xs:annotation>
+			<xs:documentation>Primary Zip code for Contact</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyContactName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyEmail">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyFax">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyParticipant1">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyParticipant2">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyPhoneExt">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanySuite">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyTaxID">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="15"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="CompanyZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="JointIncome" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>Client and Spouse Combined Income</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpouseCellPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseCitizenship">
+		<xs:annotation>
+			<xs:documentation>Set to "U.S. Citizen" or "Non Resident Alien" to trigger check
+				boxes.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseCountry">
+		<xs:annotation>
+			<xs:documentation>Spouse Country of Residence</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseDOB" type="xs:date"/>
+	<xs:element name="SpouseDrvLic">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Number</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseDrvLicExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Expiration Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpouseDrvLicIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpouseDrvLicJur">
+		<xs:annotation>
+			<xs:documentation>Drivers Lic. Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmail">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="40"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerFax">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="45"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerPhoneExt">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerSuite">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseEmployerZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseFirstName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseGCExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Exp. Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpouseGCIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpouseGCJur">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseGreenCard">
+		<xs:annotation>
+			<xs:documentation>Green Card/Gov. ID. Number</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseIncome" type="xs:string"/>
+	<xs:element name="SpouseLastName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseMI">
+		<xs:annotation>
+			<xs:documentation>Spouse Middle Initial</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseOccupation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpousePassPort">
+		<xs:annotation>
+			<xs:documentation>Passport #</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpousePPExp" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Passport Exp. Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpousePPIssDate" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>Passport Issue Date</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SpousePPJur">
+		<xs:annotation>
+			<xs:documentation>Passport Juristiction</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseSalutation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseSex">
+		<xs:annotation>
+			<xs:documentation>String with "M" or "F" as 1st char</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Male"/>
+				<xs:enumeration value="Female"/>
+				<xs:enumeration value="M"/>
+				<xs:enumeration value="F"/>
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseSSN">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="11"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SpouseTaxBracket">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="10%"/>
+				<xs:enumeration value="15%"/>
+				<xs:enumeration value="25%"/>
+				<xs:enumeration value="27%"/>
+				<xs:enumeration value="28%"/>
+				<xs:enumeration value=">28%"/>
+				<xs:enumeration value="30%"/>
+				<xs:enumeration value="31%"/>
+				<xs:enumeration value="33%"/>
+				<xs:enumeration value="35%"/>
+				<xs:enumeration value="36%"/>
+				<xs:enumeration value="38.6%"/>
+				<xs:enumeration value="39.6%"/>
+				<xs:maxLength value="5"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustAgreementDate" type="xs:date"/>
+	<xs:element name="TrustCustodian">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="40"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOPhoneExt">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOSuite">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustFBOZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustGiftState">
+		<xs:annotation>
+			<xs:documentation>Gift State for Minor FBO</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustPlanName">
+		<xs:annotation>
+			<xs:documentation>Use for Description of Trust</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="60"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustPlanType">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="20"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="TrustTaxID">
+		<xs:annotation>
+			<xs:documentation>Tax ID for Trust</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="15"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<!-- ###### BEGIN BENEFICIARIES ######## -->
+	<xs:complexType name="Beneficiaries">
+		<xs:sequence>
+			<xs:element ref="Beneficiary" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="addspouse" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>This optional attribute causes the spouse information in the parent ContactRecord element to be added dynamically to the Beneficiaries and thus to insert menu options. Use of this attribute is determined by your source database structure.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="addtrust" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>This optional attribute causes the trust information in the parent ContactRecord element to be added dynamically to the Beneficiaries and thus to insert menu options within forms. Use of this attribute is determined by your source database structure.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="addcontact" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>This optional attribute causes the primary contact from the ContactRecord element to be added dynamically to the Beneficiaries and thus to insert menu options within forms. Use of this attribute is determined by your source database structure.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:element name="Beneficiaries" type="Beneficiaries"/>
+	<xs:complexType name="Beneficiary">
+		<xs:all>
+			<xs:element ref="CLIENT_ID"/>
+			<xs:element ref="Address" minOccurs="0"/>
+			<xs:element ref="AptNo" minOccurs="0"/>
+			<xs:element ref="City" minOccurs="0"/>
+			<xs:element ref="DOB" minOccurs="0"/>
+			<xs:element ref="Email" minOccurs="0"/>
+			<xs:element ref="EmpAddress" minOccurs="0"/>
+			<xs:element ref="EmpCity" minOccurs="0"/>
+			<xs:element ref="EmployerName" minOccurs="0"/>
+			<xs:element ref="EmployerPhone" minOccurs="0"/>
+			<xs:element ref="EmpPhoneExt" minOccurs="0"/>
+			<xs:element ref="EmpState" minOccurs="0"/>
+			<xs:element ref="EmpZip" minOccurs="0"/>
+			<xs:element ref="First" minOccurs="0"/>
+			<xs:element ref="HomePhone" minOccurs="0"/>
+			<xs:element ref="Last" minOccurs="0"/>
+			<xs:element ref="Mi" minOccurs="0"/>
+			<xs:element ref="Occupation" minOccurs="0"/>
+			<xs:element ref="Percentage" minOccurs="0"/>
+			<xs:element ref="Relationship" minOccurs="0"/>
+			<xs:element ref="SSN" minOccurs="0"/>
+			<xs:element ref="State" minOccurs="0"/>
+			<xs:element ref="Zip" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:element name="Beneficiary" type="Beneficiary"/>
+	<xs:element name="Address">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="AptNo">
+		<xs:annotation>
+			<xs:documentation>Apartment/Suite #, or secondary address</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="City">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="DOB" type="xs:date">
+		<xs:annotation>
+			<xs:documentation>birthdate (mm/ddd/yyyy or yyyy-mm-dd)</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Email">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="60"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmpAddress">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="50"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmpCity">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="35"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmployerName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmployerPhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmpPhoneExt">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmpState">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="EmpZip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="First">
+		<xs:annotation>
+			<xs:documentation>First Name</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="HomePhone">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="14"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Last">
+		<xs:annotation>
+			<xs:documentation>Last Name</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Mi">
+		<xs:annotation>
+			<xs:documentation>Middle Initial</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Occupation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="30"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Percentage">
+		<xs:annotation>
+			<xs:documentation>Percentage of distribution</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="4"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Relationship">
+		<xs:annotation>
+			<xs:documentation>Relation to primary contact</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="25"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="SSN">
+		<xs:annotation>
+			<xs:documentation>Social/Tax ID - Rquired</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="11"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="State">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="Zip">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="10"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+
+	<xs:complexType name="filename" mixed="true">
+		<xs:choice maxOccurs="unbounded"/>
+		<xs:attribute name="majv" type="xs:nonNegativeInteger" use="required">
+			<xs:annotation>
+				<xs:documentation>The major version of the form as obtained by the LASXMLGen web service.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="regtype" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>The default registration type for the form at loading time as determined by the available regtypes in the LASXMLGen webservice feed. If not specified, or set to "ALL" the user can change and select from any available registration type.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="formxml" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>An optional Base64 string of this form's DOM XML with pre-specified values. This element can be used to resume partially filled forms or pre-populate non-programmed fields. The form XML string here must come from the same major and minor version!</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="auxflds" type="xs:string" use="optional">
+			<xs:annotation>
+				<xs:documentation>Pipe delimited string used to set individual field values baed on their idx value at the time of the form's launch (incompatible with the formxml attribute). Specified in the form "idx=value|idx=value | ..." This attribute is ignored if formxml is present which overrides it. A field can be locked and set by adding "{lck}" immediately after the value.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="altflds" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>If formxml and auxflds attributes are not used, this attribute can contain a base64 encoded string of alternative field name JSON (array of one or more objects):
+					[
+							{
+									"afn": "fieldname",
+									"locked": "0",
+									"highlight": "false",
+									"value": "value"
+							}
+					]
+				</xs:documentation>
+				<xs:documentation>DocuSign Sample
+					[
+						{
+							"afn": "Client1Signature",
+							"locked": "0",
+							"highlight": "false",
+							"value": "sample@laserapp.com",
+							"signername": "Sample Client",
+							"signerphone": "800-555-5555",
+							"signeraccess": "12345"
+						}
+					]
+				</xs:documentation>
+				<xs:documentation>SiGNiX Sample (not all values can be used simultaneously)
+					[
+						{
+							"afn": "Client1Signature",
+							"locked": "0",
+							"highlight": "false",
+							"value": "sample@laserapp.com",
+							"signerfirst": "Sample",
+							"signerlast": "Client",
+							"signermobile": "800-555-5555",
+							"signerssn": "0001-1234",
+							"signerdob": "07/04/1776",
+							"signerauth": "3"
+						}
+					]
+				</xs:documentation>
+				<xs:documentation>Silanis Sample (not all values can be used simultaneously)
+					[
+						{
+							"afn": "Client1Signature",
+							"locked": "0",
+							"highlight": "false",
+							"value": "sample@laserapp.com",
+							"signerfirst": "Sample",
+							"signerlast": "Client",
+							"signermobile": "800-555-5555",
+							"signeradd": "123 Sample Road",
+							"signercity": "Sampleton",
+							"signerstate": "CA",
+							"signerzip": "90001",
+							"signerquest1": "Why?",
+							"signerans1": "Why Not?",
+							"signerquest2": "Jump.",
+							"signerans2": "How High?"
+						}
+					]
+				</xs:documentation>
+				<xs:documentation>EchoSign Sample
+					[
+						{
+							"afn": "Client1Signature",
+							"locked": "0",
+							"highlight": "false",
+							"value": "usertom@laserapp.com",
+							"signerphone": "909-555-5555",
+							"signerpass": "12345"
+						}
+					]
+				</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.symbology" use="optional">
+			<xs:annotation>
+				<xs:documentation>Inclusion of this attribute will apply a barcode to the form. Attribute must be set to "qrcode" for 2d barcode, or code128,code39,code93,itf, or upc-a for one dimensional barcodes.</xs:documentation>
+			</xs:annotation>
+			<xs:simpleType>
+				<xs:restriction base="xs:NMTOKEN">
+					<xs:enumeration value="qrcode"/>
+					<xs:enumeration value="code128"/>
+					<xs:enumeration value="code39"/>
+					<xs:enumeration value="code93"/>
+					<xs:enumeration value="itf"/>
+					<xs:enumeration value="upc-a"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="bc.page" type="xs:positiveInteger">
+			<xs:annotation>
+				<xs:documentation>non-negative integer 0-99 for the form page to apply the barcode to. Required if bc.symbology attribute is present. To add a blank trailer page set to "0". The barcode will placed on this page. Required if bc.symbology attribute is present.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.data" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>Barcode data string. Required if bc.symbology attribute is present. The string length and type is dependent on the symbology chosen.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.x" type="xs:positiveInteger">
+			<xs:annotation>
+				<xs:documentation>The X axis coordinate used to locate the barcode on the page selected by bc.page attribute. </xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.y" type="xs:positiveInteger">
+			<xs:annotation>
+				<xs:documentation>The Y axis coordinate used to locate the barcode on the page selected by bc.page attribute. Required if bc.symbology attribute is present. Origin is top left corner of page.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.showtext" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>enter "true" or "false" "1" or "0" to include data text under barcode image in 1D barcode types. Does not apply to 2D codes like "qrcode". Required if bc.symbology is present and not equal to "qrcode".</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.trailer.header" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>The header/title text shown on trailer page if bc.page is set to "0". String must be 0-75 chars long. </xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="bc.trailer.para" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>The paragraph text on trailer page when bc.page = "0" for trailer page. String must be 2500 chars or less.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<!--	<xs:attribute name="test" type="xs:boolean">
+			<xs:annotation>
+				<xs:documentation>enter "true" or "false" "1" or "0" to indicate this is test form or not.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>-->
+	</xs:complexType>
+	<xs:complexType name="ControlData">
+		<xs:all>
+			<xs:element name="User1" minOccurs="0" maxOccurs="1" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional element to send "pass-through" or session data which Laser App will post back to your server. This element is only meaningful when PostURL and AutoLaunchForm are specified.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="User2" minOccurs="0" maxOccurs="1" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional element to send "pass-through" or session data which Laser App will post back to your server. This element is only meaningful when PostURL and AutoLaunchForm are specified.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="User3" minOccurs="0" maxOccurs="1" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional element to send "pass-through" or session data which Laser App will post back to your server. This element is only meaningful when PostURL and AutoLaunchForm are specified.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="User4" minOccurs="0" maxOccurs="1" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional element to send "pass-through" or session data which Laser App will post back to your server. This element is only meaningful when PostURL and AutoLaunchForm are specified.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="User5" minOccurs="0" maxOccurs="1" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional element to send "pass-through" or session data which Laser App will post back to your server. This element is only meaningful when PostURL and AutoLaunchForm are specified.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+</xs:schema>

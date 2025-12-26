@@ -1,0 +1,466 @@
+service: advisors-svc
+
+frameworkVersion: '3'
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-domain-manager
+  - serverless-plugin-aws-alerts
+  - serverless-offline-aws-eventbridge
+
+package:
+  individually: true
+
+custom:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    watch:
+      pattern: ['**/*.ts', '../../libs/**/*.ts']
+    exclude:
+      - '@aws-sdk'
+
+  serverless-offline:
+    httpPort: 4000
+
+  stage: ${opt:stage, self:provider.stage, 'dev'}
+
+  userPools:
+    dev: us-east-1_CJjDdj7gr
+    prod: us-east-1_ETgyYDHTB
+
+  cognitoClientIds:
+    dev: 39koo1m2verlg0p3jna22os6ep
+    prod: 7g8sc6ol80d19fjos46igpqd3k
+
+  cognitoPoolNames:
+    dev: dev-v3
+    prod: prod
+
+  environments:
+    dev: DEV
+    prod: PROD
+
+  authorizers:
+    dev: arn:aws:cognito-idp:us-east-2:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+    prod: arn:aws:cognito-idp:us-east-1:594949483904:userpool/${self:custom.userPools.${self:custom.stage}}
+
+  serverless-offline-aws-eventbridge:
+    port: 4010
+    mockEventBridgeServer: true
+    hostname: 127.0.0.1
+    pubSubPort: 4011
+    debug: true
+    account: ''
+    maximumRetryAttempts: 10
+    retryDelayMs: 500
+    payloadSizeLimit: '10mb'
+
+  domains:
+    dev: dev.api.finpace.app
+    prod: api.finpace.app
+
+  customDomain:
+    domainName: ${self:custom.domains.${self:custom.stage}}
+    basePath: 'v2/advisors'
+
+  eventBus: arn:aws:events:us-east-1:594949483904:event-bus/bitsy-event-bus-${self:custom.stage}
+
+  alerts:
+    topics:
+      alarm:
+        topic: ${self:service}-${self:custom.stage}-alerts-alarm
+        notifications:
+          - protocol: email
+            endpoint: tech@finpace.com
+    alarms:
+      - functionErrors
+    externalStack: true
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  deploymentMethod: direct
+  timeout: 60
+  stage: ${opt:stage, 'dev'}
+  endpointType: REGIONAL
+  memorySize: 1024
+  region: us-east-1
+  versionFunctions: false
+  environment:
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps --stack-trace-limit=1000'
+    STAGE: ${self:custom.stage}
+  logRetentionInDays: 14
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - iot:*
+            - events:*
+            - sns:*
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - cognito-identity:*
+            - cognito-idp:*
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - s3:*
+          Resource:
+            - arn:aws:s3:::bitsy-storage-*
+        - Effect: Allow
+          Action:
+            - dynamodb:*
+          Resource: '*'
+
+functions:
+  get-blog-posts:
+    name: get-blog-posts-${self:custom.stage}
+    handler: functions/blog-posts/get.handler
+    events:
+      - http:
+          path: /{advisorId}/blog-posts
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /{advisorId}/blog-posts/{blogId}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                blogId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-blog-post:
+    name: create-blog-post-${self:custom.stage}
+    handler: functions/blog-posts/create.handler
+    events:
+      - http:
+          path: /{advisorId}/blog-posts
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-email-template:
+    name: create-email-template-${self:custom.stage}
+    handler: functions/email-templates/handler.createHandler
+    events:
+      - http:
+          path: /{advisorId}/email-templates
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-default-email-templates:
+    name: create-default-email-templates-${self:custom.stage}
+    handler: functions/email-templates/handler.createDefaultHandler
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - create-default-email-templates
+
+  get-email-templates:
+    name: get-email-templates-${self:custom.stage}
+    handler: functions/email-templates/handler.getHandler
+    events:
+      - http:
+          path: /{advisorId}/email-templates
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /{advisorId}/email-templates/{id}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-email-template:
+    name: update-email-template-${self:custom.stage}
+    handler: functions/email-templates/handler.updateHandler
+    events:
+      - http:
+          path: /{advisorId}/email-templates/{id}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  clone-email-template:
+    name: clone-email-template-${self:custom.stage}
+    handler: functions/email-templates/handler.cloneHandler
+    events:
+      - http:
+          path: /{advisorId}/email-templates/{id}/clone
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  bulk-send-email-template:
+    name: bulk-send-email-template-${self:custom.stage}
+    handler: functions/email-templates/handler.bulkSend
+    events:
+      - http:
+          path: /{advisorId}/email-templates/{id}/bulk-send
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-email-template:
+    name: delete-email-template-${self:custom.stage}
+    handler: functions/email-templates/handler.deleteHandler
+    events:
+      - http:
+          path: /{advisorId}/email-templates/{id}
+          method: delete
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-blog-post:
+    name: update-blog-post-${self:custom.stage}
+    handler: functions/blog-posts/update.handler
+    events:
+      - http:
+          path: /{advisorId}/blog-posts/{blogId}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                blogId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  delete-blog-post:
+    name: delete-blog-post-${self:custom.stage}
+    handler: functions/blog-posts/delete.handler
+    events:
+      - http:
+          path: /{advisorId}/blog-posts/{blogId}
+          method: delete
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                blogId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-calendar-events:
+    name: get-calendar-events-${self:custom.stage}
+    handler: functions/calendar-events/get.handler
+    events:
+      - http:
+          path: /{advisorId}/calendar-events
+          method: get
+          cors: true
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /{advisorId}/calendar-events/{id}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  create-calendar-event:
+    name: create-calendar-event-${self:custom.stage}
+    handler: functions/calendar-events/create.handler
+    events:
+      - http:
+          path: /{advisorId}/calendar-events
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  update-calendar-event:
+    name: update-calendar-event-${self:custom.stage}
+    handler: functions/calendar-events/update.handler
+    events:
+      - http:
+          path: /{advisorId}/calendar-events/{id}
+          method: put
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  subcription-callback:
+    handler: functions/subscription/callback.handler
+    timeout: 300 # 5 minutes
+    events:
+      - http:
+          path: /{advisorId}/subcription-callback/{integration}
+          method: post
+          cors: true
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                integration: true
+
+  http-export-advisor-activity-logs:
+    name: http-export-advisor-activity-logs-${self:custom.stage}
+    handler: functions/activity-logs/export.handler
+    events:
+      - http:
+          path: /{advisorId}/activity-logs/export
+          method: post
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  get-advisor-activity-logs:
+    name: get-advisor-activity-logs-${self:custom.stage}
+    handler: functions/activity-logs/get.handler
+    events:
+      - http:
+          path: /{advisorId}/activity-logs
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+      - http:
+          path: /{advisorId}/activity-logs/{id}
+          method: get
+          request:
+            parameters:
+              paths:
+                advisorId: true
+                id: true
+          cors: true
+          authorizer:
+            arn: ${self:custom.authorizers.${self:custom.stage}}
+
+  async-export-advisor-activity-logs:
+    name: async-export-advisor-activity-logs-${self:custom.stage}
+    handler: functions/activity-logs/async-export.handler
+    timeout: 900 # 15 minutes
+    reservedConcurrency: 10
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - export-advisor-activity-logs
+              - export-firm-activity-logs
+
+  async-calendar-event:
+    handler: functions/calendar-events/async.handler
+    timeout: 300 # 5 minutes
+    reservedConcurrency: 1
+    events:
+      - eventBridge:
+          eventBus: ${self:custom.eventBus}
+          pattern:
+            detail-type:
+              - Calendar Event - Created
+              - Calendar Event - Updated
+
+  subscription-renewal:
+    handler: functions/subscription/renew-subscription.handler
+    timeout: 900
+    events:
+      - schedule: rate(6 days)
+
+resources:
+  Resources:
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'*'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'

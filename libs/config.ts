@@ -14,7 +14,10 @@ export const USER_POOL_ID = userPools[stage];
 export const COGNITO_CLIENT_ID = cognitoClientIds[stage];
 export const STRIPE_TOKEN = process.env.STRIPE_TOKEN;
 
-export const SENDGRID_API_KEY = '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';
+// SendGrid API key is read from environment. The previous literal in this file has been
+// committed to source control and MUST be rotated in the SendGrid dashboard before this
+// change is deployed. See docs/incident-iac-signing-2026-05.md.
+export const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 export const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 export const AWS_REGION = process.env.AWS_REGION || 'us-east-1';

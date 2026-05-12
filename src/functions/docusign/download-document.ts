@@ -31,6 +31,7 @@ import {
 import { modifyPdf } from '../../libs/pdfs';
 import { PDFDocument } from 'pdf-lib';
 import { createDocuSignCertificate } from '../../libs/certificate';
+import { mapDocusignError, TERMINAL_ENVELOPE_STATUSES } from './errors';
 
 const bitsyConfig = genericConfig[STAGE as string];
 
@@ -254,10 +255,44 @@ export const downloadPdf = async (firmId: string, formId: string, templateId: st
   return pdfBytes;
 };
 
+// Upload the rendered PDF to S3 first, then mint a presigned GET URL.
+// Doing these in Promise.all hands the caller a URL that can 404 if the put fails,
+// which previously surfaced to the client as DocuSign's generic "failed to load".
+const putThenPresign = async (key: string, body: Buffer | Uint8Array, logCtx: Record<string, unknown>): Promise<string> => {
+  try {
+    await s3.send(
+      new PutObjectCommand({
+        Bucket: STORAGE_BUCKET,
+        Key: key,
+        Body: body,
+        ContentType: 'application/pdf',
+      }),
+    );
+  } catch (err) {
+    console.error('s3.PutObject failed before presign', { ...logCtx, key, err: (err as Error).message });
+    throw err;
+  }
+
+  try {
+    return await getSignedUrl(
+      s3,
+      new GetObjectCommand({
+        Bucket: STORAGE_BUCKET,
+        Key: key,
+      }),
+      { expiresIn: 60 * 15 },
+    );
+  } catch (err) {
+    console.error('s3.getSignedUrl failed after put', { ...logCtx, key, err: (err as Error).message });
+    throw err;
+  }
+};
+
 export const handler: APIGatewayProxyHandler = async (event): Promise<APIGatewayProxyResult> => {
   const reqUser = await getUserInfo(event);
   const firmId = reqUser['custom:firmId'];
   const { envelopeId, documentId } = event.pathParameters!;
+  const logCtx = { fn: 'docusign.download-document', firmId, envelopeId, documentId };
 
   try {
     const envelope = await ddbDocClient
@@ -270,15 +305,23 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
       .then((res) => res.Item);
 
     if (!envelope) {
-      return sendError(404, { error: 'Envelope does not exists.' });
+      console.warn('envelope not found in dynamodb', logCtx);
+      return sendError(404, { error: 'Envelope does not exist.', errorCode: 'ENVELOPE_NOT_FOUND' });
+    }
+
+    if (envelope.status && TERMINAL_ENVELOPE_STATUSES.has(envelope.status) && envelope.status !== 'completed') {
+      // Stale links (cancelled / voided / declined / expired) cannot return a current document.
+      // Tell the caller explicitly rather than emitting a stale presigned URL.
+      console.warn('document requested for non-loadable envelope status', { ...logCtx, status: envelope.status });
+      return sendError(410, {
+        error: `This envelope is ${envelope.status} and the document is no longer available.`,
+        errorCode: 'ENVELOPE_NOT_LOADABLE',
+      });
     }
 
     const { useDocusign = true, templateId, formId, signingEventType, advisor, client } = envelope;
 
     if (!useDocusign) {
-      // download richTextHtml from s3 and replace
-      // download submission date using formId
-
       let pdf;
       if (signingEventType === 'finpaceSign') {
         pdf = await makePdfLib(firmId, advisor.id, client.id, formId, templateId, envelopeId!);
@@ -287,26 +330,7 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
       }
 
       const key = `tmp/firms/${firmId}/envelopes/${envelopeId}/${documentId}.pdf`;
-
-      const [url] = await Promise.all([
-        getSignedUrl(
-          s3,
-          new GetObjectCommand({
-            Bucket: STORAGE_BUCKET,
-            Key: key,
-          }),
-          { expiresIn: 60 * 15 },
-        ),
-        s3.send(
-          new PutObjectCommand({
-            Bucket: STORAGE_BUCKET,
-            Key: key,
-            Body: pdf,
-            ContentType: 'application/pdf',
-          }),
-        ),
-      ]);
-
+      const url = await putThenPresign(key, pdf, logCtx);
       return formatJSONResponse({ url }, event);
     }
 
@@ -326,7 +350,7 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
 
     if (docusignIntegration) {
       const { accountId, rsaKey, clientId, impersonatedUserGuid, useBitsyDocusignAccount, basePath } = docusignIntegration;
-      console.info('Found firm integration...');
+      console.info('docusign integration resolved', { ...logCtx, source: useBitsyDocusignAccount ? 'bitsy' : 'firm' });
 
       credentials = {
         accountId: useBitsyDocusignAccount ? bitsyConfig.accountId : accountId,
@@ -337,30 +361,23 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
       };
     }
 
-    const bytes = await downloadDocument(credentials, envelopeId as string, documentId as string);
+    let bytes;
+    try {
+      bytes = await downloadDocument(credentials, envelopeId as string, documentId as string);
+    } catch (err) {
+      const mapped = mapDocusignError(err);
+      if (mapped) {
+        console.warn('docusign.downloadDocument mapped error', { ...logCtx, errorCode: mapped.payload.errorCode });
+        return sendError(mapped.status, mapped.payload);
+      }
+      throw err;
+    }
 
     const key = `tmp/firms/${firmId}/envelopes/${envelopeId}/${documentId}.pdf`;
-
-    const command = new GetObjectCommand({
-      Bucket: STORAGE_BUCKET,
-      Key: key,
-    });
-
-    const [url] = await Promise.all([
-      getSignedUrl(s3, command, { expiresIn: 60 * 15 }),
-      s3.send(
-        new PutObjectCommand({
-          Bucket: STORAGE_BUCKET,
-          Key: key,
-          Body: Buffer.from(bytes, 'binary'),
-          ContentType: 'application/pdf',
-        }),
-      ),
-    ]);
-
+    const url = await putThenPresign(key, Buffer.from(bytes, 'binary'), logCtx);
     return formatJSONResponse({ url }, event);
   } catch (e) {
-    console.error('Unable to download envelope document', e);
-    return sendError(500, { error: 'Unable to download envelope document' });
+    console.error('Unable to download envelope document', { ...logCtx, err: (e as Error).message });
+    return sendError(500, { error: 'Unable to download envelope document.', errorCode: 'DOCUMENT_DOWNLOAD_FAILED' });
   }
 };

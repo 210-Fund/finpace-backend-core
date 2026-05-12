@@ -5,7 +5,11 @@ import { authorizedFirmSenders } from '../../libs/config';
 import { SENDGRID_API_KEY } from '../../libs/config';
 import { sendMessageToEventBridge } from '../../libs/pub';
 
-sgMail.setApiKey(SENDGRID_API_KEY);
+if (SENDGRID_API_KEY) {
+  sgMail.setApiKey(SENDGRID_API_KEY);
+} else {
+  console.warn('SENDGRID_API_KEY env var is not set; outbound email will fail until configured.');
+}
 
 export const sendEmail = async (msg: MailDataRequired) => {
   const emailResult = await sgMail.send(msg);

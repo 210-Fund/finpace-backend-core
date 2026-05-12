@@ -8,6 +8,7 @@ import { getRecipientView } from '../../docusign';
 import genericConfig from '../../docusign/bitsy.default.json';
 import { DocusignCred } from '../../models/docusign';
 import { STAGE, ENVELOPES_TABLE, FIRM_INTEGRATIONS_TABLE } from '../../../libs/config';
+import { mapDocusignError, TERMINAL_ENVELOPE_STATUSES } from './errors';
 
 const bitsyConfig = genericConfig[STAGE as string];
 
@@ -15,6 +16,7 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
   const reqUser = await getUserInfo(event);
   const firmId = reqUser['custom:firmId'];
   const { envelopeId, roleName } = event.pathParameters!;
+  const logCtx = { fn: 'docusign.get-signing-url', firmId, envelopeId, roleName };
 
   try {
     const envelope = await ddbDocClient
@@ -22,15 +24,27 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
       .then((r) => r.Item);
 
     if (!envelope) {
-      return sendError(404, { error: 'Envelope does not exists.' });
+      console.warn('envelope not found', logCtx);
+      return sendError(404, { error: 'Envelope does not exist.', errorCode: 'ENVELOPE_NOT_FOUND' });
     }
 
     const { templateType, recipients, status } = envelope;
 
+    // Short-circuit before calling DocuSign. The DocuSign UI renders "Failed to load"
+    // for these states, which is what the incident report described.
+    if (status && TERMINAL_ENVELOPE_STATUSES.has(status) && status !== 'completed') {
+      console.warn('signing url requested for non-loadable envelope status', { ...logCtx, status });
+      return sendError(410, {
+        error: `This envelope is ${status} and can no longer be signed. Please request a new envelope.`,
+        errorCode: 'ENVELOPE_NOT_LOADABLE',
+      });
+    }
+
     const recipient = recipients[roleName!];
 
     if (!recipient) {
-      return sendError(404, { error: 'Recipient does not exists.' });
+      console.warn('recipient role not found on envelope', logCtx);
+      return sendError(404, { error: 'Recipient does not exist on this envelope.', errorCode: 'RECIPIENT_NOT_FOUND' });
     }
 
     let preview = true;
@@ -40,6 +54,7 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
     if (recipient.role === 'cc' && !preview) {
       return sendError(400, {
         error: 'The recipient you have identified is not a valid recipient of the specified envelope.',
+        errorCode: 'RECIPIENT_IS_CC',
       });
     }
 
@@ -58,11 +73,15 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
       const docusignIntegration = dbRes['Item'];
 
       if (!docusignIntegration) {
-        return sendError(400, { error: 'firm does not have a docusign integration.' });
+        console.error('firm template missing docusign integration', logCtx);
+        return sendError(400, {
+          error: 'This firm does not have a DocuSign integration configured.',
+          errorCode: 'FIRM_DOCUSIGN_INTEGRATION_MISSING',
+        });
       }
 
       const { accountId, rsaKey, clientId, impersonatedUserGuid, basePath } = docusignIntegration;
-      console.info('Found firm integration...');
+      console.info('docusign integration resolved', { ...logCtx, source: 'firm' });
 
       credentials = {
         accountId,
@@ -83,10 +102,12 @@ export const handler: APIGatewayProxyHandler = async (event): Promise<APIGateway
     });
     return formatJSONResponse(signingUrl, event);
   } catch (e) {
-    if (e.response?.body?.errorCode === 'RECIPIENT_NOT_IN_SEQUENCE' || e.response?.data?.errorCode === 'RECIPIENT_NOT_IN_SEQUENCE') {
-      return sendError(400, { error: 'The token for an out of sequence recipient cannot be generated.' });
+    const mapped = mapDocusignError(e);
+    if (mapped) {
+      console.warn('docusign.getRecipientView mapped error', { ...logCtx, errorCode: mapped.payload.errorCode });
+      return sendError(mapped.status, mapped.payload);
     }
-    console.error('Error while retrieving signing url', e);
-    return sendError(500, { error: 'Unable to retrieve signing url' });
+    console.error('unhandled error while retrieving signing url', { ...logCtx, err: (e as Error).message });
+    return sendError(500, { error: 'Unable to retrieve signing url.', errorCode: 'SIGNING_URL_FAILED' });
   }
 };

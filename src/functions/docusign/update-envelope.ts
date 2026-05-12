@@ -12,6 +12,7 @@ import { sendSigningEmailtoNextRecipientForDocubuild } from './create-envelope-v
 import { CDN, ENVELOPES_TABLE, FIRM_INTEGRATIONS_TABLE, STAGE } from '../../../libs/config';
 import { savePdfForEnvelope } from './download-document';
 import { notify, ChangeLevel, postEnvelopeProcessingEvent } from '../../../libs/pub';
+import { mapDocusignError } from './errors';
 
 const bitsyConfig = genericConfig[STAGE as string];
 
@@ -212,7 +213,18 @@ export const handler: APIGatewayProxyHandler = async (event, context): Promise<A
       );
     }
 
-    await Promise.all(promises);
+    const settled = await Promise.allSettled(promises);
+    settled.forEach((r, i) => {
+      if (r.status === 'rejected') {
+        console.error('docubuild update-envelope side effect rejected', {
+          fn: 'docusign.update-envelope',
+          firmId,
+          envelopeId,
+          index: i,
+          err: (r.reason as Error)?.message,
+        });
+      }
+    });
     return formatJSONResponse(updatedEnv!, event);
   }
 
@@ -304,7 +316,27 @@ export const handler: APIGatewayProxyHandler = async (event, context): Promise<A
       return formatJSONResponse({ status: 'cancelled', message: 'Envelope has been canceled.' }, event);
     }
 
-    console.error(err);
-    return sendError(err?.response?.status || 500, { error: err.response?.body?.message || err.response?.data?.message || err.message });
+    const mapped = mapDocusignError(err);
+    if (mapped) {
+      console.warn('docusign update-envelope mapped error', {
+        fn: 'docusign.update-envelope',
+        firmId,
+        envelopeId,
+        status,
+        errorCode: mapped.payload.errorCode,
+      });
+      return sendError(mapped.status, mapped.payload);
+    }
+    console.error('unhandled error while updating envelope', {
+      fn: 'docusign.update-envelope',
+      firmId,
+      envelopeId,
+      status,
+      err: (err as Error).message,
+    });
+    return sendError(err?.response?.status || 500, {
+      error: err.response?.body?.message || err.response?.data?.message || err.message,
+      errorCode: 'UPDATE_ENVELOPE_FAILED',
+    });
   }
 };

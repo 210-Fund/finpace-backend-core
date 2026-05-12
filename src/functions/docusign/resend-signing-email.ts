@@ -9,6 +9,7 @@ import genericConfig from '../../docusign/bitsy.default.json';
 import { DocusignCred } from '../../models/docusign';
 import { sendNotificationEmail } from '../../libs/sendgrid';
 import { ENVELOPES_TABLE, FIRM_INTEGRATIONS_TABLE, STAGE } from '../../../libs/config';
+import { mapDocusignError } from './errors';
 
 const bitsyConfig = genericConfig[STAGE as string];
 
@@ -120,7 +121,24 @@ export const handler: APIGatewayProxyHandler = async (event, context): Promise<A
     const res = await resendSigningEmail(credentials, envelopeId!, recipient);
     return formatJSONResponse(res, event);
   } catch (e) {
-    console.error('Error while resending signing email', e);
-    return sendError(500, { error: 'Unable to resend signing email' });
+    const mapped = mapDocusignError(e);
+    if (mapped) {
+      console.warn('docusign.resendSigningEmail mapped error', {
+        fn: 'docusign.resend-signing-email',
+        firmId,
+        envelopeId,
+        roleName,
+        errorCode: mapped.payload.errorCode,
+      });
+      return sendError(mapped.status, mapped.payload);
+    }
+    console.error('unhandled error while resending signing email', {
+      fn: 'docusign.resend-signing-email',
+      firmId,
+      envelopeId,
+      roleName,
+      err: (e as Error).message,
+    });
+    return sendError(500, { error: 'Unable to resend signing email.', errorCode: 'RESEND_FAILED' });
   }
 };

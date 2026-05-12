@@ -12,6 +12,7 @@ import type { APIGatewayProxyHandler, APIGatewayProxyResult } from 'aws-lambda';
 import { generateStrongPassword, splitName } from '../../../../libs/utils';
 import { DEFAULT_NOTIFICATION_EMAIL_SETTINGS } from '../../constants/notifications';
 import { ActivityType, logActivity } from '../../libs/ledger';
+import { validatePublicCreate } from '../../libs/abuse-guards';
 import { formatJSONResponse, sendError } from '../../../../libs/apiGateway';
 import { ddbDocClient } from '../../../../libs/ddbDocClient';
 
@@ -137,8 +138,18 @@ const prefillFieldsFromBitsy = (client, templateFields) => {
 export const handler: APIGatewayProxyHandler = async (event, context): Promise<APIGatewayProxyResult> => {
   const { firmId, advisorId, templateId, clientName, clientEmail } = JSON.parse(event.body as string);
 
-  if (!clientName || !clientEmail || !firmId || !templateId || !advisorId) {
-    return sendError(400, { error: 'clientName, clientEmail, firmId, templateId, advisorId are required.' });
+  const guard = validatePublicCreate({ firmId, advisorId, templateId, clientName, clientEmail });
+  if (!guard.ok) {
+    console.warn(
+      'public-create.reject reason=%s status=%d firmId=%s advisorId=%s templateId=%s sourceIp=%s',
+      guard.reason,
+      guard.status,
+      typeof firmId === 'string' ? firmId : '<invalid>',
+      typeof advisorId === 'string' ? advisorId : '<invalid>',
+      typeof templateId === 'string' ? templateId : '<invalid>',
+      event.requestContext?.identity?.sourceIp ?? 'unknown',
+    );
+    return sendError(guard.status, { error: guard.userMessage });
   }
 
   const names = splitName(clientName);
